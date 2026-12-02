@@ -323,6 +323,36 @@
     let currentView = window.innerWidth < 640 ? 'list' : 'calendar';
     let unsubscribeDb = null;
 
+    // 取得本機（台灣）今日日期字串 YYYY-MM-DD，避免 UTC 時區差導致早上8點前顯示昨天
+    function getLocalTodayStr() {
+      const now = new Date();
+      const y = now.getFullYear();
+      const m = String(now.getMonth() + 1).padStart(2, '0');
+      const d = String(now.getDate()).padStart(2, '0');
+      return `${y}-${m}-${d}`;
+    }
+
+    let lastRenderedToday = getLocalTodayStr();
+
+    // 每分鐘檢查是否跨日，以及在切換回分頁時自動更新今日標記
+    setInterval(() => {
+      const nowStr = getLocalTodayStr();
+      if (nowStr !== lastRenderedToday) {
+        lastRenderedToday = nowStr;
+        renderAll();
+      }
+    }, 60000);
+
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden) {
+        const nowStr = getLocalTodayStr();
+        if (nowStr !== lastRenderedToday) {
+          lastRenderedToday = nowStr;
+          renderAll();
+        }
+      }
+    });
+
     const urlParams = new URLSearchParams(window.location.search);
     let roomKey = urlParams.get('key') || localStorage.getItem('court_room_key') || 'default_prosecutor';
     if (urlParams.get('key')) {
@@ -564,7 +594,8 @@
       const daysInMonth = new Date(currentYear, currentMonth + 1, 0).getDate();
       const prevMonthDays = new Date(currentYear, currentMonth, 0).getDate();
       const totalCells = Math.ceil((startWeekday + daysInMonth) / 7) * 7;
-      const todayStr = new Date().toISOString().slice(0, 10);
+      const todayStr = getLocalTodayStr();
+      lastRenderedToday = todayStr;
 
       const byDate = {};
       for (const item of monthItems) {
@@ -715,7 +746,7 @@
         delBtn.classList.remove('hidden');
       } else {
         document.getElementById('editModalTitle').textContent = '新增庭期資料';
-        const defaultDate = presetDate || `${currentYear}-${String(currentMonth + 1).padStart(2, '0')}-${String(new Date().getDate()).padStart(2, '0')}`;
+        const defaultDate = presetDate || getLocalTodayStr();
         document.getElementById('editDate').value = defaultDate;
         document.getElementById('editStartTime').value = '09:30';
         const sample = Object.values(hearings)[0];
