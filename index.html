@@ -360,7 +360,6 @@
       );
     }
 
-    // 案件字別整塊色塊識別系統（包含飽和淡色底與同色系外框）
     function getCaseStyle(caseNo = '') {
       if (caseNo.includes('調')) {
         return {
@@ -389,7 +388,6 @@
           subColor: 'text-sky-800/80'
         };
       }
-      // 預設「偵」字案（淡粉紅整塊底色 + 紅色左邊條）
       return {
         category: '偵',
         cardStyle: 'bg-rose-50/90 hover:bg-rose-100/90 border-rose-200 border-l-rose-500',
@@ -623,7 +621,6 @@
           card.className = `cursor-pointer rounded-lg border border-l-4 ${style.cardStyle} px-2 py-1.5 shadow-2xs transition`;
 
           const timeLabel = h.endTime ? `${h.startTime}-${h.endTime}` : h.startTime;
-          const divLabel = h.division ? ` (${escapeHtml(h.division)}股)` : '';
 
           card.innerHTML = `
             <div class="flex items-center justify-between gap-1 mb-0.5">
@@ -631,7 +628,7 @@
               ${h.isOfficer ? '<span class="text-[9px] font-bold bg-amber-100 text-amber-800 border border-amber-300 px-1 rounded">★事務官</span>' : ''}
             </div>
             <div class="font-extrabold text-xs leading-tight truncate ${style.caseColor}">${escapeHtml(h.caseNo)}</div>
-            <div class="text-[11px] font-medium truncate mt-0.5 ${style.subColor}">${escapeHtml(h.cause || '未填案由')}${divLabel}</div>
+            <div class="text-[11px] font-medium truncate mt-0.5 ${style.subColor}">${escapeHtml(h.cause || '未填案由')}</div>
             ${h.note ? `<div class="text-[10px] text-amber-900 font-semibold truncate mt-1 bg-white/80 border border-amber-200/80 px-1 py-0.5 rounded">📝 ${escapeHtml(h.note)}</div>` : ''}
           `;
           listWrap.appendChild(card);
@@ -688,7 +685,6 @@
             </div>
             <div class="text-xs font-medium truncate ${style.subColor}">
               ${escapeHtml(h.cause || '未填案由')}
-              ${h.division ? ` · (${escapeHtml(h.division)}股)` : ''}
             </div>
             ${h.note ? `<div class="text-xs text-amber-900 font-medium mt-1.5 bg-white/85 border border-amber-200 px-2.5 py-1 rounded-lg">📝 ${escapeHtml(h.note)}</div>` : ''}
           </div>
