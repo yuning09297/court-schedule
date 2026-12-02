@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>檢察官庭期表與行事曆管理系統｜PPCMD105R 雲端同步版</title>
+  <title>庭期管理系統</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700;900&display=swap');
@@ -36,15 +36,10 @@
           </svg>
         </div>
         <div>
-          <div class="flex items-center gap-2 flex-wrap">
-            <h1 class="text-base sm:text-lg font-bold tracking-wide">檢察官庭期表與行事曆管理系統</h1>
-            <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-indigo-500/30 text-indigo-200 border border-indigo-400/30">PPCMD105R 雲端同步版</span>
-          </div>
+          <h1 class="text-base sm:text-lg font-bold tracking-wide">庭期管理系統</h1>
           <div class="flex items-center gap-2 text-xs text-slate-300 mt-0.5">
             <span id="syncStatusDot" class="inline-block w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
             <span id="syncStatusText">連線雲端資料庫中...</span>
-            <span class="hidden sm:inline text-slate-500">|</span>
-            <span class="hidden sm:inline text-slate-400">支援全頁貼上自動解析、案號去零與同案合併</span>
           </div>
         </div>
       </div>
@@ -113,19 +108,19 @@
         <div class="flex flex-wrap items-center gap-4 text-slate-600 font-medium">
           <span class="flex items-center gap-1.5">
             <span class="w-2 h-2 rounded-full bg-indigo-600"></span>
-            本月總庭期：<strong id="statTotal" class="text-slate-900 font-bold">0</strong> 場
+            本月總庭期：<strong id="statTotal" class="text-slate-900 font-bold">0</strong> 件
           </span>
           <span class="flex items-center gap-1.5">
             <span class="w-2 h-2 rounded-full bg-rose-500"></span>
-            偵字案：<strong id="statZhen" class="text-rose-700 font-bold">0</strong> 場
+            偵字案：<strong id="statZhen" class="text-rose-700 font-bold">0</strong> 件
           </span>
           <span class="flex items-center gap-1.5">
             <span class="w-2 h-2 rounded-full bg-sky-500"></span>
-            他字案：<strong id="statTa" class="text-sky-700 font-bold">0</strong> 場
+            他字案：<strong id="statTa" class="text-sky-700 font-bold">0</strong> 件
           </span>
           <span class="flex items-center gap-1.5">
             <span class="w-2 h-2 rounded-full bg-amber-500"></span>
-            事務官庭：<strong id="statOfficer" class="text-amber-700 font-bold">0</strong> 場
+            事務官庭：<strong id="statOfficer" class="text-amber-700 font-bold">0</strong> 件
           </span>
         </div>
 
@@ -149,7 +144,7 @@
       <p class="text-slate-800 font-bold text-base mb-1">目前尚無任何庭期資料</p>
       <p class="text-xs sm:text-sm text-slate-500 mb-4 max-w-md mx-auto">在檢察署「庭期查詢 (PPCMD105R)」畫面按 Ctrl+A 全選複製，點擊上方「貼上系統資料」即可自動分色歸類並同步至手機。</p>
       <button onclick="openImportModal()" class="bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-medium px-5 py-2.5 rounded-xl shadow">
-        📋 立即貼上 PPCMD105R 庭期資料
+        📋 立即貼上系統庭期資料
       </button>
     </div>
 
@@ -171,11 +166,11 @@
     <div id="listView" class="hidden space-y-3 mt-2"></div>
   </main>
 
-  <!-- 1. 貼上 PPCMD105R 匯入視窗 -->
+  <!-- 1. 貼上系統資料匯入視窗 -->
   <div id="importModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 hidden items-center justify-center p-3">
     <div class="bg-white rounded-2xl max-w-2xl w-full shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
       <div class="px-5 py-4 bg-slate-900 text-white flex items-center justify-between">
-        <h2 class="font-bold text-base">📋 貼上檢察署系統庭期資料 (PPCMD105R)</h2>
+        <h2 class="font-bold text-base">📋 貼上檢察署系統庭期資料</h2>
         <button onclick="closeModal('importModal')" class="text-slate-400 hover:text-white text-xl leading-none">&times;</button>
       </div>
       <div class="p-5 overflow-y-auto space-y-3">
@@ -323,7 +318,6 @@
     let currentView = window.innerWidth < 640 ? 'list' : 'calendar';
     let unsubscribeDb = null;
 
-    // 取得本機（台灣）今日日期字串 YYYY-MM-DD，避免 UTC 時區差導致早上8點前顯示昨天
     function getLocalTodayStr() {
       const now = new Date();
       const y = now.getFullYear();
@@ -334,7 +328,6 @@
 
     let lastRenderedToday = getLocalTodayStr();
 
-    // 每分鐘檢查是否跨日，以及在切換回分頁時自動更新今日標記
     setInterval(() => {
       const nowStr = getLocalTodayStr();
       if (nowStr !== lastRenderedToday) {
@@ -367,7 +360,7 @@
       unsubscribeDb = onValue(dbRef, (snapshot) => {
         hearings = snapshot.val() || {};
         localStorage.setItem(`court_cache_${roomKey}`, JSON.stringify(hearings));
-        setSyncStatus('connected', `雲端已同步 (${roomKey})`);
+        setSyncStatus('connected', '雲端已同步');
         renderAll();
       }, (error) => {
         console.error(error);
@@ -546,7 +539,7 @@
 
       document.getElementById('pasteInput').value = '';
       closeModal('importModal');
-      showToast(`同步完成：新增/更新 ${addedCount} 筆，自動排除重複 ${skippedCount} 筆`);
+      showToast(`同步完成：新增/更新 ${addedCount} 件，自動排除重複 ${skippedCount} 件`);
     };
 
     window.renderAll = function() {
@@ -638,7 +631,7 @@
               ＋
             </button>
           </div>
-          ${dayHearings.length > 0 ? `<span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-slate-100 text-slate-600">${dayHearings.length}庭</span>` : ''}
+          ${dayHearings.length > 0 ? `<span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-slate-100 text-slate-600">${dayHearings.length}件</span>` : ''}
         `;
         cell.appendChild(header);
 
@@ -859,7 +852,7 @@
       localStorage.setItem('court_room_key', roomKey);
       updateShareUrl();
       connectFirebase();
-      showToast(`已切換同步空間為：${roomKey}`);
+      showToast('已切換專屬同步空間');
     };
 
     function updateShareUrl() {
