@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>檢察官庭期表｜雲端即時同步系統</title>
+  <title>檢察官庭期表與行事曆管理系統｜PPCMD105R 雲端同步版</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&display=swap');
+    @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700;900&display=swap');
     body {
       font-family: 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
-      background-color: #f8fafc;
+      background-color: #f1f5f9;
       color: #0f172a;
       -webkit-tap-highlight-color: transparent;
     }
@@ -17,117 +17,176 @@
       display: grid;
       grid-template-columns: repeat(7, minmax(0, 1fr));
     }
-    .custom-scrollbar::-webkit-scrollbar {
-      width: 6px;
-      height: 6px;
-    }
-    .custom-scrollbar::-webkit-scrollbar-thumb {
-      background: #cbd5e1;
-      border-radius: 9999px;
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #fff; }
+      .shadow-sm, .shadow-md, .shadow-lg { box-shadow: none !important; }
     }
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
 
-  <!-- 頂部導覽列 -->
-  <header class="bg-slate-900 text-white sticky top-0 z-30 shadow-md">
-    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-2">
-      <div class="flex items-center gap-2.5">
-        <div class="w-9 h-9 rounded-lg bg-indigo-600 flex items-center justify-center font-bold text-lg shadow-inner">
-          庭
+  <!-- 頂部深色橫幅 (延續您喜歡的視覺設計) -->
+  <header class="bg-gradient-to-r from-[#0f172a] via-[#1e293b] to-[#0f172a] text-white shadow-lg no-print">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-indigo-600 flex items-center justify-center shadow-inner border border-indigo-400/30">
+          <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 6l3 1m0 0l-3 9a5.002 5.002 0 006.001 0M6 7l3 9M6 7l6-2m6 2l3-1m-3 1l-3 9a5.002 5.002 0 006.001 0M18 7l3 9m-3-9l-6-2m0-2v2m0 16V5m0 16H9m3 0h3"/>
+          </svg>
         </div>
         <div>
-          <h1 class="text-base sm:text-lg font-bold tracking-wide leading-tight">檢察官庭期表</h1>
-          <div class="flex items-center gap-2 text-xs text-slate-300">
+          <div class="flex items-center gap-2 flex-wrap">
+            <h1 class="text-base sm:text-lg font-bold tracking-wide">檢察官庭期表與行事曆管理系統</h1>
+            <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-indigo-500/30 text-indigo-200 border border-indigo-400/30">PPCMD105R 雲端同步版</span>
+          </div>
+          <div class="flex items-center gap-2 text-xs text-slate-300 mt-0.5">
             <span id="syncStatusDot" class="inline-block w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
-            <span id="syncStatusText">連線雲端中...</span>
+            <span id="syncStatusText">連線雲端資料庫中...</span>
+            <span class="hidden sm:inline text-slate-500">|</span>
+            <span class="hidden sm:inline text-slate-400">支援全頁貼上自動解析、案號去零與同案合併</span>
           </div>
         </div>
       </div>
 
-      <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
-        <button onclick="openImportModal()" class="bg-indigo-600 hover:bg-indigo-500 active:bg-indigo-700 text-white text-xs sm:text-sm font-medium px-3 py-2 rounded-lg shadow transition flex items-center gap-1.5">
+      <!-- 工具列按鈕 (已移除匯出功能，保留雲端同步設定) -->
+      <div class="flex flex-wrap items-center gap-2">
+        <button onclick="openImportModal()" class="bg-indigo-600 hover:bg-indigo-500 active:bg-indigo-700 text-white text-xs sm:text-sm font-medium px-3.5 py-2 rounded-lg shadow transition flex items-center gap-1.5">
           <span>📋 貼上系統資料</span>
         </button>
-        <button onclick="openEditModal()" class="bg-slate-700 hover:bg-slate-600 text-white text-xs sm:text-sm font-medium px-3 py-2 rounded-lg transition">
-          ＋ 新增
+        <button onclick="openEditModal()" class="bg-sky-600 hover:bg-sky-500 text-white text-xs sm:text-sm font-medium px-3.5 py-2 rounded-lg shadow transition flex items-center gap-1">
+          <span>＋ 新增庭期</span>
         </button>
-        <button onclick="openSyncHelpModal()" class="bg-emerald-700 hover:bg-emerald-600 text-white text-xs sm:text-sm font-medium px-3 py-2 rounded-lg transition">
-          📱 手機同步設定
+        <button onclick="openSyncHelpModal()" class="bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-medium px-3.5 py-2 rounded-lg shadow transition flex items-center gap-1.5">
+          <span>📱 手機同步</span>
+        </button>
+        <button onclick="window.print()" class="hidden md:flex bg-slate-700 hover:bg-slate-600 text-slate-200 text-xs sm:text-sm font-medium px-3 py-2 rounded-lg border border-slate-600 transition items-center gap-1">
+          <span>🖨 列印</span>
+        </button>
+        <button onclick="clearAllHearings()" class="bg-slate-800 hover:bg-rose-900/80 text-slate-300 hover:text-rose-200 text-xs sm:text-sm font-medium px-3 py-2 rounded-lg border border-slate-700 transition">
+          🗑 清空
         </button>
       </div>
     </div>
   </header>
 
-  <!-- 月份切換與檢視控制列 -->
-  <div class="bg-white border-b border-slate-200 sticky top-[60px] z-20">
-    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2">
-      <div class="flex items-center gap-2">
-        <button onclick="changeMonth(-1)" class="p-2 rounded-lg border border-slate-200 hover:bg-slate-100 text-slate-700 font-bold text-sm">◀</button>
-        <div class="text-center min-w-[140px]">
-          <div id="currentMonthLabel" class="text-base sm:text-lg font-bold text-slate-800">115年 12月 (2026)</div>
+  <!-- 控制與篩選列 -->
+  <div class="max-w-[1440px] w-full mx-auto px-3 sm:px-6 pt-4 pb-2 no-print">
+    <div class="bg-white rounded-2xl border border-slate-200/90 shadow-sm p-3.5 sm:p-4 space-y-3">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <!-- 月份切換 -->
+        <div class="flex items-center gap-2">
+          <div class="inline-flex items-center rounded-xl border border-slate-200 bg-slate-50 p-0.5">
+            <button onclick="changeMonth(-1)" class="px-2.5 py-1.5 text-slate-600 hover:text-slate-900 hover:bg-white rounded-lg text-xs font-bold transition">‹</button>
+            <button onclick="goToday()" class="px-3 py-1.5 text-xs font-bold text-slate-700 hover:bg-white rounded-lg transition">本月</button>
+            <button onclick="changeMonth(1)" class="px-2.5 py-1.5 text-slate-600 hover:text-slate-900 hover:bg-white rounded-lg text-xs font-bold transition">›</button>
+          </div>
+          <h2 id="currentMonthLabel" class="text-lg sm:text-xl font-extrabold text-slate-800 tracking-tight ml-1">2026年 12月</h2>
+          <span id="rocYearBadge" class="text-xs font-bold px-2.5 py-1 rounded-md bg-indigo-50 text-indigo-700 border border-indigo-100">民國 115 年</span>
         </div>
-        <button onclick="changeMonth(1)" class="p-2 rounded-lg border border-slate-200 hover:bg-slate-100 text-slate-700 font-bold text-sm">▶</button>
-        <button onclick="goToday()" class="ml-1 px-2.5 py-1.5 text-xs font-medium rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700">今天</button>
+
+        <!-- 搜尋與字別篩選 + 視圖切換 -->
+        <div class="flex flex-wrap items-center gap-2 flex-1 sm:flex-initial justify-end">
+          <div class="relative flex-1 sm:w-56 min-w-[160px]">
+            <input type="text" id="searchInput" oninput="renderAll()" placeholder="搜尋案號(如 115他10095)、案由..." class="w-full pl-8 pr-3 py-1.5 text-xs sm:text-sm bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:ring-2 focus:ring-indigo-500 outline-none" />
+            <span class="absolute left-2.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs">🔍</span>
+          </div>
+
+          <select id="typeFilter" onchange="renderAll()" class="text-xs sm:text-sm bg-slate-50 border border-slate-200 rounded-xl px-3 py-1.5 text-slate-700 font-medium focus:ring-2 focus:ring-indigo-500 outline-none">
+            <option value="ALL">全部案件</option>
+            <option value="偵">偵字案 (紅)</option>
+            <option value="他">他字案 (藍)</option>
+            <option value="調">調偵/調字 (綠)</option>
+            <option value="選">選偵/專字 (紫)</option>
+            <option value="OFFICER">★ 事務官開庭</option>
+          </select>
+
+          <div class="inline-flex rounded-xl border border-slate-200 p-0.5 bg-slate-100 text-xs font-bold">
+            <button id="btnViewCalendar" onclick="setView('calendar')" class="px-3 py-1.5 rounded-lg bg-white text-indigo-700 shadow-xs transition">📅 月曆視圖</button>
+            <button id="btnViewList" onclick="setView('list')" class="px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 transition">☰ 清單視圖</button>
+          </div>
+        </div>
       </div>
 
-      <div class="flex items-center gap-2">
-        <span id="monthCountBadge" class="text-xs font-medium bg-indigo-50 text-indigo-700 px-2.5 py-1 rounded-full border border-indigo-100">
-          本月 0 庭
-        </span>
-        <div class="inline-flex rounded-lg border border-slate-200 p-0.5 bg-slate-100 text-xs font-medium">
-          <button id="btnViewCalendar" onclick="setView('calendar')" class="px-2.5 py-1 rounded-md bg-white text-slate-900 shadow-sm">月曆</button>
-          <button id="btnViewList" onclick="setView('list')" class="px-2.5 py-1 rounded-md text-slate-600 hover:text-slate-900">清單</button>
+      <!-- 統計資訊與案號字別色塊圖例 -->
+      <div class="pt-2.5 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 text-xs">
+        <div class="flex flex-wrap items-center gap-4 text-slate-600 font-medium">
+          <span class="flex items-center gap-1.5">
+            <span class="w-2 h-2 rounded-full bg-indigo-600"></span>
+            本月總庭期：<strong id="statTotal" class="text-slate-900 font-bold">0</strong> 場
+          </span>
+          <span class="flex items-center gap-1.5">
+            <span class="w-2 h-2 rounded-full bg-rose-500"></span>
+            偵字案：<strong id="statZhen" class="text-rose-700 font-bold">0</strong> 場
+          </span>
+          <span class="flex items-center gap-1.5">
+            <span class="w-2 h-2 rounded-full bg-sky-500"></span>
+            他字案：<strong id="statTa" class="text-sky-700 font-bold">0</strong> 場
+          </span>
+          <span class="flex items-center gap-1.5">
+            <span class="w-2 h-2 rounded-full bg-amber-500"></span>
+            事務官庭：<strong id="statOfficer" class="text-amber-700 font-bold">0</strong> 場
+          </span>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-1.5 text-[11px]">
+          <span class="text-slate-400 mr-0.5">案號字別識別：</span>
+          <span class="px-2 py-0.5 rounded bg-rose-50 text-rose-700 border border-rose-200 font-bold">偵字案</span>
+          <span class="px-2 py-0.5 rounded bg-sky-50 text-sky-700 border border-sky-200 font-bold">他字案</span>
+          <span class="px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 border border-emerald-200 font-bold">調偵/調字</span>
+          <span class="px-2 py-0.5 rounded bg-purple-50 text-purple-700 border border-purple-200 font-bold">選偵/專字</span>
+          <span class="px-2 py-0.5 rounded bg-amber-50 text-amber-800 border border-amber-300 font-bold">★事務官</span>
         </div>
       </div>
     </div>
   </div>
 
   <!-- 主內容區 -->
-  <main class="flex-1 max-w-7xl w-full mx-auto px-2 sm:px-6 py-4">
+  <main class="flex-1 max-w-[1440px] w-full mx-auto px-3 sm:px-6 pb-8">
     <!-- 空資料引導提示 -->
-    <div id="emptyBanner" class="hidden mb-4 bg-white border border-dashed border-indigo-300 rounded-xl p-6 text-center shadow-sm">
-      <p class="text-slate-700 font-medium mb-1">目前尚無任何庭期資料</p>
-      <p class="text-xs text-slate-500 mb-3">請在檢察署「庭期查詢 (PPCMD105R)」畫面按 Ctrl+A 全選複製，再點擊上方「貼上系統資料」即可自動解析並同步至手機。</p>
-      <button onclick="openImportModal()" class="bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-medium px-4 py-2 rounded-lg shadow">
-        立即貼上 PPCMD105R 庭期資料
+    <div id="emptyBanner" class="hidden my-4 bg-white border-2 border-dashed border-indigo-200 rounded-2xl p-8 text-center shadow-sm">
+      <div class="text-3xl mb-2">⚖️</div>
+      <p class="text-slate-800 font-bold text-base mb-1">目前尚無任何庭期資料</p>
+      <p class="text-xs sm:text-sm text-slate-500 mb-4 max-w-md mx-auto">在檢察署「庭期查詢 (PPCMD105R)」畫面按 Ctrl+A 全選複製，點擊上方「貼上系統資料」即可自動分色歸類並同步至手機。</p>
+      <button onclick="openImportModal()" class="bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-medium px-5 py-2.5 rounded-xl shadow">
+        📋 立即貼上 PPCMD105R 庭期資料
       </button>
     </div>
 
-    <!-- 月曆視圖（週一為首日） -->
-    <div id="calendarView" class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
-      <div class="calendar-grid bg-slate-100 border-b border-slate-200 text-center text-xs font-bold text-slate-600 py-2">
-        <div>週一</div>
-        <div>週二</div>
-        <div>週三</div>
-        <div>週四</div>
-        <div>週五</div>
-        <div class="text-rose-600">週六</div>
-        <div class="text-rose-600">週日</div>
+    <!-- 月曆視圖 (週一為首日) -->
+    <div id="calendarView" class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+      <div class="calendar-grid bg-[#1e293b] text-white text-center text-xs sm:text-sm font-bold py-2.5 tracking-wide">
+        <div>週一 (Mon)</div>
+        <div>週二 (Tue)</div>
+        <div>週三 (Wed)</div>
+        <div>週四 (Thu)</div>
+        <div>週五 (Fri)</div>
+        <div class="text-rose-300">週六 (Sat)</div>
+        <div class="text-rose-300">週日 (Sun)</div>
       </div>
       <div id="calendarCells" class="calendar-grid divide-x divide-y divide-slate-200"></div>
     </div>
 
-    <!-- 清單視圖（適合手機快速瀏覽） -->
-    <div id="listView" class="hidden space-y-3"></div>
+    <!-- 清單視圖 (適合手機快速單手滑動檢視) -->
+    <div id="listView" class="hidden space-y-3 mt-2"></div>
   </main>
 
   <!-- 1. 貼上 PPCMD105R 匯入視窗 -->
   <div id="importModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 hidden items-center justify-center p-3">
     <div class="bg-white rounded-2xl max-w-2xl w-full shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
       <div class="px-5 py-4 bg-slate-900 text-white flex items-center justify-between">
-        <h2 class="font-bold text-base">貼上檢察署系統庭期資料 (PPCMD105R)</h2>
+        <h2 class="font-bold text-base">📋 貼上檢察署系統庭期資料 (PPCMD105R)</h2>
         <button onclick="closeModal('importModal')" class="text-slate-400 hover:text-white text-xl leading-none">&times;</button>
       </div>
       <div class="p-5 overflow-y-auto space-y-3">
-        <div class="text-xs text-slate-600 bg-slate-50 border border-slate-200 rounded-lg p-3 leading-relaxed">
-          <strong>操作方式：</strong>在「庭期查詢 (PPCMD105R)」網頁直接按 <kbd class="px-1.5 py-0.5 bg-white border rounded">Ctrl+A</kbd> 全選、<kbd class="px-1.5 py-0.5 bg-white border rounded">Ctrl+C</kbd> 複製，貼入下方框內即可。系統會自動過濾頁首頁尾、去除案號前導零、合併空白訖時，並排除已存在的重複庭期。
+        <div class="text-xs text-slate-600 bg-indigo-50/70 border border-indigo-100 rounded-xl p-3.5 leading-relaxed">
+          <strong>操作方式：</strong>在「庭期查詢 (PPCMD105R)」網頁直接按 <kbd class="px-1.5 py-0.5 bg-white border rounded font-mono">Ctrl+A</kbd> 全選、<kbd class="px-1.5 py-0.5 bg-white border rounded font-mono">Ctrl+C</kbd> 複製，貼入下方框內即可。系統會自動去除案號前導零、依字別上色、合併空白訖時，並排除已同步過的重複庭期。
         </div>
         <textarea id="pasteInput" rows="10" placeholder="請在此按 Ctrl+V 貼上從系統複製的完整內容..." class="w-full border border-slate-300 rounded-xl p-3 text-xs font-mono focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none"></textarea>
       </div>
-      <div class="px-5 py-3 bg-slate-50 border-t border-slate-200 flex justify-end gap-2">
-        <button onclick="closeModal('importModal')" class="px-4 py-2 text-sm text-slate-600 hover:bg-slate-200 rounded-lg">取消</button>
-        <button onclick="processImport()" class="px-5 py-2 text-sm font-medium bg-indigo-600 hover:bg-indigo-500 text-white rounded-lg shadow">解析並同步雲端</button>
+      <div class="px-5 py-3.5 bg-slate-50 border-t border-slate-200 flex justify-end gap-2">
+        <button onclick="closeModal('importModal')" class="px-4 py-2 text-sm text-slate-600 hover:bg-slate-200 rounded-xl">取消</button>
+        <button onclick="processImport()" class="px-5 py-2 text-sm font-bold bg-indigo-600 hover:bg-indigo-500 text-white rounded-xl shadow">解析並同步雲端</button>
       </div>
     </div>
   </div>
@@ -143,92 +202,92 @@
         <input type="hidden" id="editId" />
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
-            <label class="block text-xs font-semibold text-slate-600 mb-1">開庭日期 (西元)</label>
-            <input type="date" id="editDate" required class="w-full border border-slate-300 rounded-lg px-3 py-2 focus:ring-2 focus:ring-indigo-500 outline-none" />
+            <label class="block text-xs font-bold text-slate-600 mb-1">開庭日期 (西元)</label>
+            <input type="date" id="editDate" required class="w-full border border-slate-300 rounded-xl px-3 py-2 focus:ring-2 focus:ring-indigo-500 outline-none" />
           </div>
           <div>
-            <label class="block text-xs font-semibold text-slate-600 mb-1">案號 (自動去前導零)</label>
-            <input type="text" id="editCaseNo" required placeholder="例如：115他10095" class="w-full border border-slate-300 rounded-lg px-3 py-2 font-bold text-indigo-900 focus:ring-2 focus:ring-indigo-500 outline-none" />
+            <label class="block text-xs font-bold text-slate-600 mb-1">案號 (自動去零與字別分色)</label>
+            <input type="text" id="editCaseNo" required placeholder="例如：115他10095" class="w-full border border-slate-300 rounded-xl px-3 py-2 font-bold text-slate-900 focus:ring-2 focus:ring-indigo-500 outline-none" />
           </div>
         </div>
 
         <div class="grid grid-cols-2 gap-3">
           <div>
-            <label class="block text-xs font-semibold text-slate-600 mb-1">時間 (起)</label>
-            <input type="time" id="editStartTime" required class="w-full border border-slate-300 rounded-lg px-3 py-2 focus:ring-2 focus:ring-indigo-500 outline-none" />
+            <label class="block text-xs font-bold text-slate-600 mb-1">時間 (起)</label>
+            <input type="time" id="editStartTime" required class="w-full border border-slate-300 rounded-xl px-3 py-2 focus:ring-2 focus:ring-indigo-500 outline-none" />
           </div>
           <div>
-            <label class="block text-xs font-semibold text-slate-600 mb-1">時間 (訖)</label>
-            <input type="time" id="editEndTime" class="w-full border border-slate-300 rounded-lg px-3 py-2 focus:ring-2 focus:ring-indigo-500 outline-none" />
-            <div class="flex gap-1 mt-1">
-              <button type="button" onclick="addMinutes(15)" class="text-[11px] px-2 py-0.5 bg-slate-100 hover:bg-slate-200 rounded text-slate-700">+15分</button>
-              <button type="button" onclick="addMinutes(30)" class="text-[11px] px-2 py-0.5 bg-slate-100 hover:bg-slate-200 rounded text-slate-700">+30分</button>
-              <button type="button" onclick="addMinutes(60)" class="text-[11px] px-2 py-0.5 bg-slate-100 hover:bg-slate-200 rounded text-slate-700">+60分</button>
+            <label class="block text-xs font-bold text-slate-600 mb-1">時間 (訖)</label>
+            <input type="time" id="editEndTime" class="w-full border border-slate-300 rounded-xl px-3 py-2 focus:ring-2 focus:ring-indigo-500 outline-none" />
+            <div class="flex gap-1.5 mt-1.5">
+              <button type="button" onclick="addMinutes(15)" class="text-[11px] font-medium px-2 py-0.5 bg-slate-100 hover:bg-slate-200 rounded-md text-slate-700">+15分</button>
+              <button type="button" onclick="addMinutes(30)" class="text-[11px] font-medium px-2 py-0.5 bg-slate-100 hover:bg-slate-200 rounded-md text-slate-700">+30分</button>
+              <button type="button" onclick="addMinutes(60)" class="text-[11px] font-medium px-2 py-0.5 bg-slate-100 hover:bg-slate-200 rounded-md text-slate-700">+60分</button>
             </div>
           </div>
         </div>
 
         <div>
-          <label class="block text-xs font-semibold text-slate-600 mb-1">案由</label>
-          <input type="text" id="editCause" placeholder="例如：跟蹤騷擾防制法、詐欺" class="w-full border border-slate-300 rounded-lg px-3 py-2 focus:ring-2 focus:ring-indigo-500 outline-none" />
+          <label class="block text-xs font-bold text-slate-600 mb-1">案由</label>
+          <input type="text" id="editCause" placeholder="例如：跟蹤騷擾防制法、詐欺" class="w-full border border-slate-300 rounded-xl px-3 py-2 focus:ring-2 focus:ring-indigo-500 outline-none" />
         </div>
 
         <div class="grid grid-cols-2 gap-3">
           <div>
-            <label class="block text-xs font-semibold text-slate-600 mb-1">檢察官</label>
-            <input type="text" id="editProsecutor" placeholder="例如：李XX" class="w-full border border-slate-300 rounded-lg px-3 py-2 focus:ring-2 focus:ring-indigo-500 outline-none" />
+            <label class="block text-xs font-bold text-slate-600 mb-1">檢察官</label>
+            <input type="text" id="editProsecutor" placeholder="例如：李XX" class="w-full border border-slate-300 rounded-xl px-3 py-2 focus:ring-2 focus:ring-indigo-500 outline-none" />
           </div>
           <div>
-            <label class="block text-xs font-semibold text-slate-600 mb-1">股別</label>
-            <input type="text" id="editDivision" placeholder="例如：日" class="w-full border border-slate-300 rounded-lg px-3 py-2 focus:ring-2 focus:ring-indigo-500 outline-none" />
+            <label class="block text-xs font-bold text-slate-600 mb-1">股別</label>
+            <input type="text" id="editDivision" placeholder="例如：日" class="w-full border border-slate-300 rounded-xl px-3 py-2 focus:ring-2 focus:ring-indigo-500 outline-none" />
           </div>
         </div>
 
         <div class="flex items-center gap-2 pt-1">
           <input type="checkbox" id="editIsOfficer" class="w-4 h-4 text-amber-600 rounded border-slate-300 focus:ring-amber-500" />
-          <label for="editIsOfficer" class="text-sm font-medium text-amber-800">★ 事務官開庭標記</label>
+          <label for="editIsOfficer" class="text-sm font-bold text-amber-800">★ 事務官開庭標記</label>
         </div>
 
         <div>
-          <label class="block text-xs font-semibold text-slate-600 mb-1">開庭重點備註 (會同步顯示於手機)</label>
-          <textarea id="editNote" rows="2" placeholder="輸入訊問重點、傳喚證人或卷證提醒..." class="w-full border border-slate-300 rounded-lg px-3 py-2 text-xs focus:ring-2 focus:ring-indigo-500 outline-none"></textarea>
+          <label class="block text-xs font-bold text-slate-600 mb-1">開庭重點筆記 (會同步顯示於月曆卡片與手機)</label>
+          <textarea id="editNote" rows="2" placeholder="輸入訊問重點、傳喚證人或卷證提醒..." class="w-full border border-slate-300 rounded-xl px-3 py-2 text-xs focus:ring-2 focus:ring-indigo-500 outline-none"></textarea>
         </div>
 
         <div class="pt-3 border-t border-slate-200 flex items-center justify-between">
-          <button type="button" id="btnDeleteHearing" onclick="deleteCurrentHearing()" class="px-3 py-2 text-xs font-medium text-rose-600 hover:bg-rose-50 rounded-lg">
+          <button type="button" id="btnDeleteHearing" onclick="deleteCurrentHearing()" class="px-3 py-2 text-xs font-bold text-rose-600 hover:bg-rose-50 rounded-xl">
             🗑 刪除此筆庭期
           </button>
           <div class="flex gap-2">
-            <button type="button" onclick="closeModal('editModal')" class="px-4 py-2 text-sm text-slate-600 hover:bg-slate-100 rounded-lg">取消</button>
-            <button type="submit" class="px-5 py-2 text-sm font-medium bg-indigo-600 hover:bg-indigo-500 text-white rounded-lg shadow">儲存並同步</button>
+            <button type="button" onclick="closeModal('editModal')" class="px-4 py-2 text-sm text-slate-600 hover:bg-slate-100 rounded-xl">取消</button>
+            <button type="submit" class="px-5 py-2 text-sm font-bold bg-indigo-600 hover:bg-indigo-500 text-white rounded-xl shadow">儲存並同步</button>
           </div>
         </div>
       </form>
     </div>
   </div>
 
-  <!-- 3. 手機同步與資料庫空間設定視窗 -->
+  <!-- 3. 手機同步設定視窗 -->
   <div id="syncHelpModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 hidden items-center justify-center p-3">
     <div class="bg-white rounded-2xl max-w-md w-full shadow-2xl overflow-hidden">
       <div class="px-5 py-4 bg-emerald-800 text-white flex items-center justify-between">
-        <h2 class="font-bold text-base">📱 手機與電腦同步設定</h2>
+        <h2 class="font-bold text-base">📱 手機與電腦即時同步設定</h2>
         <button onclick="closeModal('syncHelpModal')" class="text-emerald-200 hover:text-white text-xl leading-none">&times;</button>
       </div>
       <div class="p-5 space-y-4 text-sm text-slate-700">
         <p class="text-xs text-slate-600 leading-relaxed">
-          本網頁已內建連接您的專屬資料庫 (<code class="bg-slate-100 px-1 rounded">court-schedule-sync</code>)。只要在電腦與手機開啟相同的 Netlify 網址並設定<strong>相同的專屬通行碼</strong>，資料就會在 1 秒內自動雙向同步。
+          已連接您的專屬雲端資料庫 (<code class="bg-slate-100 px-1 rounded">court-schedule-sync</code>)。設定一組您的<strong>專屬通行碼</strong>並把下方連結傳到手機開啟，電腦與手機就會在 1 秒內自動雙向同步。
         </p>
         <div>
-          <label class="block text-xs font-bold text-slate-700 mb-1">專屬同步通行碼 (避免與他人混用)</label>
+          <label class="block text-xs font-bold text-slate-700 mb-1">專屬同步通行碼 (英數字，例如 lee2026)</label>
           <div class="flex gap-2">
-            <input type="text" id="roomKeyInput" placeholder="例如：lee_court_2026" class="flex-1 border border-slate-300 rounded-lg px-3 py-2 text-sm font-mono" />
-            <button onclick="saveRoomKey()" class="bg-emerald-700 hover:bg-emerald-600 text-white px-4 py-2 rounded-lg text-xs font-medium">套用</button>
+            <input type="text" id="roomKeyInput" placeholder="例如：lee2026" class="flex-1 border border-slate-300 rounded-xl px-3 py-2 text-sm font-mono" />
+            <button onclick="saveRoomKey()" class="bg-emerald-700 hover:bg-emerald-600 text-white px-4 py-2 rounded-xl text-xs font-bold">套用</button>
           </div>
         </div>
         <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 space-y-2">
-          <div class="text-xs font-bold text-slate-700">一鍵免輸入手機同步連結：</div>
-          <input type="text" id="shareSyncUrl" readonly class="w-full bg-white border border-slate-300 rounded px-2.5 py-1.5 text-xs font-mono text-slate-600" />
-          <button onclick="copySyncUrl()" class="w-full bg-slate-800 hover:bg-slate-700 text-white py-2 rounded-lg text-xs font-medium">
+          <div class="text-xs font-bold text-slate-700">一鍵免設定手機同步網址：</div>
+          <input type="text" id="shareSyncUrl" readonly class="w-full bg-white border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs font-mono text-slate-600" />
+          <button onclick="copySyncUrl()" class="w-full bg-slate-800 hover:bg-slate-700 text-white py-2.5 rounded-xl text-xs font-bold">
             複製手機專屬同步網址 (傳到 LINE 開啟即可)
           </button>
         </div>
@@ -237,14 +296,13 @@
   </div>
 
   <!-- Toast 提示訊息 -->
-  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 bg-slate-900 text-white text-xs sm:text-sm px-4 py-2.5 rounded-full shadow-lg z-50 hidden transition-opacity"></div>
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 bg-slate-900 text-white text-xs sm:text-sm px-4 py-2.5 rounded-full shadow-xl z-50 hidden transition-opacity"></div>
 
-  <!-- Firebase SDK (模組化匯入) -->
+  <!-- Firebase SDK -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
     import { getDatabase, ref, onValue, set, remove, update } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-database.js";
 
-    // 已直接寫入您的 court-schedule-sync 專案金鑰
     const firebaseConfig = {
       apiKey: "AIzaSyDczhzbLPqihr4f5ZduyRcxnwLdzcGz3Zo",
       authDomain: "court-schedule-sync.firebaseapp.com",
@@ -259,14 +317,12 @@
     const app = initializeApp(firebaseConfig);
     const db = getDatabase(app);
 
-    // 狀態管理
     let hearings = {};
     let currentYear = new Date().getFullYear();
-    let currentMonth = new Date().getMonth(); // 0-11
+    let currentMonth = new Date().getMonth();
     let currentView = window.innerWidth < 640 ? 'list' : 'calendar';
     let unsubscribeDb = null;
 
-    // 取得或設定通行碼 (支援網址參數 ?key=xxx 自動帶入)
     const urlParams = new URLSearchParams(window.location.search);
     let roomKey = urlParams.get('key') || localStorage.getItem('court_room_key') || 'default_prosecutor';
     if (urlParams.get('key')) {
@@ -304,12 +360,49 @@
       );
     }
 
-    // 案號去前導零 (例如 115他010095 -> 115他10095)
+    // 案件字別顏色識別系統 (對應圖例配色)
+    function getCaseStyle(caseNo = '', isOfficer = false) {
+      if (caseNo.includes('調')) {
+        return {
+          category: '調',
+          borderLeft: 'border-l-emerald-500',
+          cardBg: isOfficer ? 'bg-amber-50/60 hover:bg-emerald-50/70' : 'bg-white hover:bg-emerald-50/50',
+          badgeBg: 'bg-emerald-50 text-emerald-700 border-emerald-200',
+          caseColor: 'text-emerald-950'
+        };
+      }
+      if (caseNo.includes('選') || caseNo.includes('專') || caseNo.includes('醫') || caseNo.includes('重大')) {
+        return {
+          category: '選',
+          borderLeft: 'border-l-purple-500',
+          cardBg: isOfficer ? 'bg-amber-50/60 hover:bg-purple-50/70' : 'bg-white hover:bg-purple-50/50',
+          badgeBg: 'bg-purple-50 text-purple-700 border-purple-200',
+          caseColor: 'text-purple-950'
+        };
+      }
+      if (caseNo.includes('他')) {
+        return {
+          category: '他',
+          borderLeft: 'border-l-sky-500',
+          cardBg: isOfficer ? 'bg-amber-50/60 hover:bg-sky-50/70' : 'bg-white hover:bg-sky-50/50',
+          badgeBg: 'bg-sky-50 text-sky-700 border-sky-200',
+          caseColor: 'text-sky-950'
+        };
+      }
+      // 預設「偵」字案或其他刑事偵查案
+      return {
+        category: '偵',
+        borderLeft: 'border-l-rose-500',
+        cardBg: isOfficer ? 'bg-amber-50/60 hover:bg-rose-50/70' : 'bg-white hover:bg-rose-50/50',
+        badgeBg: 'bg-rose-50 text-rose-700 border-rose-200',
+        caseColor: 'text-rose-950'
+      };
+    }
+
     function normalizeCaseNo(raw) {
       return raw.trim().replace(/^(\d+[^\d]+)0+(\d+)$/, '$1$2');
     }
 
-    // 民國年轉西元 YYYY-MM-DD
     function rocToIsoDate(rocStr) {
       const parts = rocStr.trim().split('/');
       if (parts.length !== 3) return null;
@@ -319,7 +412,6 @@
       return `${year}-${month}-${day}`;
     }
 
-    // 解析 PPCMD105R 貼上文字
     window.processImport = async function() {
       const rawText = document.getElementById('pasteInput').value;
       if (!rawText.trim()) {
@@ -331,7 +423,6 @@
       const parsedMap = new Map();
 
       for (const line of lines) {
-        // 尋找包含民國日期 (如 115/12/02) 與時間 (如 09:30) 的資料列
         const dateMatch = line.match(/(\d{2,3}\/\d{1,2}\/\d{1,2})/);
         const timeMatches = line.match(/\b\d{2}:\d{2}\b/g);
         if (!dateMatch || !timeMatches || timeMatches.length === 0) continue;
@@ -343,7 +434,6 @@
         let prosecutor = '', division = '', startTime = '', endTime = '', caseNo = '', cause = '', isOfficer = false;
 
         if (cols.length >= 6) {
-          // 標準 Tab 分隔表格列
           const dateIdx = cols.findIndex(c => /^\d{2,3}\/\d{1,2}\/\d{1,2}$/.test(c));
           if (dateIdx !== -1) {
             prosecutor = dateIdx >= 2 ? cols[dateIdx - 2] : '';
@@ -356,7 +446,6 @@
             isOfficer = rest.includes('★');
           }
         } else {
-          // 空白分隔備援解析
           startTime = timeMatches[0];
           endTime = timeMatches[1] || '';
           const caseMatch = line.match(/(\d{2,3}[^\s\d]{1,3}\d{3,6})/);
@@ -370,7 +459,6 @@
 
         if (!caseNo || !startTime) continue;
 
-        // 合併同一天、同起始時間、同案號的空白訖時紀錄
         const dedupKey = `${isoDate}_${startTime}_${caseNo}`;
         const existing = parsedMap.get(dedupKey);
         if (!existing || (!existing.endTime && endTime)) {
@@ -392,7 +480,6 @@
         return;
       }
 
-      // 比對現有資料庫去重並寫入 Firebase
       const existingSignatures = new Set(
         Object.values(hearings).map(h => `${h.date}_${h.startTime}_${normalizeCaseNo(h.caseNo)}`)
       );
@@ -403,7 +490,6 @@
 
       for (const [sig, item] of parsedMap.entries()) {
         if (existingSignatures.has(sig)) {
-          // 若舊資料缺少訖時而新資料有補齊，則自動更新該筆
           const foundEntry = Object.entries(hearings).find(([, h]) => `${h.date}_${h.startTime}_${normalizeCaseNo(h.caseNo)}` === sig);
           if (foundEntry && !foundEntry[1].endTime && item.endTime) {
             updates[`schedules/${roomKey}/${foundEntry[0]}/endTime`] = item.endTime;
@@ -424,7 +510,6 @@
 
       if (Object.keys(updates).length > 0) {
         await update(ref(db), updates);
-        // 自動跳轉至第一筆匯入資料的月份
         const firstDate = Array.from(parsedMap.values())[0].date;
         const [y, m] = firstDate.split('-').map(Number);
         currentYear = y;
@@ -436,35 +521,56 @@
       showToast(`同步完成：新增/更新 ${addedCount} 筆，自動排除重複 ${skippedCount} 筆`);
     };
 
-    // 渲染月曆與清單
-    function renderAll() {
+    window.renderAll = function() {
       const rocYear = currentYear - 1911;
-      document.getElementById('currentMonthLabel').textContent = `${rocYear}年 ${currentMonth + 1}月 (${currentYear})`;
+      document.getElementById('currentMonthLabel').textContent = `${currentYear}年 ${currentMonth + 1}月`;
+      document.getElementById('rocYearBadge').textContent = `民國 ${rocYear} 年`;
 
       const allList = Object.values(hearings);
       document.getElementById('emptyBanner').classList.toggle('hidden', allList.length > 0);
 
       const monthPrefix = `${currentYear}-${String(currentMonth + 1).padStart(2, '0')}`;
-      const monthItems = allList.filter(h => h.date && h.date.startsWith(monthPrefix));
-      document.getElementById('monthCountBadge').textContent = `本月 ${monthItems.length} 庭`;
+      const monthAll = allList.filter(h => h.date && h.date.startsWith(monthPrefix));
 
-      renderCalendar(monthItems);
-      renderList(monthItems);
+      // 更新統計列
+      document.getElementById('statTotal').textContent = monthAll.length;
+      document.getElementById('statZhen').textContent = monthAll.filter(h => getCaseStyle(h.caseNo).category === '偵').length;
+      document.getElementById('statTa').textContent = monthAll.filter(h => getCaseStyle(h.caseNo).category === '他').length;
+      document.getElementById('statOfficer').textContent = monthAll.filter(h => h.isOfficer).length;
+
+      // 套用搜尋與字別篩選
+      const keyword = (document.getElementById('searchInput').value || '').trim().toLowerCase();
+      const typeFilter = document.getElementById('typeFilter').value;
+
+      const filteredMonth = monthAll.filter(h => {
+        if (typeFilter === 'OFFICER' && !h.isOfficer) return false;
+        if (typeFilter !== 'ALL' && typeFilter !== 'OFFICER') {
+          if (getCaseStyle(h.caseNo).category !== typeFilter) return false;
+        }
+        if (keyword) {
+          const hay = `${h.caseNo} ${h.cause} ${h.division} ${h.note}`.toLowerCase();
+          if (!hay.includes(keyword)) return false;
+        }
+        return true;
+      });
+
+      renderCalendar(filteredMonth);
+      renderList(filteredMonth);
       updateViewButtons();
-    }
+    };
 
     function renderCalendar(monthItems) {
       const container = document.getElementById('calendarCells');
       container.innerHTML = '';
 
       const firstDayOfMonth = new Date(currentYear, currentMonth, 1);
-      // 週一為首日換算: 週日(0)->6, 週一(1)->0 ... 週六(6)->5
+      // 週一為首日換算
       const startWeekday = (firstDayOfMonth.getDay() + 6) % 7;
       const daysInMonth = new Date(currentYear, currentMonth + 1, 0).getDate();
+      const prevMonthDays = new Date(currentYear, currentMonth, 0).getDate();
       const totalCells = Math.ceil((startWeekday + daysInMonth) / 7) * 7;
       const todayStr = new Date().toISOString().slice(0, 10);
 
-      // 按日期分組並依時間排序
       const byDate = {};
       for (const item of monthItems) {
         if (!byDate[item.date]) byDate[item.date] = [];
@@ -478,8 +584,13 @@
         const dayNum = i - startWeekday + 1;
         const cell = document.createElement('div');
 
+        // 上個月 / 下個月補白格
         if (dayNum < 1 || dayNum > daysInMonth) {
-          cell.className = 'min-h-[110px] sm:min-h-[135px] bg-slate-50/70 p-1.5';
+          const otherDay = dayNum < 1
+            ? `${currentMonth === 0 ? 12 : currentMonth}/${prevMonthDays + dayNum}`
+            : `${currentMonth + 2 > 12 ? 1 : currentMonth + 2}/${dayNum - daysInMonth}`;
+          cell.className = 'min-h-[125px] sm:min-h-[155px] bg-slate-50/80 p-2';
+          cell.innerHTML = `<span class="text-xs font-semibold text-slate-400">${otherDay}</span>`;
           container.appendChild(cell);
           continue;
         }
@@ -487,45 +598,47 @@
         const dateStr = `${currentYear}-${String(currentMonth + 1).padStart(2, '0')}-${String(dayNum).padStart(2, '0')}`;
         const isToday = dateStr === todayStr;
         const isWeekend = (i % 7) >= 5;
+        const dayHearings = byDate[dateStr] || [];
 
-        cell.className = `min-h-[115px] sm:min-h-[145px] p-1.5 flex flex-col transition group ${isToday ? 'bg-indigo-50/50' : 'bg-white hover:bg-slate-50/60'}`;
+        cell.className = `min-h-[125px] sm:min-h-[160px] p-1.5 sm:p-2 flex flex-col transition group ${isToday ? 'bg-indigo-50/40' : 'bg-white hover:bg-slate-50/60'}`;
 
-        // 日期標頭列
+        // 日期標頭列 (左側日期圓圈 + 右側幾庭徽章與新增鈕)
         const header = document.createElement('div');
-        header.className = 'flex items-center justify-between mb-1';
+        header.className = 'flex items-center justify-between mb-1.5';
         header.innerHTML = `
-          <span class="text-xs font-bold w-6 h-6 flex items-center justify-center rounded-full ${isToday ? 'bg-indigo-600 text-white' : isWeekend ? 'text-rose-600' : 'text-slate-700'}">
-            ${dayNum}
-          </span>
-          <button onclick="openEditModal(null, '${dateStr}')" title="新增此日庭期" class="opacity-0 group-hover:opacity-100 focus:opacity-100 text-xs font-bold text-slate-400 hover:text-indigo-600 px-1.5 rounded">
-            ＋
-          </button>
+          <div class="flex items-center gap-1">
+            <span class="text-xs font-extrabold w-6 h-6 flex items-center justify-center rounded-full ${isToday ? 'bg-indigo-600 text-white shadow-xs' : isWeekend ? 'text-rose-600' : 'text-slate-700'}">
+              ${dayNum}
+            </span>
+            <button onclick="openEditModal(null, '${dateStr}')" title="新增此日庭期" class="opacity-0 group-hover:opacity-100 focus:opacity-100 text-xs font-bold text-slate-400 hover:text-indigo-600 px-1 rounded transition">
+              ＋
+            </button>
+          </div>
+          ${dayHearings.length > 0 ? `<span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-slate-100 text-slate-600">${dayHearings.length}庭</span>` : ''}
         `;
         cell.appendChild(header);
 
-        // 庭期卡片列表
+        // 庭期卡片列表 (白底 + 左側案件字別粗色條)
         const listWrap = document.createElement('div');
-        listWrap.className = 'space-y-1 flex-1';
+        listWrap.className = 'space-y-1.5 flex-1';
 
-        const dayHearings = byDate[dateStr] || [];
         for (const h of dayHearings) {
+          const style = getCaseStyle(h.caseNo, h.isOfficer);
           const card = document.createElement('div');
           card.onclick = () => openEditModal(h.id);
-          card.className = `cursor-pointer rounded-md px-1.5 py-1 text-[11px] leading-snug border transition shadow-2xs ${
-            h.isOfficer
-              ? 'bg-amber-50 border-amber-300 hover:bg-amber-100 text-amber-950'
-              : 'bg-indigo-50/80 border-indigo-200 hover:bg-indigo-100 text-slate-800'
-          }`;
+          card.className = `cursor-pointer rounded-lg border border-slate-200/90 border-l-4 ${style.borderLeft} ${style.cardBg} px-2 py-1.5 shadow-2xs transition`;
 
           const timeLabel = h.endTime ? `${h.startTime}-${h.endTime}` : h.startTime;
+          const divLabel = h.division ? ` (${escapeHtml(h.division)}股)` : '';
+
           card.innerHTML = `
-            <div class="flex items-center justify-between gap-1 font-bold text-indigo-950">
-              <span class="font-mono text-[10px] text-indigo-700">${timeLabel}</span>
-              ${h.isOfficer ? '<span class="text-[9px] bg-amber-500 text-white px-1 rounded">★事務官</span>' : ''}
+            <div class="flex items-center justify-between gap-1 mb-0.5">
+              <span class="font-mono text-[10px] font-bold text-slate-500">${timeLabel}</span>
+              ${h.isOfficer ? '<span class="text-[9px] font-bold bg-amber-100 text-amber-800 border border-amber-300 px-1 rounded">★事務官</span>' : ''}
             </div>
-            <div class="font-bold truncate text-slate-900">${escapeHtml(h.caseNo)}</div>
-            <div class="text-[10px] text-slate-600 truncate">${escapeHtml(h.cause || '')}</div>
-            ${h.note ? `<div class="text-[10px] text-emerald-700 font-medium truncate mt-0.5">📝 ${escapeHtml(h.note)}</div>` : ''}
+            <div class="font-extrabold text-xs leading-tight truncate ${style.caseColor}">${escapeHtml(h.caseNo)}</div>
+            <div class="text-[11px] text-slate-600 truncate mt-0.5">${escapeHtml(h.cause || '未填案由')}${divLabel}</div>
+            ${h.note ? `<div class="text-[10px] text-emerald-700 font-semibold truncate mt-1 bg-emerald-50/80 px-1 py-0.5 rounded">📝 ${escapeHtml(h.note)}</div>` : ''}
           `;
           listWrap.appendChild(card);
         }
@@ -540,7 +653,7 @@
       container.innerHTML = '';
 
       if (monthItems.length === 0) {
-        container.innerHTML = `<div class="bg-white rounded-xl p-8 text-center text-sm text-slate-500 border border-slate-200">本月尚無庭期紀錄</div>`;
+        container.innerHTML = `<div class="bg-white rounded-2xl p-8 text-center text-sm text-slate-500 border border-slate-200">目前篩選條件下無庭期紀錄</div>`;
         return;
       }
 
@@ -558,39 +671,39 @@
           const dObj = new Date(h.date + 'T00:00:00');
           const [y, m, d] = h.date.split('-').map(Number);
           const dateHeader = document.createElement('div');
-          dateHeader.className = 'text-xs font-bold text-slate-600 pt-2 pb-1 px-1 flex items-center justify-between';
+          dateHeader.className = 'text-xs font-extrabold text-slate-700 pt-2 pb-1 px-1 flex items-center justify-between';
           dateHeader.innerHTML = `
-            <span>${y - 1911}/${String(m).padStart(2, '0')}/${String(d).padStart(2, '0')} (${weekNames[dObj.getDay()]})</span>
-            <button onclick="openEditModal(null, '${h.date}')" class="text-indigo-600 hover:underline">+ 新增</button>
+            <span>📅 ${y - 1911}/${String(m).padStart(2, '0')}/${String(d).padStart(2, '0')} (${weekNames[dObj.getDay()]})</span>
+            <button onclick="openEditModal(null, '${h.date}')" class="text-indigo-600 hover:underline font-bold">+ 新增庭期</button>
           `;
           container.appendChild(dateHeader);
         }
 
+        const style = getCaseStyle(h.caseNo, h.isOfficer);
         const row = document.createElement('div');
         row.onclick = () => openEditModal(h.id);
-        row.className = 'bg-white rounded-xl border border-slate-200 p-3.5 shadow-2xs active:scale-[0.99] transition cursor-pointer flex items-center justify-between gap-3';
+        row.className = `bg-white rounded-xl border border-slate-200 border-l-4 ${style.borderLeft} p-3.5 shadow-2xs active:scale-[0.99] transition cursor-pointer flex items-center justify-between gap-3`;
         const timeLabel = h.endTime ? `${h.startTime} ~ ${h.endTime}` : h.startTime;
 
         row.innerHTML = `
           <div class="min-w-0 flex-1">
-            <div class="flex items-center gap-2 mb-1">
-              <span class="font-mono text-xs font-bold px-2 py-0.5 rounded bg-indigo-50 text-indigo-700">${timeLabel}</span>
-              <span class="font-bold text-sm text-slate-900">${escapeHtml(h.caseNo)}</span>
-              ${h.isOfficer ? '<span class="text-[10px] font-bold bg-amber-100 text-amber-800 px-1.5 py-0.5 rounded">★事務官</span>' : ''}
+            <div class="flex items-center flex-wrap gap-2 mb-1">
+              <span class="font-mono text-xs font-bold px-2 py-0.5 rounded bg-slate-100 text-slate-700">${timeLabel}</span>
+              <span class="font-extrabold text-sm ${style.caseColor}">${escapeHtml(h.caseNo)}</span>
+              ${h.isOfficer ? '<span class="text-[10px] font-bold bg-amber-100 text-amber-800 border border-amber-300 px-1.5 py-0.5 rounded">★事務官</span>' : ''}
             </div>
             <div class="text-xs text-slate-600 truncate">
               ${escapeHtml(h.cause || '未填案由')}
-              ${h.division ? ` · ${escapeHtml(h.division)}股` : ''}
+              ${h.division ? ` · (${escapeHtml(h.division)}股)` : ''}
             </div>
-            ${h.note ? `<div class="text-xs text-emerald-700 mt-1 bg-emerald-50 px-2 py-1 rounded">📝 ${escapeHtml(h.note)}</div>` : ''}
+            ${h.note ? `<div class="text-xs text-emerald-700 font-medium mt-1.5 bg-emerald-50 px-2.5 py-1 rounded-lg">📝 ${escapeHtml(h.note)}</div>` : ''}
           </div>
-          <div class="text-slate-400 text-sm">✎</div>
+          <div class="text-slate-400 text-sm px-1">✎</div>
         `;
         container.appendChild(row);
       }
     }
 
-    // 編輯與新增操作
     window.openEditModal = function(id = null, presetDate = null) {
       const form = document.getElementById('editForm');
       form.reset();
@@ -615,7 +728,6 @@
         const defaultDate = presetDate || `${currentYear}-${String(currentMonth + 1).padStart(2, '0')}-${String(new Date().getDate()).padStart(2, '0')}`;
         document.getElementById('editDate').value = defaultDate;
         document.getElementById('editStartTime').value = '09:30';
-        // 自動帶入最近一筆的檢察官與股別
         const sample = Object.values(hearings)[0];
         if (sample) {
           document.getElementById('editProsecutor').value = sample.prosecutor || '';
@@ -647,7 +759,7 @@
 
       await set(ref(db, `schedules/${roomKey}/${id}`), payload);
       closeModal('editModal');
-      showToast('已儲存並同步至雲端');
+      showToast('已儲存並即時同步至手機');
     };
 
     window.deleteCurrentHearing = async function() {
@@ -657,6 +769,16 @@
       await remove(ref(db, `schedules/${roomKey}/${id}`));
       closeModal('editModal');
       showToast('已刪除該筆庭期');
+    };
+
+    window.clearAllHearings = async function() {
+      if (Object.keys(hearings).length === 0) {
+        showToast('目前沒有可清空的資料');
+        return;
+      }
+      if (!confirm('⚠️ 確定要清空所有雲端庭期資料嗎？此操作會同步清空手機上的紀錄且無法復原！')) return;
+      await remove(ref(db, `schedules/${roomKey}`));
+      showToast('已清空所有庭期資料');
     };
 
     window.addMinutes = function(mins) {
@@ -669,7 +791,6 @@
       document.getElementById('editEndTime').value = `${nh}:${nm}`;
     };
 
-    // 導覽與視圖切換
     window.changeMonth = function(delta) {
       currentMonth += delta;
       if (currentMonth > 11) { currentMonth = 0; currentYear++; }
@@ -694,14 +815,13 @@
       document.getElementById('calendarView').classList.toggle('hidden', !isCal);
       document.getElementById('listView').classList.toggle('hidden', isCal);
       document.getElementById('btnViewCalendar').className = isCal
-        ? 'px-2.5 py-1 rounded-md bg-white text-slate-900 shadow-sm'
-        : 'px-2.5 py-1 rounded-md text-slate-600 hover:text-slate-900';
+        ? 'px-3 py-1.5 rounded-lg bg-white text-indigo-700 shadow-xs transition'
+        : 'px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 transition';
       document.getElementById('btnViewList').className = !isCal
-        ? 'px-2.5 py-1 rounded-md bg-white text-slate-900 shadow-sm'
-        : 'px-2.5 py-1 rounded-md text-slate-600 hover:text-slate-900';
+        ? 'px-3 py-1.5 rounded-lg bg-white text-indigo-700 shadow-xs transition'
+        : 'px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 transition';
     }
 
-    // 同步設定視窗
     window.openSyncHelpModal = function() {
       document.getElementById('roomKeyInput').value = roomKey;
       updateShareUrl();
@@ -730,10 +850,9 @@
       const input = document.getElementById('shareSyncUrl');
       input.select();
       navigator.clipboard.writeText(input.value);
-      showToast('已複製手機同步連結！傳到手機開啟即可自動同步');
+      showToast('已複製手機同步連結！傳到 LINE 開啟即可自動同步');
     };
 
-    // 通用工具函式
     window.openImportModal = () => { openModal('importModal'); setTimeout(() => document.getElementById('pasteInput').focus(), 100); };
     window.openModal = (id) => { const el = document.getElementById(id); el.classList.remove('hidden'); el.classList.add('flex'); };
     window.closeModal = (id) => { const el = document.getElementById(id); el.classList.add('hidden'); el.classList.remove('flex'); };
@@ -750,7 +869,6 @@
       window._toastTimer = setTimeout(() => t.classList.add('hidden'), 3200);
     }
 
-    // 啟動連線
     connectFirebase();
   </script>
 </body>
