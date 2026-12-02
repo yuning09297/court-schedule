@@ -26,7 +26,7 @@
 </head>
 <body class="min-h-screen flex flex-col">
 
-  <!-- 頂部深色橫幅 (延續您喜歡的視覺設計) -->
+  <!-- 頂部深色橫幅 -->
   <header class="bg-gradient-to-r from-[#0f172a] via-[#1e293b] to-[#0f172a] text-white shadow-lg no-print">
     <div class="max-w-[1440px] mx-auto px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3">
       <div class="flex items-center gap-3">
@@ -49,7 +49,7 @@
         </div>
       </div>
 
-      <!-- 工具列按鈕 (已移除匯出功能，保留雲端同步設定) -->
+      <!-- 工具列按鈕 -->
       <div class="flex flex-wrap items-center gap-2">
         <button onclick="openImportModal()" class="bg-indigo-600 hover:bg-indigo-500 active:bg-indigo-700 text-white text-xs sm:text-sm font-medium px-3.5 py-2 rounded-lg shadow transition flex items-center gap-1.5">
           <span>📋 貼上系統資料</span>
@@ -131,11 +131,11 @@
 
         <div class="flex flex-wrap items-center gap-1.5 text-[11px]">
           <span class="text-slate-400 mr-0.5">案號字別識別：</span>
-          <span class="px-2 py-0.5 rounded bg-rose-50 text-rose-700 border border-rose-200 font-bold">偵字案</span>
-          <span class="px-2 py-0.5 rounded bg-sky-50 text-sky-700 border border-sky-200 font-bold">他字案</span>
-          <span class="px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 border border-emerald-200 font-bold">調偵/調字</span>
-          <span class="px-2 py-0.5 rounded bg-purple-50 text-purple-700 border border-purple-200 font-bold">選偵/專字</span>
-          <span class="px-2 py-0.5 rounded bg-amber-50 text-amber-800 border border-amber-300 font-bold">★事務官</span>
+          <span class="px-2 py-0.5 rounded bg-rose-100 text-rose-800 border border-rose-300 font-bold">偵字案</span>
+          <span class="px-2 py-0.5 rounded bg-sky-100 text-sky-800 border border-sky-300 font-bold">他字案</span>
+          <span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 border border-emerald-300 font-bold">調偵/調字</span>
+          <span class="px-2 py-0.5 rounded bg-purple-100 text-purple-800 border border-purple-300 font-bold">選偵/專字</span>
+          <span class="px-2 py-0.5 rounded bg-amber-100 text-amber-800 border border-amber-300 font-bold">★事務官</span>
         </div>
       </div>
     </div>
@@ -360,42 +360,42 @@
       );
     }
 
-    // 案件字別顏色識別系統 (對應圖例配色)
-    function getCaseStyle(caseNo = '', isOfficer = false) {
+    // 案件字別整塊色塊識別系統（包含飽和淡色底與同色系外框）
+    function getCaseStyle(caseNo = '') {
       if (caseNo.includes('調')) {
         return {
           category: '調',
-          borderLeft: 'border-l-emerald-500',
-          cardBg: isOfficer ? 'bg-amber-50/60 hover:bg-emerald-50/70' : 'bg-white hover:bg-emerald-50/50',
-          badgeBg: 'bg-emerald-50 text-emerald-700 border-emerald-200',
-          caseColor: 'text-emerald-950'
+          cardStyle: 'bg-emerald-50/90 hover:bg-emerald-100/90 border-emerald-200 border-l-emerald-500',
+          timeColor: 'text-emerald-800',
+          caseColor: 'text-emerald-950',
+          subColor: 'text-emerald-800/80'
         };
       }
       if (caseNo.includes('選') || caseNo.includes('專') || caseNo.includes('醫') || caseNo.includes('重大')) {
         return {
           category: '選',
-          borderLeft: 'border-l-purple-500',
-          cardBg: isOfficer ? 'bg-amber-50/60 hover:bg-purple-50/70' : 'bg-white hover:bg-purple-50/50',
-          badgeBg: 'bg-purple-50 text-purple-700 border-purple-200',
-          caseColor: 'text-purple-950'
+          cardStyle: 'bg-purple-50/90 hover:bg-purple-100/90 border-purple-200 border-l-purple-500',
+          timeColor: 'text-purple-800',
+          caseColor: 'text-purple-950',
+          subColor: 'text-purple-800/80'
         };
       }
       if (caseNo.includes('他')) {
         return {
           category: '他',
-          borderLeft: 'border-l-sky-500',
-          cardBg: isOfficer ? 'bg-amber-50/60 hover:bg-sky-50/70' : 'bg-white hover:bg-sky-50/50',
-          badgeBg: 'bg-sky-50 text-sky-700 border-sky-200',
-          caseColor: 'text-sky-950'
+          cardStyle: 'bg-sky-50/90 hover:bg-sky-100/90 border-sky-200 border-l-sky-500',
+          timeColor: 'text-sky-800',
+          caseColor: 'text-sky-950',
+          subColor: 'text-sky-800/80'
         };
       }
-      // 預設「偵」字案或其他刑事偵查案
+      // 預設「偵」字案（淡粉紅整塊底色 + 紅色左邊條）
       return {
         category: '偵',
-        borderLeft: 'border-l-rose-500',
-        cardBg: isOfficer ? 'bg-amber-50/60 hover:bg-rose-50/70' : 'bg-white hover:bg-rose-50/50',
-        badgeBg: 'bg-rose-50 text-rose-700 border-rose-200',
-        caseColor: 'text-rose-950'
+        cardStyle: 'bg-rose-50/90 hover:bg-rose-100/90 border-rose-200 border-l-rose-500',
+        timeColor: 'text-rose-800',
+        caseColor: 'text-rose-950',
+        subColor: 'text-rose-800/80'
       };
     }
 
@@ -532,13 +532,11 @@
       const monthPrefix = `${currentYear}-${String(currentMonth + 1).padStart(2, '0')}`;
       const monthAll = allList.filter(h => h.date && h.date.startsWith(monthPrefix));
 
-      // 更新統計列
       document.getElementById('statTotal').textContent = monthAll.length;
       document.getElementById('statZhen').textContent = monthAll.filter(h => getCaseStyle(h.caseNo).category === '偵').length;
       document.getElementById('statTa').textContent = monthAll.filter(h => getCaseStyle(h.caseNo).category === '他').length;
       document.getElementById('statOfficer').textContent = monthAll.filter(h => h.isOfficer).length;
 
-      // 套用搜尋與字別篩選
       const keyword = (document.getElementById('searchInput').value || '').trim().toLowerCase();
       const typeFilter = document.getElementById('typeFilter').value;
 
@@ -564,7 +562,6 @@
       container.innerHTML = '';
 
       const firstDayOfMonth = new Date(currentYear, currentMonth, 1);
-      // 週一為首日換算
       const startWeekday = (firstDayOfMonth.getDay() + 6) % 7;
       const daysInMonth = new Date(currentYear, currentMonth + 1, 0).getDate();
       const prevMonthDays = new Date(currentYear, currentMonth, 0).getDate();
@@ -584,7 +581,6 @@
         const dayNum = i - startWeekday + 1;
         const cell = document.createElement('div');
 
-        // 上個月 / 下個月補白格
         if (dayNum < 1 || dayNum > daysInMonth) {
           const otherDay = dayNum < 1
             ? `${currentMonth === 0 ? 12 : currentMonth}/${prevMonthDays + dayNum}`
@@ -602,7 +598,6 @@
 
         cell.className = `min-h-[125px] sm:min-h-[160px] p-1.5 sm:p-2 flex flex-col transition group ${isToday ? 'bg-indigo-50/40' : 'bg-white hover:bg-slate-50/60'}`;
 
-        // 日期標頭列 (左側日期圓圈 + 右側幾庭徽章與新增鈕)
         const header = document.createElement('div');
         header.className = 'flex items-center justify-between mb-1.5';
         header.innerHTML = `
@@ -618,27 +613,26 @@
         `;
         cell.appendChild(header);
 
-        // 庭期卡片列表 (白底 + 左側案件字別粗色條)
         const listWrap = document.createElement('div');
         listWrap.className = 'space-y-1.5 flex-1';
 
         for (const h of dayHearings) {
-          const style = getCaseStyle(h.caseNo, h.isOfficer);
+          const style = getCaseStyle(h.caseNo);
           const card = document.createElement('div');
           card.onclick = () => openEditModal(h.id);
-          card.className = `cursor-pointer rounded-lg border border-slate-200/90 border-l-4 ${style.borderLeft} ${style.cardBg} px-2 py-1.5 shadow-2xs transition`;
+          card.className = `cursor-pointer rounded-lg border border-l-4 ${style.cardStyle} px-2 py-1.5 shadow-2xs transition`;
 
           const timeLabel = h.endTime ? `${h.startTime}-${h.endTime}` : h.startTime;
           const divLabel = h.division ? ` (${escapeHtml(h.division)}股)` : '';
 
           card.innerHTML = `
             <div class="flex items-center justify-between gap-1 mb-0.5">
-              <span class="font-mono text-[10px] font-bold text-slate-500">${timeLabel}</span>
+              <span class="font-mono text-[10px] font-bold ${style.timeColor}">${timeLabel}</span>
               ${h.isOfficer ? '<span class="text-[9px] font-bold bg-amber-100 text-amber-800 border border-amber-300 px-1 rounded">★事務官</span>' : ''}
             </div>
             <div class="font-extrabold text-xs leading-tight truncate ${style.caseColor}">${escapeHtml(h.caseNo)}</div>
-            <div class="text-[11px] text-slate-600 truncate mt-0.5">${escapeHtml(h.cause || '未填案由')}${divLabel}</div>
-            ${h.note ? `<div class="text-[10px] text-emerald-700 font-semibold truncate mt-1 bg-emerald-50/80 px-1 py-0.5 rounded">📝 ${escapeHtml(h.note)}</div>` : ''}
+            <div class="text-[11px] font-medium truncate mt-0.5 ${style.subColor}">${escapeHtml(h.cause || '未填案由')}${divLabel}</div>
+            ${h.note ? `<div class="text-[10px] text-amber-900 font-semibold truncate mt-1 bg-white/80 border border-amber-200/80 px-1 py-0.5 rounded">📝 ${escapeHtml(h.note)}</div>` : ''}
           `;
           listWrap.appendChild(card);
         }
@@ -679,26 +673,26 @@
           container.appendChild(dateHeader);
         }
 
-        const style = getCaseStyle(h.caseNo, h.isOfficer);
+        const style = getCaseStyle(h.caseNo);
         const row = document.createElement('div');
         row.onclick = () => openEditModal(h.id);
-        row.className = `bg-white rounded-xl border border-slate-200 border-l-4 ${style.borderLeft} p-3.5 shadow-2xs active:scale-[0.99] transition cursor-pointer flex items-center justify-between gap-3`;
+        row.className = `rounded-xl border border-l-4 ${style.cardStyle} p-3.5 shadow-2xs active:scale-[0.99] transition cursor-pointer flex items-center justify-between gap-3`;
         const timeLabel = h.endTime ? `${h.startTime} ~ ${h.endTime}` : h.startTime;
 
         row.innerHTML = `
           <div class="min-w-0 flex-1">
             <div class="flex items-center flex-wrap gap-2 mb-1">
-              <span class="font-mono text-xs font-bold px-2 py-0.5 rounded bg-slate-100 text-slate-700">${timeLabel}</span>
+              <span class="font-mono text-xs font-bold px-2 py-0.5 rounded bg-white/80 ${style.timeColor}">${timeLabel}</span>
               <span class="font-extrabold text-sm ${style.caseColor}">${escapeHtml(h.caseNo)}</span>
               ${h.isOfficer ? '<span class="text-[10px] font-bold bg-amber-100 text-amber-800 border border-amber-300 px-1.5 py-0.5 rounded">★事務官</span>' : ''}
             </div>
-            <div class="text-xs text-slate-600 truncate">
+            <div class="text-xs font-medium truncate ${style.subColor}">
               ${escapeHtml(h.cause || '未填案由')}
               ${h.division ? ` · (${escapeHtml(h.division)}股)` : ''}
             </div>
-            ${h.note ? `<div class="text-xs text-emerald-700 font-medium mt-1.5 bg-emerald-50 px-2.5 py-1 rounded-lg">📝 ${escapeHtml(h.note)}</div>` : ''}
+            ${h.note ? `<div class="text-xs text-amber-900 font-medium mt-1.5 bg-white/85 border border-amber-200 px-2.5 py-1 rounded-lg">📝 ${escapeHtml(h.note)}</div>` : ''}
           </div>
-          <div class="text-slate-400 text-sm px-1">✎</div>
+          <div class="text-slate-500 text-sm px-1">✎</div>
         `;
         container.appendChild(row);
       }
