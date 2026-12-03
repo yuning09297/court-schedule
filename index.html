@@ -187,7 +187,9 @@
             <option value="調">調偵/調字 (綠)</option>
             <option value="選">選偵/專字 (紫)</option>
             <option value="OFFICER">★ 事務官開庭</option>
-            <option value="LEAVE">🏖 休假/差假</option>
+            <option value="LEAVE_ALL">🏖 全部休假</option>
+            <option value="LEAVE_CLERK">🏖 書記官休假 (青綠)</option>
+            <option value="LEAVE_PROSECUTOR">🏖 檢察官休假 (金橘)</option>
           </select>
 
           <div class="inline-flex rounded-xl border border-slate-300 p-0.5 bg-slate-100 text-xs font-bold">
@@ -224,7 +226,8 @@
           <span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-900 border border-emerald-300 font-bold">調偵/調字</span>
           <span class="px-2 py-0.5 rounded bg-purple-100 text-purple-900 border border-purple-300 font-bold">選偵/專字</span>
           <span class="px-2 py-0.5 rounded bg-amber-100 text-amber-900 border border-amber-400 font-bold">★事務官</span>
-          <span class="px-2 py-0.5 rounded bg-amber-200/90 text-amber-950 border border-amber-500 font-black">🏖 休假/差假</span>
+          <span class="px-2 py-0.5 rounded bg-teal-100 text-teal-950 border border-teal-500 font-black">🏖 書記官休假</span>
+          <span class="px-2 py-0.5 rounded bg-amber-200/90 text-amber-950 border border-amber-500 font-black">🏖 檢察官休假</span>
           <span class="text-slate-300 mx-0.5">|</span>
           <span class="px-2 py-0.5 rounded bg-orange-50 text-orange-800 border border-orange-200 font-semibold">週六/日</span>
           <span class="px-2 py-0.5 rounded bg-rose-50 text-rose-800 border border-rose-300 font-bold">國定假日</span>
@@ -304,41 +307,66 @@
           </button>
         </div>
 
-        <!-- 共同欄位：日期 -->
+        <!-- 日期區塊（庭期單日 / 休假支援連續區間） -->
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
-            <label class="block text-xs font-bold text-slate-600 mb-1">日期 (西元)</label>
-            <input type="date" id="editDate" required class="w-full border border-slate-300 rounded-xl px-3 py-2 focus:ring-2 focus:ring-indigo-500 outline-none" />
+            <label id="editDateLabel" class="block text-xs font-bold text-slate-600 mb-1">日期 (西元)</label>
+            <input type="date" id="editDate" required onchange="updateLeaveRangePreview()" class="w-full border border-slate-300 rounded-xl px-3 py-2 focus:ring-2 focus:ring-indigo-500 outline-none" />
           </div>
+
+          <!-- 休假專用：結束日期（連續休假區間） -->
+          <div id="fieldEndDateWrap" class="hidden">
+            <label class="block text-xs font-bold text-slate-700 mb-1">結束日期 (連續休假選填)</label>
+            <input type="date" id="editEndDate" onchange="updateLeaveRangePreview()" class="w-full border border-slate-300 rounded-xl px-3 py-2 focus:ring-2 focus:ring-teal-500 outline-none" />
+          </div>
+
           <!-- 庭期專用：案號 -->
           <div id="fieldCaseNoWrap">
             <label class="block text-xs font-bold text-slate-600 mb-1">案號 (自動去零與字別分色)</label>
             <input type="text" id="editCaseNo" placeholder="例如：115他10095" class="w-full border border-slate-300 rounded-xl px-3 py-2 font-bold text-slate-900 focus:ring-2 focus:ring-indigo-500 outline-none" />
           </div>
-          <!-- 休假專用：休假對象 -->
-          <div id="fieldLeavePersonWrap" class="hidden">
-            <label class="block text-xs font-bold text-amber-800 mb-1">休假對象</label>
-            <select id="editLeavePerson" onchange="toggleCustomLeavePerson()" class="w-full border border-amber-300 bg-amber-50/50 rounded-xl px-3 py-2 font-bold text-amber-950 focus:ring-2 focus:ring-amber-500 outline-none">
-              <option value="我（書記官）">我（書記官）</option>
-              <option value="檢察官">檢察官</option>
-              <option value="CUSTOM">自訂對象...</option>
-            </select>
+        </div>
+
+        <!-- 連續休假區間提示與略過假日選項 -->
+        <div id="leaveRangeOptions" class="hidden bg-slate-50 border border-slate-200 rounded-xl p-2.5 space-y-1.5">
+          <div class="flex items-center justify-between gap-2">
+            <label class="inline-flex items-center gap-2 text-xs font-bold text-slate-700 cursor-pointer">
+              <input type="checkbox" id="editSkipHolidays" checked onchange="updateLeaveRangePreview()" class="w-4 h-4 text-teal-600 rounded border-slate-300" />
+              <span>連續區間自動略過週六、週日與國定假日</span>
+            </label>
+            <span id="leaveRangeBadge" class="text-xs font-black px-2 py-0.5 rounded bg-teal-100 text-teal-900">共 1 天</span>
           </div>
         </div>
 
-        <!-- 自訂休假對象輸入框 -->
-        <div id="fieldCustomLeavePersonWrap" class="hidden">
-          <label class="block text-xs font-bold text-amber-800 mb-1">自訂對象名稱</label>
-          <input type="text" id="editCustomLeavePerson" placeholder="例如：李檢察官、職務代理人..." class="w-full border border-amber-300 rounded-xl px-3 py-2 font-bold focus:ring-2 focus:ring-amber-500 outline-none" />
+        <!-- 休假專用：休假對象（區分書記官青綠 / 檢察官金橘） -->
+        <div id="fieldLeavePersonWrap" class="hidden space-y-2">
+          <label class="block text-xs font-bold text-slate-700">休假對象 (自動套用專屬代表色)</label>
+          <div class="grid grid-cols-3 gap-2">
+            <button type="button" id="btnPersonClerk" onclick="selectLeavePerson('我（書記官）')" class="py-2 px-2 rounded-xl border-2 text-xs font-black transition flex items-center justify-center gap-1 bg-teal-50 border-teal-600 text-teal-950">
+              <span class="w-2.5 h-2.5 rounded-full bg-teal-500"></span>
+              <span>我（書記官）</span>
+            </button>
+            <button type="button" id="btnPersonProsecutor" onclick="selectLeavePerson('檢察官')" class="py-2 px-2 rounded-xl border-2 text-xs font-black transition flex items-center justify-center gap-1 bg-white border-slate-200 text-slate-700 hover:bg-amber-50">
+              <span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span>
+              <span>檢察官</span>
+            </button>
+            <button type="button" id="btnPersonCustom" onclick="selectLeavePerson('CUSTOM')" class="py-2 px-2 rounded-xl border-2 text-xs font-black transition flex items-center justify-center gap-1 bg-white border-slate-200 text-slate-700 hover:bg-amber-50">
+              <span>自訂對象...</span>
+            </button>
+          </div>
+          <input type="hidden" id="editLeavePerson" value="我（書記官）" />
+          <div id="fieldCustomLeavePersonWrap" class="hidden pt-1">
+            <input type="text" id="editCustomLeavePerson" placeholder="輸入自訂對象名稱（如：李檢察官、事務官...）" class="w-full border border-amber-300 rounded-xl px-3 py-2 text-xs font-bold focus:ring-2 focus:ring-amber-500 outline-none" />
+          </div>
         </div>
 
         <!-- 休假專用：快速時段按鈕 -->
-        <div id="leaveQuickPresets" class="hidden bg-amber-50 border border-amber-200 rounded-xl p-2.5 space-y-1.5">
-          <div class="text-[11px] font-bold text-amber-900">快速帶入休假時段：</div>
+        <div id="leaveQuickPresets" class="hidden bg-slate-100/90 border border-slate-200 rounded-xl p-2.5 space-y-1.5">
+          <div class="text-[11px] font-bold text-slate-700">快速帶入休假時段：</div>
           <div class="flex flex-wrap gap-1.5">
-            <button type="button" onclick="setLeavePreset('08:30', '17:30', '全天休假')" class="text-xs font-bold px-2.5 py-1 bg-amber-200 hover:bg-amber-300 text-amber-950 rounded-lg transition">全天 (08:30-17:30)</button>
-            <button type="button" onclick="setLeavePreset('08:30', '12:30', '上午休假')" class="text-xs font-bold px-2.5 py-1 bg-white hover:bg-amber-100 text-amber-900 border border-amber-300 rounded-lg transition">上午 (08:30-12:30)</button>
-            <button type="button" onclick="setLeavePreset('13:30', '17:30', '下午休假')" class="text-xs font-bold px-2.5 py-1 bg-white hover:bg-amber-100 text-amber-900 border border-amber-300 rounded-lg transition">下午 (13:30-17:30)</button>
+            <button type="button" onclick="setLeavePreset('08:30', '17:30', '全天休假')" class="text-xs font-bold px-2.5 py-1 bg-slate-800 hover:bg-slate-700 text-white rounded-lg transition">全天 (08:30-17:30)</button>
+            <button type="button" onclick="setLeavePreset('08:30', '12:30', '上午休假')" class="text-xs font-bold px-2.5 py-1 bg-white hover:bg-slate-200 text-slate-800 border border-slate-300 rounded-lg transition">上午 (08:30-12:30)</button>
+            <button type="button" onclick="setLeavePreset('13:30', '17:30', '下午休假')" class="text-xs font-bold px-2.5 py-1 bg-white hover:bg-slate-200 text-slate-800 border border-slate-300 rounded-lg transition">下午 (13:30-17:30)</button>
           </div>
         </div>
 
@@ -386,8 +414,8 @@
 
         <!-- 休假專用欄位：假別 / 事由 -->
         <div id="leaveOnlyFields" class="hidden space-y-2">
-          <label class="block text-xs font-bold text-amber-800 mb-1">休假類別 / 事由</label>
-          <input type="text" id="editLeaveType" placeholder="例如：全天休假、下午休假、特休、公假、補休..." class="w-full border border-amber-300 rounded-xl px-3 py-2 font-bold text-amber-950 focus:ring-2 focus:ring-amber-500 outline-none" />
+          <label class="block text-xs font-bold text-slate-700 mb-1">休假類別 / 事由</label>
+          <input type="text" id="editLeaveType" placeholder="例如：全天休假、下午休假、特休、公假、補休..." class="w-full border border-slate-300 rounded-xl px-3 py-2 font-bold text-slate-900 focus:ring-2 focus:ring-teal-500 outline-none" />
         </div>
 
         <!-- 共同欄位：備註筆記 -->
@@ -587,17 +615,31 @@
       return hour >= 12;
     }
 
-    // 卡片分色樣式（包含一般案號與特別標示的休假色系）
+    // 卡片分色樣式：書記官休假（青綠 Teal）與檢察官休假（金橘 Amber/Orange）明確區別
     function getCaseStyle(item) {
       if (item && item.entryType === 'leave') {
+        const person = String(item.leavePerson || '');
+        const isClerk = person.includes('書記官') || person === '我';
+        if (isClerk) {
+          return {
+            category: 'LEAVE_CLERK',
+            cardStyle: 'bg-gradient-to-r from-teal-100 to-cyan-100/90 hover:from-teal-200/90 hover:to-cyan-200/80 border-teal-500 border-l-teal-700',
+            timeColor: 'text-teal-900',
+            caseColor: 'text-teal-950',
+            subColor: 'text-teal-900',
+            badgeClass: 'bg-teal-700 text-white'
+          };
+        }
         return {
-          category: 'LEAVE',
-          cardStyle: 'bg-gradient-to-r from-amber-100 to-orange-100/90 hover:from-amber-200/90 hover:to-orange-200/80 border-amber-400 border-l-amber-600',
+          category: 'LEAVE_PROSECUTOR',
+          cardStyle: 'bg-gradient-to-r from-amber-100 to-orange-100/90 hover:from-amber-200/90 hover:to-orange-200/80 border-amber-500 border-l-orange-600',
           timeColor: 'text-amber-900',
           caseColor: 'text-amber-950',
-          subColor: 'text-amber-900'
+          subColor: 'text-amber-900',
+          badgeClass: 'bg-amber-600 text-white'
         };
       }
+
       const safeNo = String((item && item.caseNo) || '');
       if (safeNo.includes('調')) {
         return {
@@ -811,12 +853,17 @@
 
       const filteredMonth = monthAll.filter(h => {
         const isLeave = h.entryType === 'leave';
-        if (typeFilter === 'LEAVE') {
+        const styleCat = getCaseStyle(h).category;
+        if (typeFilter === 'LEAVE_ALL') {
           if (!isLeave) return false;
+        } else if (typeFilter === 'LEAVE_CLERK') {
+          if (styleCat !== 'LEAVE_CLERK') return false;
+        } else if (typeFilter === 'LEAVE_PROSECUTOR') {
+          if (styleCat !== 'LEAVE_PROSECUTOR') return false;
         } else if (typeFilter === 'OFFICER') {
           if (isLeave || !h.isOfficer) return false;
         } else if (typeFilter !== 'ALL') {
-          if (isLeave || getCaseStyle(h).category !== typeFilter) return false;
+          if (isLeave || styleCat !== typeFilter) return false;
         }
         if (keyword) {
           const hay = `${h.caseNo || ''} ${h.cause || ''} ${h.leavePerson || ''} ${h.leaveType || ''} ${h.division || ''} ${h.note || ''}`.toLowerCase();
@@ -844,11 +891,11 @@
         card.innerHTML = `
           <div class="flex items-center justify-between gap-1">
             <span class="card-time font-mono text-[13px] font-bold tracking-tight leading-tight ${style.timeColor}">${timeLabel}</span>
-            <span class="text-[11px] font-black bg-amber-500 text-white px-1.5 py-0.5 rounded leading-none">🏖 休假</span>
+            <span class="text-[11px] font-black ${style.badgeClass} px-1.5 py-0.5 rounded leading-none">🏖 休假</span>
           </div>
           <div class="card-caseno font-black text-[15px] leading-snug break-all mt-0.5 ${style.caseColor}">${personLabel}</div>
           <div class="card-cause text-[13px] font-bold leading-snug mt-0.5 ${style.subColor}">${reasonLabel}</div>
-          ${h.note ? `<div class="card-note text-[12px] text-slate-800 font-bold mt-1 bg-white/95 border border-amber-400 px-1.5 py-0.5 rounded leading-tight">📝 ${escapeHtml(h.note)}</div>` : ''}
+          ${h.note ? `<div class="card-note text-[12px] text-slate-800 font-bold mt-1 bg-white/95 border border-slate-300 px-1.5 py-0.5 rounded leading-tight">📝 ${escapeHtml(h.note)}</div>` : ''}
         `;
       } else {
         card.innerHTML = `
@@ -904,7 +951,6 @@
         const isWeekend = (i % 7) >= 5;
         const holidayName = TW_NATIONAL_HOLIDAYS[dateStr] || '';
         const dayItems = byDate[dateStr] || [];
-        // 每日右上角件數僅計算實際開庭案件
         const dayHearingCount = dayItems.filter(item => item.entryType !== 'leave').length;
 
         let cellBgClass = 'bg-[#fafaf9] hover:bg-[#f5f5f4]';
@@ -953,7 +999,6 @@
           listWrap.appendChild(createCardElement(h));
         }
 
-        // 當同時有上午與下午行程時，插入簡潔的上下午分隔線
         if (morningItems.length > 0 && afternoonItems.length > 0) {
           const divider = document.createElement('div');
           divider.className = 'ampm-divider';
@@ -1028,16 +1073,16 @@
           row.innerHTML = `
             <div class="min-w-0 flex-1">
               <div class="flex items-center flex-wrap gap-2 mb-1">
-                <span class="font-mono text-sm font-bold px-2 py-0.5 rounded bg-white border border-amber-400 ${style.timeColor}">${timeLabel}</span>
+                <span class="font-mono text-sm font-bold px-2 py-0.5 rounded bg-white border border-slate-300 ${style.timeColor}">${timeLabel}</span>
                 <span class="font-black text-lg ${style.caseColor}">${escapeHtml(h.leavePerson || '休假')}</span>
-                <span class="text-xs font-black bg-amber-500 text-white px-2 py-0.5 rounded">🏖 休假/差假</span>
+                <span class="text-xs font-black ${style.badgeClass} px-2 py-0.5 rounded">🏖 休假/差假</span>
               </div>
               <div class="text-base font-bold ${style.subColor}">
                 ${escapeHtml(h.leaveType || '休假')}
               </div>
-              ${h.note ? `<div class="text-sm text-slate-800 font-bold mt-1.5 bg-white border border-amber-400 px-2.5 py-1 rounded-lg">📝 ${escapeHtml(h.note)}</div>` : ''}
+              ${h.note ? `<div class="text-sm text-slate-800 font-bold mt-1.5 bg-white border border-slate-300 px-2.5 py-1 rounded-lg">📝 ${escapeHtml(h.note)}</div>` : ''}
             </div>
-            <div class="text-amber-800 text-base font-bold px-1">✎</div>
+            <div class="text-slate-700 text-base font-bold px-1">✎</div>
           `;
         } else {
           row.innerHTML = `
@@ -1059,21 +1104,89 @@
       }
     }
 
+    // 選擇休假對象並切換按鈕視覺色系
+    window.selectLeavePerson = function(val) {
+      document.getElementById('editLeavePerson').value = val;
+      const btnClerk = document.getElementById('btnPersonClerk');
+      const btnPros = document.getElementById('btnPersonProsecutor');
+      const btnCust = document.getElementById('btnPersonCustom');
+
+      btnClerk.className = val === '我（書記官）'
+        ? 'py-2 px-2 rounded-xl border-2 text-xs font-black transition flex items-center justify-center gap-1 bg-teal-100 border-teal-600 text-teal-950 shadow-2xs'
+        : 'py-2 px-2 rounded-xl border-2 text-xs font-black transition flex items-center justify-center gap-1 bg-white border-slate-200 text-slate-700 hover:bg-teal-50';
+
+      btnPros.className = val === '檢察官'
+        ? 'py-2 px-2 rounded-xl border-2 text-xs font-black transition flex items-center justify-center gap-1 bg-amber-100 border-amber-600 text-amber-950 shadow-2xs'
+        : 'py-2 px-2 rounded-xl border-2 text-xs font-black transition flex items-center justify-center gap-1 bg-white border-slate-200 text-slate-700 hover:bg-amber-50';
+
+      btnCust.className = val === 'CUSTOM'
+        ? 'py-2 px-2 rounded-xl border-2 text-xs font-black transition flex items-center justify-center gap-1 bg-amber-100 border-amber-600 text-amber-950 shadow-2xs'
+        : 'py-2 px-2 rounded-xl border-2 text-xs font-black transition flex items-center justify-center gap-1 bg-white border-slate-200 text-slate-700 hover:bg-amber-50';
+
+      document.getElementById('fieldCustomLeavePersonWrap').classList.toggle('hidden', val !== 'CUSTOM');
+    };
+
+    // 計算連續休假日期清單
+    function getLeaveTargetDates() {
+      const startStr = document.getElementById('editDate').value;
+      const endStr = document.getElementById('editEndDate').value;
+      const skipHolidays = document.getElementById('editSkipHolidays').checked;
+      if (!startStr) return [];
+      if (!endStr || endStr <= startStr) return [startStr];
+
+      const dates = [];
+      const cur = new Date(startStr + 'T00:00:00');
+      const end = new Date(endStr + 'T00:00:00');
+      let safetyCounter = 0;
+
+      while (cur <= end && safetyCounter < 90) {
+        const y = cur.getFullYear();
+        const m = String(cur.getMonth() + 1).padStart(2, '0');
+        const d = String(cur.getDate()).padStart(2, '0');
+        const iso = `${y}-${m}-${d}`;
+        const dayOfWeek = cur.getDay();
+        const isWeekendOrHoliday = (dayOfWeek === 0 || dayOfWeek === 6 || !!TW_NATIONAL_HOLIDAYS[iso]);
+
+        if (!skipHolidays || !isWeekendOrHoliday) {
+          dates.push(iso);
+        }
+        cur.setDate(cur.getDate() + 1);
+        safetyCounter++;
+      }
+      return dates.length > 0 ? dates : [startStr];
+    }
+
+    window.updateLeaveRangePreview = function() {
+      const isLeave = document.getElementById('editEntryType').value === 'leave';
+      const isEditingExisting = !!document.getElementById('editId').value;
+      if (!isLeave || isEditingExisting) return;
+
+      const dates = getLeaveTargetDates();
+      const badge = document.getElementById('leaveRangeBadge');
+      if (badge) {
+        badge.textContent = dates.length > 1 ? `將自動建立共 ${dates.length} 天` : '單日休假 (共 1 天)';
+      }
+    };
+
     // 切換一般庭期 / 休假表單介面
     window.switchEntryType = function(type) {
       document.getElementById('editEntryType').value = type;
       const isLeave = type === 'leave';
+      const isEditingExisting = !!document.getElementById('editId').value;
 
       document.getElementById('tabTypeHearing').className = !isLeave
         ? 'py-2 rounded-lg text-xs sm:text-sm font-black bg-white text-indigo-700 shadow-xs transition'
         : 'py-2 rounded-lg text-xs sm:text-sm font-black text-slate-600 hover:text-slate-900 transition';
       document.getElementById('tabTypeLeave').className = isLeave
-        ? 'py-2 rounded-lg text-xs sm:text-sm font-black bg-amber-500 text-white shadow-xs transition'
+        ? 'py-2 rounded-lg text-xs sm:text-sm font-black bg-teal-700 text-white shadow-xs transition'
         : 'py-2 rounded-lg text-xs sm:text-sm font-black text-slate-600 hover:text-slate-900 transition';
 
+      document.getElementById('editDateLabel').textContent = (isLeave && !isEditingExisting) ? '開始日期 (西元)' : '日期 (西元)';
       document.getElementById('fieldCaseNoWrap').classList.toggle('hidden', isLeave);
       document.getElementById('hearingOnlyFields').classList.toggle('hidden', isLeave);
 
+      document.getElementById('fieldEndDateWrap').classList.toggle('hidden', !isLeave || isEditingExisting);
+      document.getElementById('leaveRangeOptions').classList.toggle('hidden', !isLeave || isEditingExisting);
       document.getElementById('fieldLeavePersonWrap').classList.toggle('hidden', !isLeave);
       document.getElementById('leaveQuickPresets').classList.toggle('hidden', !isLeave);
       document.getElementById('leaveOnlyFields').classList.toggle('hidden', !isLeave);
@@ -1083,18 +1196,12 @@
         ? '休假備註 / 職務代理人提醒 (會同步顯示於月曆卡片與手機)'
         : '開庭重點筆記 (會同步顯示於月曆卡片與手機)';
 
-      if (isLeave && !document.getElementById('editId').value) {
-        if (!document.getElementById('editLeaveType').value) {
+      if (isLeave) {
+        if (!isEditingExisting && !document.getElementById('editLeaveType').value) {
           document.getElementById('editLeaveType').value = '休假';
         }
+        updateLeaveRangePreview();
       }
-      toggleCustomLeavePerson();
-    };
-
-    window.toggleCustomLeavePerson = function() {
-      const isLeave = document.getElementById('editEntryType').value === 'leave';
-      const personVal = document.getElementById('editLeavePerson').value;
-      document.getElementById('fieldCustomLeavePersonWrap').classList.toggle('hidden', !isLeave || personVal !== 'CUSTOM');
     };
 
     window.setLeavePreset = function(start, end, label) {
@@ -1121,9 +1228,9 @@
         if (isLeave) {
           const p = h.leavePerson || '我（書記官）';
           if (p === '我（書記官）' || p === '檢察官') {
-            document.getElementById('editLeavePerson').value = p;
+            selectLeavePerson(p);
           } else {
-            document.getElementById('editLeavePerson').value = 'CUSTOM';
+            selectLeavePerson('CUSTOM');
             document.getElementById('editCustomLeavePerson').value = p;
           }
           document.getElementById('editLeaveType').value = h.leaveType || '';
@@ -1141,12 +1248,14 @@
         document.getElementById('editModalTitle').textContent = '新增庭期／休假資料';
         const defaultDate = presetDate || getLocalTodayStr();
         document.getElementById('editDate').value = defaultDate;
+        document.getElementById('editEndDate').value = '';
         document.getElementById('editStartTime').value = '09:30';
         const sample = Object.values(hearings || {}).find(x => x && x.entryType !== 'leave');
         if (sample) {
           document.getElementById('editProsecutor').value = sample.prosecutor || '';
           document.getElementById('editDivision').value = sample.division || '';
         }
+        selectLeavePerson('我（書記官）');
         switchEntryType('hearing');
         delBtn.classList.add('hidden');
       }
@@ -1158,29 +1267,55 @@
       e.preventDefault();
       try {
         const existingId = document.getElementById('editId').value;
-        const id = existingId || ('h_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7));
         const entryType = document.getElementById('editEntryType').value;
 
-        let payload;
         if (entryType === 'leave') {
           const personSelect = document.getElementById('editLeavePerson').value;
           const leavePerson = personSelect === 'CUSTOM'
             ? (document.getElementById('editCustomLeavePerson').value.trim() || '休假')
             : personSelect;
           const leaveType = document.getElementById('editLeaveType').value.trim() || '休假';
+          const startTime = document.getElementById('editStartTime').value;
+          const endTime = document.getElementById('editEndTime').value;
+          const note = document.getElementById('editNote').value.trim();
 
-          payload = {
-            id,
-            entryType: 'leave',
-            date: document.getElementById('editDate').value,
-            startTime: document.getElementById('editStartTime').value,
-            endTime: document.getElementById('editEndTime').value,
-            leavePerson,
-            leaveType,
-            note: document.getElementById('editNote').value.trim()
-          };
+          if (existingId) {
+            const payload = {
+              id: existingId,
+              entryType: 'leave',
+              date: document.getElementById('editDate').value,
+              startTime,
+              endTime,
+              leavePerson,
+              leaveType,
+              note
+            };
+            await set(ref(db, `schedules/${roomKey}/${existingId}`), payload);
+            closeModal('editModal');
+            showToast('已更新休假紀錄並同步至手機');
+          } else {
+            const targetDates = getLeaveTargetDates();
+            const updates = {};
+            targetDates.forEach((dStr, idx) => {
+              const newId = 'h_' + Date.now() + '_' + idx + '_' + Math.random().toString(36).slice(2, 6);
+              updates[`schedules/${roomKey}/${newId}`] = {
+                id: newId,
+                entryType: 'leave',
+                date: dStr,
+                startTime,
+                endTime,
+                leavePerson,
+                leaveType,
+                note
+              };
+            });
+            await update(ref(db), updates);
+            closeModal('editModal');
+            showToast(`已新增 ${targetDates.length} 天休假紀錄並即時同步至手機`);
+          }
         } else {
-          payload = {
+          const id = existingId || ('h_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7));
+          const payload = {
             id,
             entryType: 'hearing',
             date: document.getElementById('editDate').value,
@@ -1193,11 +1328,10 @@
             isOfficer: document.getElementById('editIsOfficer').checked,
             note: document.getElementById('editNote').value.trim()
           };
+          await set(ref(db, `schedules/${roomKey}/${id}`), payload);
+          closeModal('editModal');
+          showToast('已儲存庭期並即時同步至手機');
         }
-
-        await set(ref(db, `schedules/${roomKey}/${id}`), payload);
-        closeModal('editModal');
-        showToast('已儲存並即時同步至手機');
       } catch (err) {
         console.error(err);
         showToast(`儲存失敗：${err.message || '請檢查 Firebase 資料庫規則'}`);
