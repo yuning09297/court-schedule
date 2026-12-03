@@ -182,13 +182,13 @@
 
           <select id="typeFilter" onchange="renderAll()" class="text-xs sm:text-sm bg-slate-50 border border-slate-300 rounded-xl px-3 py-1.5 text-slate-800 font-bold focus:ring-2 focus:ring-indigo-500 outline-none">
             <option value="ALL">全部項目</option>
-            <option value="偵">偵字案 (紅)</option>
+            <option value="偵">偵字／調偵 (紫)</option>
             <option value="他">他字案 (藍)</option>
-            <option value="調">調偵/調字 (綠)</option>
-            <option value="選">選偵/專字 (紫)</option>
+            <option value="醫">醫療案件 (綠)</option>
+            <option value="選">選偵/專字 (紅)</option>
             <option value="OFFICER">★ 事務官開庭</option>
             <option value="LEAVE_ALL">🏖 全部休假</option>
-            <option value="LEAVE_CLERK">🏖 書記官休假 (青綠)</option>
+            <option value="LEAVE_CLERK">🏖 書記官休假 (粉紅)</option>
             <option value="LEAVE_PROSECUTOR">🏖 檢察官休假 (金橘)</option>
           </select>
 
@@ -207,8 +207,8 @@
             本月總庭期：<strong id="statTotal" class="text-slate-900 font-black">0</strong> 件
           </span>
           <span class="flex items-center gap-1.5">
-            <span class="w-2.5 h-2.5 rounded-full bg-rose-500"></span>
-            偵字案：<strong id="statZhen" class="text-rose-700 font-black">0</strong> 件
+            <span class="w-2.5 h-2.5 rounded-full bg-purple-600"></span>
+            偵字／調偵：<strong id="statZhen" class="text-purple-800 font-black">0</strong> 件
           </span>
           <span class="flex items-center gap-1.5">
             <span class="w-2.5 h-2.5 rounded-full bg-sky-500"></span>
@@ -221,12 +221,12 @@
         </div>
 
         <div class="flex flex-wrap items-center gap-1.5 text-xs">
-          <span class="px-2 py-0.5 rounded bg-rose-100 text-rose-900 border border-rose-300 font-bold">偵字案</span>
+          <span class="px-2 py-0.5 rounded bg-purple-100 text-purple-950 border border-purple-300 font-bold">偵字／調偵</span>
           <span class="px-2 py-0.5 rounded bg-sky-100 text-sky-900 border border-sky-300 font-bold">他字案</span>
-          <span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-900 border border-emerald-300 font-bold">調偵/調字</span>
-          <span class="px-2 py-0.5 rounded bg-purple-100 text-purple-900 border border-purple-300 font-bold">選偵/專字</span>
+          <span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-900 border border-emerald-300 font-bold">醫療案件</span>
+          <span class="px-2 py-0.5 rounded bg-rose-100 text-rose-900 border border-rose-300 font-bold">選偵/專字</span>
           <span class="px-2 py-0.5 rounded bg-amber-100 text-amber-900 border border-amber-400 font-bold">★事務官</span>
-          <span class="px-2 py-0.5 rounded bg-teal-100 text-teal-950 border border-teal-500 font-black">🏖 書記官休假</span>
+          <span class="px-2 py-0.5 rounded bg-pink-100 text-pink-950 border border-pink-400 font-black">🏖 書記官休假</span>
           <span class="px-2 py-0.5 rounded bg-amber-200/90 text-amber-950 border border-amber-500 font-black">🏖 檢察官休假</span>
           <span class="text-slate-300 mx-0.5">|</span>
           <span class="px-2 py-0.5 rounded bg-orange-50 text-orange-800 border border-orange-200 font-semibold">週六/日</span>
@@ -317,7 +317,7 @@
           <!-- 休假專用：結束日期（連續休假區間） -->
           <div id="fieldEndDateWrap" class="hidden">
             <label class="block text-xs font-bold text-slate-700 mb-1">結束日期 (連續休假選填)</label>
-            <input type="date" id="editEndDate" onchange="updateLeaveRangePreview()" class="w-full border border-slate-300 rounded-xl px-3 py-2 focus:ring-2 focus:ring-teal-500 outline-none" />
+            <input type="date" id="editEndDate" onchange="updateLeaveRangePreview()" class="w-full border border-slate-300 rounded-xl px-3 py-2 focus:ring-2 focus:ring-pink-500 outline-none" />
           </div>
 
           <!-- 庭期專用：案號 -->
@@ -331,20 +331,20 @@
         <div id="leaveRangeOptions" class="hidden bg-slate-50 border border-slate-200 rounded-xl p-2.5 space-y-1.5">
           <div class="flex items-center justify-between gap-2">
             <label class="inline-flex items-center gap-2 text-xs font-bold text-slate-700 cursor-pointer">
-              <input type="checkbox" id="editSkipHolidays" checked onchange="updateLeaveRangePreview()" class="w-4 h-4 text-teal-600 rounded border-slate-300" />
+              <input type="checkbox" id="editSkipHolidays" checked onchange="updateLeaveRangePreview()" class="w-4 h-4 text-pink-600 rounded border-slate-300" />
               <span>連續區間自動略過週六、週日與國定假日</span>
             </label>
-            <span id="leaveRangeBadge" class="text-xs font-black px-2 py-0.5 rounded bg-teal-100 text-teal-900">共 1 天</span>
+            <span id="leaveRangeBadge" class="text-xs font-black px-2 py-0.5 rounded bg-pink-100 text-pink-900">共 1 天</span>
           </div>
         </div>
 
-        <!-- 休假專用：休假對象（區分書記官青綠 / 檢察官金橘） -->
+        <!-- 休假專用：休假對象（書記官粉紅 / 檢察官金橘） -->
         <div id="fieldLeavePersonWrap" class="hidden space-y-2">
           <label class="block text-xs font-bold text-slate-700">休假對象 (自動套用專屬代表色)</label>
           <div class="grid grid-cols-3 gap-2">
-            <button type="button" id="btnPersonClerk" onclick="selectLeavePerson('我（書記官）')" class="py-2 px-2 rounded-xl border-2 text-xs font-black transition flex items-center justify-center gap-1 bg-teal-50 border-teal-600 text-teal-950">
-              <span class="w-2.5 h-2.5 rounded-full bg-teal-500"></span>
-              <span>我（書記官）</span>
+            <button type="button" id="btnPersonClerk" onclick="selectLeavePerson('書記官')" class="py-2 px-2 rounded-xl border-2 text-xs font-black transition flex items-center justify-center gap-1 bg-pink-100 border-pink-500 text-pink-950">
+              <span class="w-2.5 h-2.5 rounded-full bg-pink-500"></span>
+              <span>書記官</span>
             </button>
             <button type="button" id="btnPersonProsecutor" onclick="selectLeavePerson('檢察官')" class="py-2 px-2 rounded-xl border-2 text-xs font-black transition flex items-center justify-center gap-1 bg-white border-slate-200 text-slate-700 hover:bg-amber-50">
               <span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span>
@@ -354,7 +354,7 @@
               <span>自訂對象...</span>
             </button>
           </div>
-          <input type="hidden" id="editLeavePerson" value="我（書記官）" />
+          <input type="hidden" id="editLeavePerson" value="書記官" />
           <div id="fieldCustomLeavePersonWrap" class="hidden pt-1">
             <input type="text" id="editCustomLeavePerson" placeholder="輸入自訂對象名稱（如：李檢察官、事務官...）" class="w-full border border-amber-300 rounded-xl px-3 py-2 text-xs font-bold focus:ring-2 focus:ring-amber-500 outline-none" />
           </div>
@@ -415,7 +415,7 @@
         <!-- 休假專用欄位：假別 / 事由 -->
         <div id="leaveOnlyFields" class="hidden space-y-2">
           <label class="block text-xs font-bold text-slate-700 mb-1">休假類別 / 事由</label>
-          <input type="text" id="editLeaveType" placeholder="例如：全天休假、下午休假、特休、公假、補休..." class="w-full border border-slate-300 rounded-xl px-3 py-2 font-bold text-slate-900 focus:ring-2 focus:ring-teal-500 outline-none" />
+          <input type="text" id="editLeaveType" placeholder="例如：全天休假、下午休假、特休、公假、補休..." class="w-full border border-slate-300 rounded-xl px-3 py-2 font-bold text-slate-900 focus:ring-2 focus:ring-pink-500 outline-none" />
         </div>
 
         <!-- 共同欄位：備註筆記 -->
@@ -615,19 +615,32 @@
       return hour >= 12;
     }
 
-    // 卡片分色樣式：書記官休假（青綠 Teal）與檢察官休假（金橘 Amber/Orange）明確區別
+    // 標準化休假對象名稱（將舊資料「我（書記官）」統一顯示為「書記官」）
+    function formatLeavePersonName(rawPerson) {
+      const p = String(rawPerson || '').trim();
+      if (!p || p.includes('書記官') || p === '我') return '書記官';
+      return p;
+    }
+
+    // 卡片分色樣式：
+    // 1. 偵字／調偵 -> 紫色 (purple)
+    // 2. 醫療案件 -> 綠色 (emerald)
+    // 3. 他字案 -> 藍色 (sky)
+    // 4. 選偵/專字/重大 -> 紅色 (rose)
+    // 5. 書記官休假 -> 粉紅色 (pink)
+    // 6. 檢察官休假 -> 金橘色 (amber/orange)
     function getCaseStyle(item) {
       if (item && item.entryType === 'leave') {
-        const person = String(item.leavePerson || '');
-        const isClerk = person.includes('書記官') || person === '我';
+        const displayPerson = formatLeavePersonName(item.leavePerson);
+        const isClerk = displayPerson === '書記官';
         if (isClerk) {
           return {
             category: 'LEAVE_CLERK',
-            cardStyle: 'bg-gradient-to-r from-teal-100 to-cyan-100/90 hover:from-teal-200/90 hover:to-cyan-200/80 border-teal-500 border-l-teal-700',
-            timeColor: 'text-teal-900',
-            caseColor: 'text-teal-950',
-            subColor: 'text-teal-900',
-            badgeClass: 'bg-teal-700 text-white'
+            cardStyle: 'bg-gradient-to-r from-pink-100 to-rose-100/80 hover:from-pink-200/90 hover:to-rose-200/80 border-pink-400 border-l-pink-600',
+            timeColor: 'text-pink-900',
+            caseColor: 'text-pink-950',
+            subColor: 'text-pink-900',
+            badgeClass: 'bg-pink-600 text-white'
           };
         }
         return {
@@ -641,24 +654,31 @@
       }
 
       const safeNo = String((item && item.caseNo) || '');
-      if (safeNo.includes('調')) {
+      const safeCause = String((item && item.cause) || '');
+
+      // 醫療案件（案號含「醫」或案由含「醫療」）-> 綠色
+      if (safeNo.includes('醫') || safeCause.includes('醫療')) {
         return {
-          category: '調',
+          category: '醫',
           cardStyle: 'bg-emerald-50/90 hover:bg-emerald-100/80 border-emerald-300 border-l-emerald-600',
           timeColor: 'text-emerald-800',
           caseColor: 'text-emerald-950',
           subColor: 'text-emerald-900'
         };
       }
-      if (safeNo.includes('選') || safeNo.includes('專') || safeNo.includes('醫') || safeNo.includes('重大')) {
+
+      // 選偵/專字/重大 -> 紅色
+      if (safeNo.includes('選') || safeNo.includes('專') || safeNo.includes('重大')) {
         return {
           category: '選',
-          cardStyle: 'bg-purple-50/90 hover:bg-purple-100/80 border-purple-300 border-l-purple-600',
-          timeColor: 'text-purple-800',
-          caseColor: 'text-purple-950',
-          subColor: 'text-purple-900'
+          cardStyle: 'bg-rose-50/90 hover:bg-rose-100/80 border-rose-300 border-l-rose-600',
+          timeColor: 'text-rose-800',
+          caseColor: 'text-rose-950',
+          subColor: 'text-rose-900'
         };
       }
+
+      // 他字案 -> 藍色
       if (safeNo.includes('他')) {
         return {
           category: '他',
@@ -668,12 +688,14 @@
           subColor: 'text-sky-900'
         };
       }
+
+      // 偵字案（包含「調偵」案件，等同偵字）-> 紫色
       return {
         category: '偵',
-        cardStyle: 'bg-rose-50/90 hover:bg-rose-100/80 border-rose-300 border-l-rose-600',
-        timeColor: 'text-rose-800',
-        caseColor: 'text-rose-950',
-        subColor: 'text-rose-900'
+        cardStyle: 'bg-purple-50/90 hover:bg-purple-100/80 border-purple-300 border-l-purple-600',
+        timeColor: 'text-purple-800',
+        caseColor: 'text-purple-950',
+        subColor: 'text-purple-900'
       };
     }
 
@@ -846,7 +868,7 @@
       document.getElementById('statZhen').textContent = zhenCount;
       document.getElementById('statTa').textContent = taCount;
       document.getElementById('statOfficer').textContent = officerCount;
-      document.getElementById('printSummaryText').textContent = `本月總庭期：${monthHearingsOnly.length} 件（偵字 ${zhenCount} 件 / 他字 ${taCount} 件 / 事務官 ${officerCount} 件）`;
+      document.getElementById('printSummaryText').textContent = `本月總庭期：${monthHearingsOnly.length} 件（偵字/調偵 ${zhenCount} 件 / 他字 ${taCount} 件 / 事務官 ${officerCount} 件）`;
 
       const keyword = (document.getElementById('searchInput').value || '').trim().toLowerCase();
       const typeFilter = document.getElementById('typeFilter').value;
@@ -866,7 +888,7 @@
           if (isLeave || styleCat !== typeFilter) return false;
         }
         if (keyword) {
-          const hay = `${h.caseNo || ''} ${h.cause || ''} ${h.leavePerson || ''} ${h.leaveType || ''} ${h.division || ''} ${h.note || ''}`.toLowerCase();
+          const hay = `${h.caseNo || ''} ${h.cause || ''} ${formatLeavePersonName(h.leavePerson)} ${h.leaveType || ''} ${h.division || ''} ${h.note || ''}`.toLowerCase();
           if (!hay.includes(keyword)) return false;
         }
         return true;
@@ -886,7 +908,7 @@
       const timeLabel = h.endTime ? `${h.startTime}-${h.endTime}` : h.startTime;
 
       if (h.entryType === 'leave') {
-        const personLabel = escapeHtml(h.leavePerson || '休假');
+        const personLabel = escapeHtml(formatLeavePersonName(h.leavePerson));
         const reasonLabel = escapeHtml(h.leaveType || '休假/差假');
         card.innerHTML = `
           <div class="flex items-center justify-between gap-1">
@@ -1074,7 +1096,7 @@
             <div class="min-w-0 flex-1">
               <div class="flex items-center flex-wrap gap-2 mb-1">
                 <span class="font-mono text-sm font-bold px-2 py-0.5 rounded bg-white border border-slate-300 ${style.timeColor}">${timeLabel}</span>
-                <span class="font-black text-lg ${style.caseColor}">${escapeHtml(h.leavePerson || '休假')}</span>
+                <span class="font-black text-lg ${style.caseColor}">${escapeHtml(formatLeavePersonName(h.leavePerson))}</span>
                 <span class="text-xs font-black ${style.badgeClass} px-2 py-0.5 rounded">🏖 休假/差假</span>
               </div>
               <div class="text-base font-bold ${style.subColor}">
@@ -1104,16 +1126,16 @@
       }
     }
 
-    // 選擇休假對象並切換按鈕視覺色系
+    // 選擇休假對象並切換按鈕視覺色系（書記官粉紅 / 檢察官金橘）
     window.selectLeavePerson = function(val) {
       document.getElementById('editLeavePerson').value = val;
       const btnClerk = document.getElementById('btnPersonClerk');
       const btnPros = document.getElementById('btnPersonProsecutor');
       const btnCust = document.getElementById('btnPersonCustom');
 
-      btnClerk.className = val === '我（書記官）'
-        ? 'py-2 px-2 rounded-xl border-2 text-xs font-black transition flex items-center justify-center gap-1 bg-teal-100 border-teal-600 text-teal-950 shadow-2xs'
-        : 'py-2 px-2 rounded-xl border-2 text-xs font-black transition flex items-center justify-center gap-1 bg-white border-slate-200 text-slate-700 hover:bg-teal-50';
+      btnClerk.className = val === '書記官'
+        ? 'py-2 px-2 rounded-xl border-2 text-xs font-black transition flex items-center justify-center gap-1 bg-pink-100 border-pink-500 text-pink-950 shadow-2xs'
+        : 'py-2 px-2 rounded-xl border-2 text-xs font-black transition flex items-center justify-center gap-1 bg-white border-slate-200 text-slate-700 hover:bg-pink-50';
 
       btnPros.className = val === '檢察官'
         ? 'py-2 px-2 rounded-xl border-2 text-xs font-black transition flex items-center justify-center gap-1 bg-amber-100 border-amber-600 text-amber-950 shadow-2xs'
@@ -1178,7 +1200,7 @@
         ? 'py-2 rounded-lg text-xs sm:text-sm font-black bg-white text-indigo-700 shadow-xs transition'
         : 'py-2 rounded-lg text-xs sm:text-sm font-black text-slate-600 hover:text-slate-900 transition';
       document.getElementById('tabTypeLeave').className = isLeave
-        ? 'py-2 rounded-lg text-xs sm:text-sm font-black bg-teal-700 text-white shadow-xs transition'
+        ? 'py-2 rounded-lg text-xs sm:text-sm font-black bg-pink-600 text-white shadow-xs transition'
         : 'py-2 rounded-lg text-xs sm:text-sm font-black text-slate-600 hover:text-slate-900 transition';
 
       document.getElementById('editDateLabel').textContent = (isLeave && !isEditingExisting) ? '開始日期 (西元)' : '日期 (西元)';
@@ -1226,8 +1248,8 @@
         document.getElementById('editNote').value = h.note || '';
 
         if (isLeave) {
-          const p = h.leavePerson || '我（書記官）';
-          if (p === '我（書記官）' || p === '檢察官') {
+          const p = formatLeavePersonName(h.leavePerson);
+          if (p === '書記官' || p === '檢察官') {
             selectLeavePerson(p);
           } else {
             selectLeavePerson('CUSTOM');
@@ -1255,7 +1277,7 @@
           document.getElementById('editProsecutor').value = sample.prosecutor || '';
           document.getElementById('editDivision').value = sample.division || '';
         }
-        selectLeavePerson('我（書記官）');
+        selectLeavePerson('書記官');
         switchEntryType('hearing');
         delBtn.classList.add('hidden');
       }
