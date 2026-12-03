@@ -156,7 +156,7 @@
           <span>📋 貼上系統資料</span>
         </button>
         <button onclick="openEditModal()" class="bg-sky-600 hover:bg-sky-500 text-white text-xs sm:text-sm font-bold px-3.5 py-2 rounded-lg shadow transition flex items-center gap-1">
-          <span>＋ 新增庭期／休假</span>
+          <span>＋ 新增庭期／休假／值班</span>
         </button>
         <button onclick="openSyncHelpModal()" class="bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-bold px-3.5 py-2 rounded-lg shadow transition flex items-center gap-1.5">
           <span>📱 手機同步</span>
@@ -195,7 +195,7 @@
         <!-- 搜尋與字別篩選 + 視圖切換 -->
         <div class="flex flex-wrap items-center gap-2 flex-1 sm:flex-initial justify-end">
           <div class="relative flex-1 sm:w-56 min-w-[160px]">
-            <input type="text" id="searchInput" oninput="renderAll()" placeholder="搜尋案號、案由或休假..." class="w-full pl-8 pr-3 py-1.5 text-xs sm:text-sm bg-slate-50 border border-slate-300 rounded-xl focus:bg-white focus:ring-2 focus:ring-indigo-500 outline-none" />
+            <input type="text" id="searchInput" oninput="renderAll()" placeholder="搜尋案號、案由、休假或值班..." class="w-full pl-8 pr-3 py-1.5 text-xs sm:text-sm bg-slate-50 border border-slate-300 rounded-xl focus:bg-white focus:ring-2 focus:ring-indigo-500 outline-none" />
             <span class="absolute left-2.5 top-1/2 -translate-y-1/2 text-slate-500 text-xs">🔍</span>
           </div>
 
@@ -206,6 +206,9 @@
             <option value="醫">醫療案件 (綠)</option>
             <option value="選">選偵/專字 (紅)</option>
             <option value="OFFICER">★ 事務官開庭</option>
+            <option value="DUTY_ALL">🚨 全部值班</option>
+            <option value="DUTY_INNER">🚨 值班：內勤 (青碧)</option>
+            <option value="DUTY_OUTER">🚨 值班：外勤一/二 (深靛藍)</option>
             <option value="LEAVE_ALL">🏖 全部休假</option>
             <option value="LEAVE_CLERK">🏖 書記官休假 (可可棕)</option>
             <option value="LEAVE_PROSECUTOR">🏖 檢察官休假 (金橘)</option>
@@ -245,6 +248,8 @@
           <span class="px-2 py-0.5 rounded bg-gradient-to-br from-emerald-50 to-emerald-200/80 text-emerald-900 border border-emerald-300 font-bold">醫療案件</span>
           <span class="px-2 py-0.5 rounded bg-gradient-to-br from-rose-50 to-rose-200/80 text-rose-900 border border-rose-300 font-bold">選偵/專字</span>
           <span class="px-2 py-0.5 rounded bg-amber-100 text-amber-900 border border-amber-400 font-bold">★事務官</span>
+          <span class="px-2 py-0.5 rounded bg-gradient-to-br from-teal-50 to-teal-200/90 text-teal-950 border border-teal-500 font-black">🚨 內勤</span>
+          <span class="px-2 py-0.5 rounded bg-gradient-to-br from-indigo-100 to-indigo-300/85 text-indigo-950 border border-indigo-500 font-black">🚨 外勤一/二</span>
           <span class="px-2 py-0.5 rounded bg-gradient-to-br from-[#f5ebe0] to-[#dfc7b0] text-[#3b1d0e] border border-[#9c6b43] font-black">🏖 書記官休假</span>
           <span class="px-2 py-0.5 rounded bg-gradient-to-br from-amber-100 to-orange-200/90 text-amber-950 border border-amber-500 font-black">🏖 檢察官休假</span>
           <span class="text-slate-300 mx-0.5">|</span>
@@ -309,32 +314,35 @@
     </div>
   </div>
 
-  <!-- 2. 點選編輯 / 新增庭期或休假視窗 -->
+  <!-- 2. 點選編輯 / 新增庭期、休假或值班視窗 -->
   <div id="editModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 hidden items-center justify-center p-3 no-print">
     <div class="bg-white rounded-2xl max-w-lg w-full shadow-2xl overflow-hidden flex flex-col max-h-[92vh]">
       <div class="px-5 py-4 bg-slate-900 text-white flex items-center justify-between">
-        <h2 id="editModalTitle" class="font-bold text-base">新增庭期／休假資料</h2>
+        <h2 id="editModalTitle" class="font-bold text-base">新增庭期／休假／值班資料</h2>
         <button onclick="closeModal('editModal')" class="text-slate-400 hover:text-white text-xl leading-none">&times;</button>
       </div>
       <form id="editForm" onsubmit="saveHearing(event)" class="p-5 overflow-y-auto space-y-3.5 text-sm">
         <input type="hidden" id="editId" />
         <input type="hidden" id="editEntryType" value="hearing" />
 
-        <!-- 項目類型切換標籤 -->
-        <div class="grid grid-cols-2 gap-1.5 p-1 bg-slate-100 rounded-xl border border-slate-200">
+        <!-- 項目類型三合一切換標籤 -->
+        <div class="grid grid-cols-3 gap-1.5 p-1 bg-slate-100 rounded-xl border border-slate-200">
           <button type="button" id="tabTypeHearing" onclick="switchEntryType('hearing')" class="py-2 rounded-lg text-xs sm:text-sm font-black bg-white text-indigo-700 shadow-xs transition">
             ⚖️ 一般庭期
           </button>
           <button type="button" id="tabTypeLeave" onclick="switchEntryType('leave')" class="py-2 rounded-lg text-xs sm:text-sm font-black text-slate-600 hover:text-slate-900 transition">
             🏖 休假／差假
           </button>
+          <button type="button" id="tabTypeDuty" onclick="switchEntryType('duty')" class="py-2 rounded-lg text-xs sm:text-sm font-black text-slate-600 hover:text-slate-900 transition">
+            🚨 值班
+          </button>
         </div>
 
-        <!-- 日期區塊（庭期單日 / 休假支援連續區間） -->
+        <!-- 日期區塊 -->
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
             <label id="editDateLabel" class="block text-xs font-bold text-slate-600 mb-1">日期 (西元)</label>
-            <input type="date" id="editDate" required onchange="updateLeaveRangePreview()" class="w-full border border-slate-300 rounded-xl px-3 py-2 focus:ring-2 focus:ring-indigo-500 outline-none" />
+            <input type="date" id="editDate" required onchange="onEditDateChange()" class="w-full border border-slate-300 rounded-xl px-3 py-2 focus:ring-2 focus:ring-indigo-500 outline-none" />
           </div>
 
           <!-- 休假專用：結束日期（連續休假區間） -->
@@ -359,6 +367,29 @@
             </label>
             <span id="leaveRangeBadge" class="text-xs font-black px-2 py-0.5 rounded bg-[#ead7c5] text-[#3b1d0e] border border-[#b58963]">共 1 天</span>
           </div>
+        </div>
+
+        <!-- 值班專用：班別選擇（內勤 / 外勤一 / 外勤二） -->
+        <div id="dutyOptionsWrap" class="hidden space-y-2.5">
+          <label class="block text-xs font-bold text-slate-700">值班類別 (自動套用專屬時段與色系)</label>
+          <div class="grid grid-cols-3 gap-2">
+            <button type="button" id="btnDutyInner" onclick="selectDutyType('內勤')" class="py-2.5 px-2 rounded-xl border-2 text-xs font-black transition flex items-center justify-center gap-1.5 bg-teal-100 border-teal-600 text-teal-950 shadow-2xs">
+              <span class="w-2.5 h-2.5 rounded-full bg-teal-600"></span>
+              <span>內勤</span>
+            </button>
+            <button type="button" id="btnDutyOuter1" onclick="selectDutyType('外勤一')" class="py-2.5 px-2 rounded-xl border-2 text-xs font-black transition flex items-center justify-center gap-1.5 bg-white border-slate-200 text-slate-700 hover:bg-indigo-50">
+              <span class="w-2.5 h-2.5 rounded-full bg-indigo-600"></span>
+              <span>外勤一</span>
+            </button>
+            <button type="button" id="btnDutyOuter2" onclick="selectDutyType('外勤二')" class="py-2.5 px-2 rounded-xl border-2 text-xs font-black transition flex items-center justify-center gap-1.5 bg-white border-slate-200 text-slate-700 hover:bg-indigo-50">
+              <span class="w-2.5 h-2.5 rounded-full bg-indigo-600"></span>
+              <span>外勤二</span>
+            </button>
+          </div>
+          <input type="hidden" id="editDutyType" value="內勤" />
+
+          <!-- 值班時段自動排程說明框 -->
+          <div id="dutySchedulePreview" class="bg-teal-50 border border-teal-300 text-teal-950 rounded-xl p-3 text-xs leading-relaxed font-medium"></div>
         </div>
 
         <!-- 休假專用：休假對象（書記官可可棕 / 檢察官金橘） -->
@@ -393,8 +424,8 @@
           </div>
         </div>
 
-        <!-- 共同欄位：時間起訖 -->
-        <div class="grid grid-cols-2 gap-3">
+        <!-- 時間起訖（庭期與休假可手動調整；新增值班時由系統自動鎖定固定值） -->
+        <div id="timeFieldsWrap" class="grid grid-cols-2 gap-3">
           <div>
             <label class="block text-xs font-bold text-slate-600 mb-1">時間 (起)</label>
             <input type="time" id="editStartTime" required class="w-full border border-slate-300 rounded-xl px-3 py-2 focus:ring-2 focus:ring-indigo-500 outline-none" />
@@ -402,7 +433,7 @@
           <div>
             <label class="block text-xs font-bold text-slate-600 mb-1">時間 (訖)</label>
             <input type="time" id="editEndTime" class="w-full border border-slate-300 rounded-xl px-3 py-2 focus:ring-2 focus:ring-indigo-500 outline-none" />
-            <div class="flex flex-wrap gap-1.5 mt-1.5">
+            <div id="timeQuickAddBtns" class="flex flex-wrap gap-1.5 mt-1.5">
               <button type="button" onclick="addMinutes(15)" class="text-[11px] font-medium px-2 py-0.5 bg-slate-100 hover:bg-slate-200 rounded-md text-slate-700">+15分</button>
               <button type="button" onclick="addMinutes(30)" class="text-[11px] font-medium px-2 py-0.5 bg-slate-100 hover:bg-slate-200 rounded-md text-slate-700">+30分</button>
               <button type="button" onclick="addMinutes(60)" class="text-[11px] font-medium px-2 py-0.5 bg-slate-100 hover:bg-slate-200 rounded-md text-slate-700">+1小時</button>
@@ -573,6 +604,23 @@
       return `${y}-${m}-${d}`;
     }
 
+    function getPrevDateStr(isoDateStr) {
+      if (!isoDateStr) return '';
+      const dObj = new Date(isoDateStr + 'T00:00:00');
+      dObj.setDate(dObj.getDate() - 1);
+      const y = dObj.getFullYear();
+      const m = String(dObj.getMonth() + 1).padStart(2, '0');
+      const d = String(dObj.getDate()).padStart(2, '0');
+      return `${y}-${m}-${d}`;
+    }
+
+    function formatShortMonthDay(isoDateStr) {
+      if (!isoDateStr) return '';
+      const parts = isoDateStr.split('-');
+      if (parts.length !== 3) return isoDateStr;
+      return `${Number(parts[1])}/${Number(parts[2])}`;
+    }
+
     let lastRenderedToday = getLocalTodayStr();
 
     setInterval(() => {
@@ -645,8 +693,32 @@
       return p;
     }
 
-    // 卡片分色樣式（全部套用「斜向漸層反光質感」）
+    // 卡片分色樣式（全部套用「斜向漸層反光質感」，各類型色系完全不重複）
     function getCaseStyle(item) {
+      // 1. 值班色系：內勤 -> 青碧/湖水藍綠漸層 (Teal)；外勤一/二 -> 深靛藍/寶藍漸層 (Indigo)
+      if (item && item.entryType === 'duty') {
+        const dutyName = String(item.dutyType || '');
+        if (dutyName === '內勤') {
+          return {
+            category: 'DUTY_INNER',
+            cardStyle: 'bg-gradient-to-br from-teal-50 via-teal-100/85 to-teal-200/85 hover:from-teal-100 hover:to-teal-200 border-teal-500 border-l-teal-700',
+            timeColor: 'text-teal-900',
+            caseColor: 'text-teal-950',
+            subColor: 'text-teal-900',
+            badgeClass: 'bg-teal-700 text-white'
+          };
+        }
+        return {
+          category: 'DUTY_OUTER',
+          cardStyle: 'bg-gradient-to-br from-indigo-100 via-indigo-200/80 to-indigo-300/75 hover:from-indigo-100 hover:to-indigo-300/90 border-indigo-500 border-l-indigo-700',
+          timeColor: 'text-indigo-900',
+          caseColor: 'text-indigo-950',
+          subColor: 'text-indigo-900',
+          badgeClass: 'bg-indigo-700 text-white'
+        };
+      }
+
+      // 2. 休假色系：書記官 -> 可可大地棕；檢察官 -> 琥珀金橘
       if (item && item.entryType === 'leave') {
         const displayPerson = formatLeavePersonName(item.leavePerson);
         const isClerk = displayPerson === '書記官';
@@ -673,7 +745,7 @@
       const safeNo = String((item && item.caseNo) || '');
       const safeCause = String((item && item.cause) || '');
 
-      // 醫療案件（案號含「醫」或案由含「醫療」）-> 翠綠漸層反光
+      // 3. 醫療案件 -> 翠綠漸層
       if (safeNo.includes('醫') || safeCause.includes('醫療')) {
         return {
           category: '醫',
@@ -684,7 +756,7 @@
         };
       }
 
-      // 選偵/專字/重大 -> 玫瑰紅漸層反光
+      // 4. 選偵/專字/重大 -> 玫瑰紅漸層
       if (safeNo.includes('選') || safeNo.includes('專') || safeNo.includes('重大')) {
         return {
           category: '選',
@@ -695,7 +767,7 @@
         };
       }
 
-      // 他字案 -> 天藍漸層反光
+      // 5. 他字案 -> 淺天藍漸層
       if (safeNo.includes('他')) {
         return {
           category: '他',
@@ -706,7 +778,7 @@
         };
       }
 
-      // 偵字案（包含「調偵」案件，等同偵字）-> 薰衣草紫漸層反光
+      // 6. 偵字／調偵 -> 薰衣草紫漸層
       return {
         category: '偵',
         cardStyle: 'bg-gradient-to-br from-purple-50 via-purple-100/75 to-purple-200/75 hover:from-purple-100 hover:to-purple-200/90 border-purple-400/80 border-l-purple-600',
@@ -810,7 +882,7 @@
         }
 
         const safeHearings = (hearings && typeof hearings === 'object') ? hearings : {};
-        const existingEntries = Object.entries(safeHearings).filter(([, h]) => h && typeof h === 'object' && h.entryType !== 'leave');
+        const existingEntries = Object.entries(safeHearings).filter(([, h]) => h && typeof h === 'object' && (!h.entryType || h.entryType === 'hearing'));
         const existingSignatures = new Set(
           existingEntries.map(([, h]) => `${h.date || ''}_${h.startTime || ''}_${normalizeCaseNo(h.caseNo || '')}`)
         );
@@ -875,8 +947,8 @@
       const monthPrefix = `${currentYear}-${String(currentMonth + 1).padStart(2, '0')}`;
       const monthAll = allList.filter(h => h.date && h.date.startsWith(monthPrefix));
 
-      // 統計僅計算「庭期案件」，不包含休假紀錄
-      const monthHearingsOnly = monthAll.filter(h => h.entryType !== 'leave');
+      // 統計僅計算「一般庭期案件」，不包含休假與值班
+      const monthHearingsOnly = monthAll.filter(h => !h.entryType || h.entryType === 'hearing');
       const zhenCount = monthHearingsOnly.filter(h => getCaseStyle(h).category === '偵').length;
       const taCount = monthHearingsOnly.filter(h => getCaseStyle(h).category === '他').length;
       const officerCount = monthHearingsOnly.filter(h => h.isOfficer).length;
@@ -891,21 +963,29 @@
       const typeFilter = document.getElementById('typeFilter').value;
 
       const filteredMonth = monthAll.filter(h => {
-        const isLeave = h.entryType === 'leave';
+        const eType = h.entryType || 'hearing';
         const styleCat = getCaseStyle(h).category;
-        if (typeFilter === 'LEAVE_ALL') {
-          if (!isLeave) return false;
+
+        if (typeFilter === 'DUTY_ALL') {
+          if (eType !== 'duty') return false;
+        } else if (typeFilter === 'DUTY_INNER') {
+          if (styleCat !== 'DUTY_INNER') return false;
+        } else if (typeFilter === 'DUTY_OUTER') {
+          if (styleCat !== 'DUTY_OUTER') return false;
+        } else if (typeFilter === 'LEAVE_ALL') {
+          if (eType !== 'leave') return false;
         } else if (typeFilter === 'LEAVE_CLERK') {
           if (styleCat !== 'LEAVE_CLERK') return false;
         } else if (typeFilter === 'LEAVE_PROSECUTOR') {
           if (styleCat !== 'LEAVE_PROSECUTOR') return false;
         } else if (typeFilter === 'OFFICER') {
-          if (isLeave || !h.isOfficer) return false;
+          if (eType !== 'hearing' || !h.isOfficer) return false;
         } else if (typeFilter !== 'ALL') {
-          if (isLeave || styleCat !== typeFilter) return false;
+          if (eType !== 'hearing' || styleCat !== typeFilter) return false;
         }
+
         if (keyword) {
-          const hay = `${h.caseNo || ''} ${h.cause || ''} ${formatLeavePersonName(h.leavePerson)} ${h.leaveType || ''} ${h.division || ''} ${h.note || ''}`.toLowerCase();
+          const hay = `${h.caseNo || ''} ${h.cause || ''} ${formatLeavePersonName(h.leavePerson)} ${h.leaveType || ''} ${h.dutyType || ''} ${h.dutySubLabel || ''} ${h.division || ''} ${h.note || ''}`.toLowerCase();
           if (!hay.includes(keyword)) return false;
         }
         return true;
@@ -924,7 +1004,19 @@
 
       const timeLabel = h.endTime ? `${h.startTime}-${h.endTime}` : h.startTime;
 
-      if (h.entryType === 'leave') {
+      if (h.entryType === 'duty') {
+        const dutyName = escapeHtml(h.dutyType || '值班');
+        const subText = escapeHtml(h.dutySubLabel || (h.dutyType === '內勤' ? '全天值班' : '值班'));
+        card.innerHTML = `
+          <div class="flex items-center justify-between gap-1">
+            <span class="card-time font-mono text-[13px] font-bold tracking-tight leading-tight ${style.timeColor}">${timeLabel}</span>
+            <span class="text-[11px] font-black ${style.badgeClass} px-1.5 py-0.5 rounded leading-none">🚨 值班</span>
+          </div>
+          <div class="card-caseno font-black text-[15px] leading-snug break-all mt-0.5 ${style.caseColor}">${dutyName}</div>
+          <div class="card-cause text-[13px] font-bold leading-snug mt-0.5 ${style.subColor}">${subText}</div>
+          ${h.note ? `<div class="card-note text-[12px] text-slate-800 font-bold mt-1 bg-white/95 border border-slate-300 px-1.5 py-0.5 rounded leading-tight">📝 ${escapeHtml(h.note)}</div>` : ''}
+        `;
+      } else if (h.entryType === 'leave') {
         const personLabel = escapeHtml(formatLeavePersonName(h.leavePerson));
         const reasonLabel = escapeHtml(h.leaveType || '休假/差假');
         card.innerHTML = `
@@ -995,7 +1087,8 @@
           const isWeekend = col >= 5;
           const holidayName = TW_NATIONAL_HOLIDAYS[dateStr] || '';
           const dayItems = byDate[dateStr] || [];
-          const dayHearingCount = dayItems.filter(item => item.entryType !== 'leave').length;
+          // 每日右上角件數僅計算一般庭期案件（不含休假與值班）
+          const dayHearingCount = dayItems.filter(item => !item.entryType || item.entryType === 'hearing').length;
 
           let cellBgClass = 'bg-[#fafaf9] hover:bg-[#f5f5f4]';
           if (isToday) {
@@ -1028,7 +1121,7 @@
                 ${dayNum}
               </span>
               ${holidayName ? `<span class="text-xs font-bold bg-rose-600 text-white px-1.5 py-0.5 rounded truncate" title="${escapeHtml(holidayName)}">${escapeHtml(holidayName)}</span>` : ''}
-              <button onclick="openEditModal(null, '${dateStr}')" title="新增庭期或休假" class="no-print opacity-0 group-hover:opacity-100 focus:opacity-100 text-sm font-black text-slate-500 hover:text-indigo-700 px-1 rounded transition shrink-0">
+              <button onclick="openEditModal(null, '${dateStr}')" title="新增庭期、休假或值班" class="no-print opacity-0 group-hover:opacity-100 focus:opacity-100 text-sm font-black text-slate-500 hover:text-indigo-700 px-1 rounded transition shrink-0">
                 ＋
               </button>
             </div>
@@ -1120,7 +1213,22 @@
         row.className = `hearing-card rounded-xl border border-l-4 ${style.cardStyle} p-3.5 active:scale-[0.99] transition cursor-pointer flex items-center justify-between gap-3`;
         const timeLabel = h.endTime ? `${h.startTime} ~ ${h.endTime}` : h.startTime;
 
-        if (h.entryType === 'leave') {
+        if (h.entryType === 'duty') {
+          row.innerHTML = `
+            <div class="min-w-0 flex-1">
+              <div class="flex items-center flex-wrap gap-2 mb-1">
+                <span class="font-mono text-sm font-bold px-2 py-0.5 rounded bg-white border border-slate-300 ${style.timeColor}">${timeLabel}</span>
+                <span class="font-black text-lg ${style.caseColor}">${escapeHtml(h.dutyType || '值班')}</span>
+                <span class="text-xs font-black ${style.badgeClass} px-2 py-0.5 rounded">🚨 值班</span>
+              </div>
+              <div class="text-base font-bold ${style.subColor}">
+                ${escapeHtml(h.dutySubLabel || '')}
+              </div>
+              ${h.note ? `<div class="text-sm text-slate-800 font-bold mt-1.5 bg-white border border-slate-300 px-2.5 py-1 rounded-lg">📝 ${escapeHtml(h.note)}</div>` : ''}
+            </div>
+            <div class="text-slate-700 text-base font-bold px-1">✎</div>
+          `;
+        } else if (h.entryType === 'leave') {
           row.innerHTML = `
             <div class="min-w-0 flex-1">
               <div class="flex items-center flex-wrap gap-2 mb-1">
@@ -1154,6 +1262,73 @@
         container.appendChild(row);
       }
     }
+
+    // 選擇值班類別（內勤 / 外勤一 / 外勤二）並即時預覽排程
+    window.selectDutyType = function(val) {
+      document.getElementById('editDutyType').value = val;
+      const btnInner = document.getElementById('btnDutyInner');
+      const btnO1 = document.getElementById('btnDutyOuter1');
+      const btnO2 = document.getElementById('btnDutyOuter2');
+
+      btnInner.className = val === '內勤'
+        ? 'py-2.5 px-2 rounded-xl border-2 text-xs font-black transition flex items-center justify-center gap-1.5 bg-teal-100 border-teal-600 text-teal-950 shadow-2xs'
+        : 'py-2.5 px-2 rounded-xl border-2 text-xs font-black transition flex items-center justify-center gap-1.5 bg-white border-slate-200 text-slate-700 hover:bg-teal-50';
+
+      btnO1.className = val === '外勤一'
+        ? 'py-2.5 px-2 rounded-xl border-2 text-xs font-black transition flex items-center justify-center gap-1.5 bg-indigo-100 border-indigo-600 text-indigo-950 shadow-2xs'
+        : 'py-2.5 px-2 rounded-xl border-2 text-xs font-black transition flex items-center justify-center gap-1.5 bg-white border-slate-200 text-slate-700 hover:bg-indigo-50';
+
+      btnO2.className = val === '外勤二'
+        ? 'py-2.5 px-2 rounded-xl border-2 text-xs font-black transition flex items-center justify-center gap-1.5 bg-indigo-100 border-indigo-600 text-indigo-950 shadow-2xs'
+        : 'py-2.5 px-2 rounded-xl border-2 text-xs font-black transition flex items-center justify-center gap-1.5 bg-white border-slate-200 text-slate-700 hover:bg-indigo-50';
+
+      updateDutyPreview();
+    };
+
+    function updateDutyPreview() {
+      const isDuty = document.getElementById('editEntryType').value === 'duty';
+      if (!isDuty) return;
+      const dutyType = document.getElementById('editDutyType').value;
+      const dateStr = document.getElementById('editDate').value;
+      const isEditingExisting = !!document.getElementById('editId').value;
+      const previewEl = document.getElementById('dutySchedulePreview');
+
+      if (!isEditingExisting) {
+        if (dutyType === '內勤') {
+          document.getElementById('editStartTime').value = '00:00';
+          document.getElementById('editEndTime').value = '23:59';
+        } else {
+          document.getElementById('editStartTime').value = '00:00';
+          document.getElementById('editEndTime').value = '17:30';
+        }
+      }
+
+      if (!previewEl) return;
+      const shortCur = formatShortMonthDay(dateStr);
+      const prevDateStr = getPrevDateStr(dateStr);
+      const shortPrev = formatShortMonthDay(prevDateStr);
+
+      if (dutyType === '內勤') {
+        previewEl.className = 'bg-teal-50 border border-teal-300 text-teal-950 rounded-xl p-3 text-xs leading-relaxed font-medium';
+        previewEl.innerHTML = `✅ <strong>內勤全天值班</strong>：將於 <strong>${shortCur || '選定日期'}</strong> 建立「全天（00:00–23:59）」內勤值班標記。`;
+      } else {
+        previewEl.className = 'bg-indigo-50 border border-indigo-300 text-indigo-950 rounded-xl p-3 text-xs leading-relaxed font-medium';
+        if (isEditingExisting) {
+          previewEl.innerHTML = `✅ <strong>${dutyType}</strong>：目前正在編輯單張值班卡片（外勤固定時段為前一日 17:30 至當日 17:30）。`;
+        } else {
+          previewEl.innerHTML = `
+            ✅ <strong>${dutyType}自動跨日排程（前一日 17:30 ～ 當日 17:30）</strong>：<br>
+            1. <strong>${shortPrev || '前一日'} 下午時段</strong>：自動新增 <code>17:30-24:00</code>【${dutyType}】接班小框<br>
+            2. <strong>${shortCur || '值班當日'} 上午時段</strong>：自動新增 <code>00:00-17:30</code>【${dutyType}】當值主框
+          `;
+        }
+      }
+    }
+
+    window.onEditDateChange = function() {
+      updateLeaveRangePreview();
+      updateDutyPreview();
+    };
 
     // 選擇休假對象並切換按鈕視覺色系（書記官可可棕 / 檢察官金橘）
     window.selectLeavePerson = function(val) {
@@ -1219,22 +1394,34 @@
       }
     };
 
-    // 切換一般庭期 / 休假表單介面
+    // 切換 一般庭期 / 休假 / 值班 表單介面
     window.switchEntryType = function(type) {
       document.getElementById('editEntryType').value = type;
+      const isHearing = type === 'hearing';
       const isLeave = type === 'leave';
+      const isDuty = type === 'duty';
       const isEditingExisting = !!document.getElementById('editId').value;
 
-      document.getElementById('tabTypeHearing').className = !isLeave
+      document.getElementById('tabTypeHearing').className = isHearing
         ? 'py-2 rounded-lg text-xs sm:text-sm font-black bg-white text-indigo-700 shadow-xs transition'
         : 'py-2 rounded-lg text-xs sm:text-sm font-black text-slate-600 hover:text-slate-900 transition';
       document.getElementById('tabTypeLeave').className = isLeave
         ? 'py-2 rounded-lg text-xs sm:text-sm font-black bg-[#78350f] text-white shadow-xs transition'
         : 'py-2 rounded-lg text-xs sm:text-sm font-black text-slate-600 hover:text-slate-900 transition';
+      document.getElementById('tabTypeDuty').className = isDuty
+        ? 'py-2 rounded-lg text-xs sm:text-sm font-black bg-teal-700 text-white shadow-xs transition'
+        : 'py-2 rounded-lg text-xs sm:text-sm font-black text-slate-600 hover:text-slate-900 transition';
 
-      document.getElementById('editDateLabel').textContent = (isLeave && !isEditingExisting) ? '開始日期 (西元)' : '日期 (西元)';
-      document.getElementById('fieldCaseNoWrap').classList.toggle('hidden', isLeave);
-      document.getElementById('hearingOnlyFields').classList.toggle('hidden', isLeave);
+      if (isLeave && !isEditingExisting) {
+        document.getElementById('editDateLabel').textContent = '開始日期 (西元)';
+      } else if (isDuty) {
+        document.getElementById('editDateLabel').textContent = '值班日期 (外勤請選當天)';
+      } else {
+        document.getElementById('editDateLabel').textContent = '日期 (西元)';
+      }
+
+      document.getElementById('fieldCaseNoWrap').classList.toggle('hidden', !isHearing);
+      document.getElementById('hearingOnlyFields').classList.toggle('hidden', !isHearing);
 
       document.getElementById('fieldEndDateWrap').classList.toggle('hidden', !isLeave || isEditingExisting);
       document.getElementById('leaveRangeOptions').classList.toggle('hidden', !isLeave || isEditingExisting);
@@ -1242,16 +1429,25 @@
       document.getElementById('leaveQuickPresets').classList.toggle('hidden', !isLeave);
       document.getElementById('leaveOnlyFields').classList.toggle('hidden', !isLeave);
 
-      document.getElementById('editCaseNo').required = !isLeave;
-      document.getElementById('editNoteLabel').textContent = isLeave
-        ? '休假備註 / 職務代理人提醒 (會同步顯示於月曆卡片與手機)'
-        : '開庭重點筆記 (會同步顯示於月曆卡片與手機)';
+      document.getElementById('dutyOptionsWrap').classList.toggle('hidden', !isDuty);
 
-      if (isLeave) {
+      // 新增值班時隱藏手動時間輸入框（由系統自動設定固定時段），編輯舊值班時可檢視/微調
+      document.getElementById('timeFieldsWrap').classList.toggle('hidden', isDuty && !isEditingExisting);
+      document.getElementById('timeQuickAddBtns').classList.toggle('hidden', isDuty);
+
+      document.getElementById('editCaseNo').required = isHearing;
+
+      if (isDuty) {
+        document.getElementById('editNoteLabel').textContent = '值班備註 / 交接提醒 (會同步顯示於月曆卡片與手機)';
+        updateDutyPreview();
+      } else if (isLeave) {
+        document.getElementById('editNoteLabel').textContent = '休假備註 / 職務代理人提醒 (會同步顯示於月曆卡片與手機)';
         if (!isEditingExisting && !document.getElementById('editLeaveType').value) {
           document.getElementById('editLeaveType').value = '休假';
         }
         updateLeaveRangePreview();
+      } else {
+        document.getElementById('editNoteLabel').textContent = '開庭重點筆記 (會同步顯示於月曆卡片與手機)';
       }
     };
 
@@ -1269,14 +1465,18 @@
 
       if (id && hearings[id]) {
         const h = hearings[id];
-        const isLeave = h.entryType === 'leave';
-        document.getElementById('editModalTitle').textContent = isLeave ? '編輯休假／差假紀錄' : '編輯庭期資料';
+        const eType = h.entryType || 'hearing';
         document.getElementById('editDate').value = h.date || '';
         document.getElementById('editStartTime').value = h.startTime || '';
         document.getElementById('editEndTime').value = h.endTime || '';
         document.getElementById('editNote').value = h.note || '';
 
-        if (isLeave) {
+        if (eType === 'duty') {
+          document.getElementById('editModalTitle').textContent = '編輯值班紀錄';
+          selectDutyType(h.dutyType || '內勤');
+          switchEntryType('duty');
+        } else if (eType === 'leave') {
+          document.getElementById('editModalTitle').textContent = '編輯休假／差假紀錄';
           const p = formatLeavePersonName(h.leavePerson);
           if (p === '書記官' || p === '檢察官') {
             selectLeavePerson(p);
@@ -1287,6 +1487,7 @@
           document.getElementById('editLeaveType').value = h.leaveType || '';
           switchEntryType('leave');
         } else {
+          document.getElementById('editModalTitle').textContent = '編輯庭期資料';
           document.getElementById('editCaseNo').value = h.caseNo || '';
           document.getElementById('editCause').value = h.cause || '';
           document.getElementById('editProsecutor').value = h.prosecutor || '';
@@ -1296,17 +1497,18 @@
         }
         delBtn.classList.remove('hidden');
       } else {
-        document.getElementById('editModalTitle').textContent = '新增庭期／休假資料';
+        document.getElementById('editModalTitle').textContent = '新增庭期／休假／值班';
         const defaultDate = presetDate || getLocalTodayStr();
         document.getElementById('editDate').value = defaultDate;
         document.getElementById('editEndDate').value = '';
         document.getElementById('editStartTime').value = '09:30';
-        const sample = Object.values(hearings || {}).find(x => x && x.entryType !== 'leave');
+        const sample = Object.values(hearings || {}).find(x => x && (!x.entryType || x.entryType === 'hearing'));
         if (sample) {
           document.getElementById('editProsecutor').value = sample.prosecutor || '';
           document.getElementById('editDivision').value = sample.division || '';
         }
         selectLeavePerson('書記官');
+        selectDutyType('內勤');
         switchEntryType('hearing');
         delBtn.classList.add('hidden');
       }
@@ -1320,7 +1522,79 @@
         const existingId = document.getElementById('editId').value;
         const entryType = document.getElementById('editEntryType').value;
 
-        if (entryType === 'leave') {
+        if (entryType === 'duty') {
+          const dutyType = document.getElementById('editDutyType').value || '內勤';
+          const dateStr = document.getElementById('editDate').value;
+          const note = document.getElementById('editNote').value.trim();
+
+          if (existingId) {
+            const oldItem = hearings[existingId] || {};
+            const payload = {
+              ...oldItem,
+              id: existingId,
+              entryType: 'duty',
+              dutyType,
+              date: dateStr,
+              startTime: document.getElementById('editStartTime').value,
+              endTime: document.getElementById('editEndTime').value,
+              dutySubLabel: oldItem.dutySubLabel || (dutyType === '內勤' ? '全天值班' : '值班'),
+              note
+            };
+            await set(ref(db, `schedules/${roomKey}/${existingId}`), payload);
+            closeModal('editModal');
+            showToast('已更新值班紀錄並同步至手機');
+          } else if (dutyType === '內勤') {
+            const newId = 'h_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7);
+            const payload = {
+              id: newId,
+              entryType: 'duty',
+              dutyType: '內勤',
+              dutySubLabel: '全天值班',
+              date: dateStr,
+              startTime: '00:00',
+              endTime: '23:59',
+              note
+            };
+            await set(ref(db, `schedules/${roomKey}/${newId}`), payload);
+            closeModal('editModal');
+            showToast('已新增內勤全天值班並同步至手機');
+          } else {
+            // 外勤一 / 外勤二：前一日 17:30-24:00 接班小框 + 當日 00:00-17:30 當值主框
+            const prevDateStr = getPrevDateStr(dateStr);
+            const shortCur = formatShortMonthDay(dateStr);
+            const groupId = 'dg_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6);
+            const prevId = 'h_' + Date.now() + '_p_' + Math.random().toString(36).slice(2, 6);
+            const curId = 'h_' + Date.now() + '_c_' + Math.random().toString(36).slice(2, 6);
+
+            const updates = {};
+            updates[`schedules/${roomKey}/${prevId}`] = {
+              id: prevId,
+              dutyGroupId: groupId,
+              entryType: 'duty',
+              dutyType,
+              dutySubLabel: `接班 (隔日 ${shortCur} ${dutyType})`,
+              date: prevDateStr,
+              startTime: '17:30',
+              endTime: '24:00',
+              note
+            };
+            updates[`schedules/${roomKey}/${curId}`] = {
+              id: curId,
+              dutyGroupId: groupId,
+              entryType: 'duty',
+              dutyType,
+              dutySubLabel: '當值 (至 17:30 交班)',
+              date: dateStr,
+              startTime: '00:00',
+              endTime: '17:30',
+              note
+            };
+
+            await update(ref(db), updates);
+            closeModal('editModal');
+            showToast(`已建立 ${dutyType}（含 ${formatShortMonthDay(prevDateStr)} 17:30 接班及 ${shortCur} 當值）`);
+          }
+        } else if (entryType === 'leave') {
           const personSelect = document.getElementById('editLeavePerson').value;
           const leavePerson = personSelect === 'CUSTOM'
             ? (document.getElementById('editCustomLeavePerson').value.trim() || '休假')
@@ -1392,6 +1666,24 @@
     window.deleteCurrentHearing = async function() {
       const id = document.getElementById('editId').value;
       if (!id) return;
+      const target = hearings[id];
+
+      // 若為跨日外勤連動卡片，提供一併刪除前一日／當日連動卡片的選項
+      if (target && target.entryType === 'duty' && target.dutyGroupId) {
+        const siblings = Object.values(hearings || {}).filter(x => x && x.dutyGroupId === target.dutyGroupId && x.id !== id);
+        if (siblings.length > 0) {
+          if (confirm(`此筆為跨日外勤紀錄，是否一併刪除連動的另一張「${target.dutyType}」接班／當值卡片？\n（按「確定」兩張一起刪除；按「取消」只刪目前這一張）`)) {
+            const updates = {};
+            updates[`schedules/${roomKey}/${id}`] = null;
+            siblings.forEach(s => { updates[`schedules/${roomKey}/${s.id}`] = null; });
+            await update(ref(db), updates);
+            closeModal('editModal');
+            showToast('已一併刪除跨日外勤連動紀錄');
+            return;
+          }
+        }
+      }
+
       if (!confirm('確定要刪除這筆紀錄嗎？（手機端也會同步刪除）')) return;
       await remove(ref(db, `schedules/${roomKey}/${id}`));
       closeModal('editModal');
@@ -1403,7 +1695,7 @@
         showToast('目前沒有可清空的資料');
         return;
       }
-      if (!confirm('⚠️ 確定要清空所有雲端庭期與休假資料嗎？此操作會同步清空手機上的紀錄且無法復原！')) return;
+      if (!confirm('⚠️ 確定要清空所有雲端庭期、休假與值班資料嗎？此操作會同步清空手機上的紀錄且無法復原！')) return;
       await remove(ref(db, `schedules/${roomKey}`));
       showToast('已清空所有資料');
     };
