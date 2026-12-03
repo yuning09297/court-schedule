@@ -13,12 +13,11 @@
       color: #1e293b;
       -webkit-tap-highlight-color: transparent;
     }
-    .calendar-grid {
-      display: grid;
-      grid-template-columns: repeat(7, minmax(0, 1fr));
-    }
     /* 柔和清晰的實體格線（1px 中灰） */
-    .cal-table-wrapper {
+    .cal-table {
+      width: 100%;
+      table-layout: fixed;
+      border-collapse: collapse;
       border-top: 1.5px solid #64748b;
       border-left: 1.5px solid #64748b;
     }
@@ -29,6 +28,7 @@
     .cal-cell {
       border-right: 1px solid #94a3b8;
       border-bottom: 1px solid #94a3b8;
+      vertical-align: top;
     }
     /* 上下午分隔線 */
     .ampm-divider {
@@ -52,11 +52,11 @@
       box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85), 0 1px 2px rgba(15, 23, 42, 0.05);
     }
 
-    /* 專屬 A4 橫向列印模式 */
+    /* 專屬 A4 橫向列印模式（整週列防拆頁 + 跨頁自動重複表頭） */
     @media print {
       @page {
         size: A4 landscape;
-        margin: 6mm;
+        margin: 5mm;
       }
       .no-print { display: none !important; }
       body {
@@ -73,10 +73,16 @@
       #printHeader {
         display: flex !important;
       }
-      .cal-table-wrapper {
+      .cal-table {
         border-top: 1px solid #475569 !important;
         border-left: 1px solid #475569 !important;
-        border-radius: 0 !important;
+      }
+      .cal-table thead {
+        display: table-header-group;
+      }
+      .cal-table tr {
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
       }
       .cal-header-cell {
         background-color: #334155 !important;
@@ -84,16 +90,23 @@
         border-right: 1px solid #475569 !important;
         border-bottom: 1px solid #475569 !important;
         padding: 4px 2px !important;
-        font-size: 13px !important;
+        font-size: 12px !important;
       }
       .cal-cell {
         border-right: 1px solid #475569 !important;
         border-bottom: 1px solid #475569 !important;
-        min-height: 95px !important;
         padding: 3px !important;
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+      }
+      .cal-cell-inner {
+        min-height: 82px !important;
+      }
+      .cal-cards-list {
+        gap: 3px !important;
       }
       .ampm-divider {
-        margin: 2px 0 !important;
+        margin: 1px 0 !important;
         font-size: 10px !important;
         color: #475569 !important;
       }
@@ -104,21 +117,22 @@
       .hearing-card {
         border: 1px solid #94a3b8 !important;
         border-left-width: 4px !important;
-        padding: 3px 5px !important;
-        margin-bottom: 3px !important;
-        break-inside: avoid;
+        padding: 2px 4px !important;
+        margin-bottom: 0 !important;
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
         box-shadow: none !important;
       }
-      .card-time { font-size: 12px !important; line-height: 1.15 !important; }
-      .card-caseno { font-size: 15px !important; line-height: 1.15 !important; }
-      .card-cause { font-size: 13px !important; line-height: 1.2 !important; }
-      .card-note { font-size: 12px !important; line-height: 1.15 !important; }
+      .card-time { font-size: 11px !important; line-height: 1.15 !important; }
+      .card-caseno { font-size: 14px !important; line-height: 1.15 !important; margin-top: 1px !important; }
+      .card-cause { font-size: 12px !important; line-height: 1.15 !important; margin-top: 1px !important; }
+      .card-note { font-size: 11px !important; line-height: 1.15 !important; margin-top: 2px !important; padding: 1px 4px !important; }
     }
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
 
-  <!-- 頂部深色橫幅（恢復前版清爽配色） -->
+  <!-- 頂部深色橫幅 -->
   <header class="bg-gradient-to-r from-[#0f172a] via-[#1e293b] to-[#0f172a] text-white shadow-md no-print">
     <div class="max-w-[1600px] mx-auto px-3 sm:px-5 py-3 flex flex-wrap items-center justify-between gap-3">
       <div class="flex items-center gap-3">
@@ -204,7 +218,7 @@
         </div>
       </div>
 
-      <!-- 統計資訊與案號字別、假日色塊圖例（漸層反光質感） -->
+      <!-- 統計資訊與案號字別、假日色塊圖例 -->
       <div class="pt-2 border-t border-slate-200 flex flex-wrap items-center justify-between gap-2 text-xs">
         <div class="flex flex-wrap items-center gap-4 text-slate-700 font-bold">
           <span class="flex items-center gap-1.5">
@@ -253,18 +267,22 @@
       </button>
     </div>
 
-    <!-- 月曆視圖（恢復前版乾淨灰藍表頭與柔和白底格） -->
-    <div id="calendarView" class="cal-table-wrapper bg-white shadow-sm overflow-hidden">
-      <div class="calendar-grid bg-[#334155] text-white text-center text-sm sm:text-base font-bold tracking-wide">
-        <div class="cal-header-cell py-2.5">週一 (Mon)</div>
-        <div class="cal-header-cell py-2.5">週二 (Tue)</div>
-        <div class="cal-header-cell py-2.5">週三 (Wed)</div>
-        <div class="cal-header-cell py-2.5">週四 (Thu)</div>
-        <div class="cal-header-cell py-2.5">週五 (Fri)</div>
-        <div class="cal-header-cell py-2.5 text-orange-200">週六 (Sat)</div>
-        <div class="cal-header-cell py-2.5 text-rose-200">週日 (Sun)</div>
-      </div>
-      <div id="calendarCells" class="calendar-grid"></div>
+    <!-- 月曆視圖（原生 table 結構，確保列印時整週列絕不腰斬跨頁） -->
+    <div id="calendarView" class="bg-white shadow-sm overflow-x-auto">
+      <table class="cal-table">
+        <thead>
+          <tr class="bg-[#334155] text-white text-center text-sm sm:text-base font-bold tracking-wide">
+            <th class="cal-header-cell py-2.5 font-bold">週一 (Mon)</th>
+            <th class="cal-header-cell py-2.5 font-bold">週二 (Tue)</th>
+            <th class="cal-header-cell py-2.5 font-bold">週三 (Wed)</th>
+            <th class="cal-header-cell py-2.5 font-bold">週四 (Thu)</th>
+            <th class="cal-header-cell py-2.5 font-bold">週五 (Fri)</th>
+            <th class="cal-header-cell py-2.5 font-bold text-orange-200">週六 (Sat)</th>
+            <th class="cal-header-cell py-2.5 font-bold text-rose-200">週日 (Sun)</th>
+          </tr>
+        </thead>
+        <tbody id="calendarCells"></tbody>
+      </table>
     </div>
 
     <!-- 清單視圖 -->
@@ -627,13 +645,7 @@
       return p;
     }
 
-    // 卡片分色樣式（全部套用「斜向漸層反光質感」）：
-    // 1. 偵字／調偵 -> 紫色漸層
-    // 2. 醫療案件 -> 綠色漸層
-    // 3. 他字案 -> 藍色漸層
-    // 4. 選偵/專字/重大 -> 紅色漸層
-    // 5. 書記官休假 -> 咖啡大地色／可可棕漸層
-    // 6. 檢察官休假 -> 琥珀金橘漸層
+    // 卡片分色樣式（全部套用「斜向漸層反光質感」）
     function getCaseStyle(item) {
       if (item && item.entryType === 'leave') {
         const displayPerson = formatLeavePersonName(item.leavePerson);
@@ -939,14 +951,15 @@
     }
 
     function renderCalendar(monthItems) {
-      const container = document.getElementById('calendarCells');
-      container.innerHTML = '';
+      const tbody = document.getElementById('calendarCells');
+      tbody.innerHTML = '';
 
       const firstDayOfMonth = new Date(currentYear, currentMonth, 1);
       const startWeekday = (firstDayOfMonth.getDay() + 6) % 7;
       const daysInMonth = new Date(currentYear, currentMonth + 1, 0).getDate();
       const prevMonthDays = new Date(currentYear, currentMonth, 0).getDate();
       const totalCells = Math.ceil((startWeekday + daysInMonth) / 7) * 7;
+      const totalWeeks = totalCells / 7;
       const todayStr = getLocalTodayStr();
       lastRenderedToday = todayStr;
 
@@ -959,86 +972,97 @@
         byDate[d].sort((a, b) => (a.startTime || '').localeCompare(b.startTime || ''));
       }
 
-      for (let i = 0; i < totalCells; i++) {
-        const dayNum = i - startWeekday + 1;
-        const cell = document.createElement('div');
+      for (let week = 0; week < totalWeeks; week++) {
+        const tr = document.createElement('tr');
 
-        if (dayNum < 1 || dayNum > daysInMonth) {
-          const otherDay = dayNum < 1
-            ? `${currentMonth === 0 ? 12 : currentMonth}/${prevMonthDays + dayNum}`
-            : `${currentMonth + 2 > 12 ? 1 : currentMonth + 2}/${dayNum - daysInMonth}`;
-          cell.className = 'cal-cell min-h-[140px] sm:min-h-[180px] bg-slate-100/90 p-1.5';
-          cell.innerHTML = `<span class="text-sm font-bold text-slate-400">${otherDay}</span>`;
-          container.appendChild(cell);
-          continue;
+        for (let col = 0; col < 7; col++) {
+          const i = week * 7 + col;
+          const dayNum = i - startWeekday + 1;
+          const td = document.createElement('td');
+
+          if (dayNum < 1 || dayNum > daysInMonth) {
+            const otherDay = dayNum < 1
+              ? `${currentMonth === 0 ? 12 : currentMonth}/${prevMonthDays + dayNum}`
+              : `${currentMonth + 2 > 12 ? 1 : currentMonth + 2}/${dayNum - daysInMonth}`;
+            td.className = 'cal-cell bg-slate-100/90 p-1.5';
+            td.innerHTML = `<div class="cal-cell-inner min-h-[140px] sm:min-h-[180px]"><span class="text-sm font-bold text-slate-400">${otherDay}</span></div>`;
+            tr.appendChild(td);
+            continue;
+          }
+
+          const dateStr = `${currentYear}-${String(currentMonth + 1).padStart(2, '0')}-${String(dayNum).padStart(2, '0')}`;
+          const isToday = dateStr === todayStr;
+          const isWeekend = col >= 5;
+          const holidayName = TW_NATIONAL_HOLIDAYS[dateStr] || '';
+          const dayItems = byDate[dateStr] || [];
+          const dayHearingCount = dayItems.filter(item => item.entryType !== 'leave').length;
+
+          let cellBgClass = 'bg-[#fafaf9] hover:bg-[#f5f5f4]';
+          if (isToday) {
+            cellBgClass = 'bg-indigo-50/90 hover:bg-indigo-100/60';
+          } else if (holidayName) {
+            cellBgClass = 'bg-rose-50/85 hover:bg-rose-100/60';
+          } else if (isWeekend) {
+            cellBgClass = 'bg-orange-50/65 hover:bg-orange-100/50';
+          }
+
+          td.className = `cal-cell p-1 sm:p-1.5 transition group ${cellBgClass}`;
+
+          const cellInner = document.createElement('div');
+          cellInner.className = 'cal-cell-inner min-h-[140px] sm:min-h-[185px] flex flex-col';
+
+          let dayBadgeClass = 'text-slate-800';
+          if (isToday) {
+            dayBadgeClass = 'bg-indigo-600 text-white shadow-xs';
+          } else if (holidayName) {
+            dayBadgeClass = 'text-rose-800 bg-rose-200/80';
+          } else if (isWeekend) {
+            dayBadgeClass = 'text-orange-800';
+          }
+
+          const header = document.createElement('div');
+          header.className = 'flex items-center justify-between gap-1 mb-1.5 pb-1 border-b border-slate-300';
+          header.innerHTML = `
+            <div class="flex items-center gap-1 min-w-0 flex-1">
+              <span class="text-base font-black w-7 h-7 shrink-0 flex items-center justify-center rounded-full ${dayBadgeClass}">
+                ${dayNum}
+              </span>
+              ${holidayName ? `<span class="text-xs font-bold bg-rose-600 text-white px-1.5 py-0.5 rounded truncate" title="${escapeHtml(holidayName)}">${escapeHtml(holidayName)}</span>` : ''}
+              <button onclick="openEditModal(null, '${dateStr}')" title="新增庭期或休假" class="no-print opacity-0 group-hover:opacity-100 focus:opacity-100 text-sm font-black text-slate-500 hover:text-indigo-700 px-1 rounded transition shrink-0">
+                ＋
+              </button>
+            </div>
+            ${dayHearingCount > 0 ? `<span class="text-xs font-black px-2 py-0.5 rounded-md bg-amber-200/90 border border-amber-400 text-amber-950 shadow-2xs shrink-0">${dayHearingCount}件</span>` : ''}
+          `;
+          cellInner.appendChild(header);
+
+          const listWrap = document.createElement('div');
+          listWrap.className = 'cal-cards-list flex flex-col gap-1.5 flex-1';
+
+          const morningItems = dayItems.filter(item => !isAfternoon(item.startTime));
+          const afternoonItems = dayItems.filter(item => isAfternoon(item.startTime));
+
+          for (const h of morningItems) {
+            listWrap.appendChild(createCardElement(h));
+          }
+
+          if (morningItems.length > 0 && afternoonItems.length > 0) {
+            const divider = document.createElement('div');
+            divider.className = 'ampm-divider';
+            divider.textContent = '下午';
+            listWrap.appendChild(divider);
+          }
+
+          for (const h of afternoonItems) {
+            listWrap.appendChild(createCardElement(h));
+          }
+
+          cellInner.appendChild(listWrap);
+          td.appendChild(cellInner);
+          tr.appendChild(td);
         }
 
-        const dateStr = `${currentYear}-${String(currentMonth + 1).padStart(2, '0')}-${String(dayNum).padStart(2, '0')}`;
-        const isToday = dateStr === todayStr;
-        const isWeekend = (i % 7) >= 5;
-        const holidayName = TW_NATIONAL_HOLIDAYS[dateStr] || '';
-        const dayItems = byDate[dateStr] || [];
-        const dayHearingCount = dayItems.filter(item => item.entryType !== 'leave').length;
-
-        let cellBgClass = 'bg-[#fafaf9] hover:bg-[#f5f5f4]';
-        if (isToday) {
-          cellBgClass = 'bg-indigo-50/90 hover:bg-indigo-100/60';
-        } else if (holidayName) {
-          cellBgClass = 'bg-rose-50/85 hover:bg-rose-100/60';
-        } else if (isWeekend) {
-          cellBgClass = 'bg-orange-50/65 hover:bg-orange-100/50';
-        }
-
-        cell.className = `cal-cell min-h-[140px] sm:min-h-[185px] p-1 sm:p-1.5 flex flex-col transition group ${cellBgClass}`;
-
-        let dayBadgeClass = 'text-slate-800';
-        if (isToday) {
-          dayBadgeClass = 'bg-indigo-600 text-white shadow-xs';
-        } else if (holidayName) {
-          dayBadgeClass = 'text-rose-800 bg-rose-200/80';
-        } else if (isWeekend) {
-          dayBadgeClass = 'text-orange-800';
-        }
-
-        const header = document.createElement('div');
-        header.className = 'flex items-center justify-between gap-1 mb-1.5 pb-1 border-b border-slate-300';
-        header.innerHTML = `
-          <div class="flex items-center gap-1 min-w-0 flex-1">
-            <span class="text-base font-black w-7 h-7 shrink-0 flex items-center justify-center rounded-full ${dayBadgeClass}">
-              ${dayNum}
-            </span>
-            ${holidayName ? `<span class="text-xs font-bold bg-rose-600 text-white px-1.5 py-0.5 rounded truncate" title="${escapeHtml(holidayName)}">${escapeHtml(holidayName)}</span>` : ''}
-            <button onclick="openEditModal(null, '${dateStr}')" title="新增庭期或休假" class="no-print opacity-0 group-hover:opacity-100 focus:opacity-100 text-sm font-black text-slate-500 hover:text-indigo-700 px-1 rounded transition shrink-0">
-              ＋
-            </button>
-          </div>
-          ${dayHearingCount > 0 ? `<span class="text-xs font-bold px-1.5 py-0.5 rounded bg-white border border-slate-300 text-slate-700 shrink-0">${dayHearingCount}件</span>` : ''}
-        `;
-        cell.appendChild(header);
-
-        const listWrap = document.createElement('div');
-        listWrap.className = 'space-y-1.5 flex-1';
-
-        const morningItems = dayItems.filter(item => !isAfternoon(item.startTime));
-        const afternoonItems = dayItems.filter(item => isAfternoon(item.startTime));
-
-        for (const h of morningItems) {
-          listWrap.appendChild(createCardElement(h));
-        }
-
-        if (morningItems.length > 0 && afternoonItems.length > 0) {
-          const divider = document.createElement('div');
-          divider.className = 'ampm-divider';
-          divider.textContent = '下午';
-          listWrap.appendChild(divider);
-        }
-
-        for (const h of afternoonItems) {
-          listWrap.appendChild(createCardElement(h));
-        }
-
-        cell.appendChild(listWrap);
-        container.appendChild(cell);
+        tbody.appendChild(tr);
       }
     }
 
