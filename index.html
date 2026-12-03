@@ -9,26 +9,26 @@
     @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap');
     body {
       font-family: 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
-      background-color: #f3ece4;
-      color: #2c221e;
+      background-color: #e2e8f0;
+      color: #1e293b;
       -webkit-tap-highlight-color: transparent;
     }
     .calendar-grid {
       display: grid;
       grid-template-columns: repeat(7, minmax(0, 1fr));
     }
-    /* 溫潤可可灰實體格線（1px 柔和不刺眼） */
+    /* 柔和清晰的實體格線（1px 中灰） */
     .cal-table-wrapper {
-      border-top: 1.5px solid #8c766a;
-      border-left: 1.5px solid #8c766a;
+      border-top: 1.5px solid #64748b;
+      border-left: 1.5px solid #64748b;
     }
     .cal-header-cell {
-      border-right: 1px solid #8c766a;
-      border-bottom: 1.5px solid #8c766a;
+      border-right: 1px solid #64748b;
+      border-bottom: 1.5px solid #64748b;
     }
     .cal-cell {
-      border-right: 1px solid #cbbba9;
-      border-bottom: 1px solid #cbbba9;
+      border-right: 1px solid #94a3b8;
+      border-bottom: 1px solid #94a3b8;
     }
     /* 上下午分隔線 */
     .ampm-divider {
@@ -36,7 +36,7 @@
       align-items: center;
       gap: 6px;
       margin: 4px 0;
-      color: #7c665a;
+      color: #64748b;
       font-size: 11px;
       font-weight: 700;
       letter-spacing: 0.05em;
@@ -45,10 +45,14 @@
     .ampm-divider::after {
       content: "";
       flex: 1;
-      border-bottom: 1px dashed #b8a494;
+      border-bottom: 1px dashed #94a3b8;
+    }
+    /* 卡片微反光高光邊緣 */
+    .hearing-card {
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85), 0 1px 2px rgba(15, 23, 42, 0.05);
     }
 
-    /* 專屬 A4 橫向列印模式（自動轉白底省墨水，格線清晰） */
+    /* 專屬 A4 橫向列印模式 */
     @media print {
       @page {
         size: A4 landscape;
@@ -57,7 +61,7 @@
       .no-print { display: none !important; }
       body {
         background: #ffffff !important;
-        color: #1c1917 !important;
+        color: #0f172a !important;
         -webkit-print-color-adjust: exact !important;
         print-color-adjust: exact !important;
       }
@@ -70,39 +74,40 @@
         display: flex !important;
       }
       .cal-table-wrapper {
-        border-top: 1px solid #57534e !important;
-        border-left: 1px solid #57534e !important;
+        border-top: 1px solid #475569 !important;
+        border-left: 1px solid #475569 !important;
         border-radius: 0 !important;
       }
       .cal-header-cell {
-        background-color: #5c4337 !important;
+        background-color: #334155 !important;
         color: #ffffff !important;
-        border-right: 1px solid #57534e !important;
-        border-bottom: 1px solid #57534e !important;
+        border-right: 1px solid #475569 !important;
+        border-bottom: 1px solid #475569 !important;
         padding: 4px 2px !important;
         font-size: 13px !important;
       }
       .cal-cell {
-        border-right: 1px solid #57534e !important;
-        border-bottom: 1px solid #57534e !important;
+        border-right: 1px solid #475569 !important;
+        border-bottom: 1px solid #475569 !important;
         min-height: 95px !important;
         padding: 3px !important;
       }
       .ampm-divider {
         margin: 2px 0 !important;
         font-size: 10px !important;
-        color: #57534e !important;
+        color: #475569 !important;
       }
       .ampm-divider::before,
       .ampm-divider::after {
-        border-bottom: 1px dashed #78716c !important;
+        border-bottom: 1px dashed #64748b !important;
       }
       .hearing-card {
-        border: 1px solid #a8a29e !important;
+        border: 1px solid #94a3b8 !important;
         border-left-width: 4px !important;
         padding: 3px 5px !important;
         margin-bottom: 3px !important;
         break-inside: avoid;
+        box-shadow: none !important;
       }
       .card-time { font-size: 12px !important; line-height: 1.15 !important; }
       .card-caseno { font-size: 15px !important; line-height: 1.15 !important; }
@@ -113,18 +118,18 @@
 </head>
 <body class="min-h-screen flex flex-col">
 
-  <!-- 頂部深焙可可棕暖色橫幅 -->
-  <header class="bg-gradient-to-r from-[#3b2920] via-[#4e382d] to-[#3b2920] text-[#fdfbf7] shadow-md no-print">
+  <!-- 頂部深色橫幅（恢復前版清爽配色） -->
+  <header class="bg-gradient-to-r from-[#0f172a] via-[#1e293b] to-[#0f172a] text-white shadow-md no-print">
     <div class="max-w-[1600px] mx-auto px-3 sm:px-5 py-3 flex flex-wrap items-center justify-between gap-3">
       <div class="flex items-center gap-3">
-        <div class="w-10 h-10 rounded-xl bg-[#8c5a3c] flex items-center justify-center shadow-inner border border-[#d6b8a2]/40">
-          <svg class="w-6 h-6 text-[#fdfbf7]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <div class="w-10 h-10 rounded-xl bg-indigo-600 flex items-center justify-center shadow-inner border border-indigo-400/30">
+          <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M3 6l3 1m0 0l-3 9a5.002 5.002 0 006.001 0M6 7l3 9M6 7l6-2m6 2l3-1m-3 1l-3 9a5.002 5.002 0 006.001 0M18 7l3 9m-3-9l-6-2m0-2v2m0 16V5m0 16H9m3 0h3"/>
           </svg>
         </div>
         <div>
           <h1 class="text-base sm:text-lg font-bold tracking-wide">庭期管理系統📜</h1>
-          <div class="flex items-center gap-2 text-xs text-[#e6d7c8] mt-0.5">
+          <div class="flex items-center gap-2 text-xs text-slate-300 mt-0.5">
             <span id="syncStatusDot" class="inline-block w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
             <span id="syncStatusText">連線雲端資料庫中...</span>
           </div>
@@ -133,19 +138,19 @@
 
       <!-- 工具列按鈕 -->
       <div class="flex flex-wrap items-center gap-2">
-        <button onclick="openImportModal()" class="bg-[#8c5a3c] hover:bg-[#9e6847] active:bg-[#75492f] text-white text-xs sm:text-sm font-bold px-3.5 py-2 rounded-lg shadow transition flex items-center gap-1.5 border border-[#c49a7e]/40">
+        <button onclick="openImportModal()" class="bg-indigo-600 hover:bg-indigo-500 active:bg-indigo-700 text-white text-xs sm:text-sm font-bold px-3.5 py-2 rounded-lg shadow transition flex items-center gap-1.5">
           <span>📋 貼上系統資料</span>
         </button>
-        <button onclick="openEditModal()" class="bg-[#b07d4f] hover:bg-[#c28c5b] text-white text-xs sm:text-sm font-bold px-3.5 py-2 rounded-lg shadow transition flex items-center gap-1">
+        <button onclick="openEditModal()" class="bg-sky-600 hover:bg-sky-500 text-white text-xs sm:text-sm font-bold px-3.5 py-2 rounded-lg shadow transition flex items-center gap-1">
           <span>＋ 新增庭期／休假</span>
         </button>
-        <button onclick="openSyncHelpModal()" class="bg-[#5f7a61] hover:bg-[#6d8c6f] text-white text-xs sm:text-sm font-bold px-3.5 py-2 rounded-lg shadow transition flex items-center gap-1.5">
+        <button onclick="openSyncHelpModal()" class="bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-bold px-3.5 py-2 rounded-lg shadow transition flex items-center gap-1.5">
           <span>📱 手機同步</span>
         </button>
-        <button onclick="window.print()" class="bg-[#6b5346] hover:bg-[#7d6253] text-[#fdfbf7] text-xs sm:text-sm font-bold px-3.5 py-2 rounded-lg border border-[#9c8273] transition flex items-center gap-1">
+        <button onclick="window.print()" class="bg-slate-700 hover:bg-slate-600 text-white text-xs sm:text-sm font-bold px-3.5 py-2 rounded-lg border border-slate-500 transition flex items-center gap-1">
           <span>🖨 列印</span>
         </button>
-        <button onclick="clearAllHearings()" class="bg-[#36251d] hover:bg-rose-900/90 text-[#d6c5b5] hover:text-rose-100 text-xs sm:text-sm font-medium px-3 py-2 rounded-lg border border-[#61483b] transition">
+        <button onclick="clearAllHearings()" class="bg-slate-800 hover:bg-rose-900/80 text-slate-300 hover:text-rose-200 text-xs sm:text-sm font-medium px-3 py-2 rounded-lg border border-slate-700 transition">
           🗑 清空
         </button>
       </div>
@@ -153,34 +158,34 @@
   </header>
 
   <!-- 列印專用標題列 -->
-  <div id="printHeader" class="hidden items-center justify-between px-1 pb-1.5 mb-1.5 border-b border-stone-600">
-    <div class="text-lg font-black text-stone-900">庭期管理系統📜 — <span id="printMonthTitle">2026年 12月 (民國 115 年)</span></div>
-    <div id="printSummaryText" class="text-sm font-bold text-stone-700">本月總庭期：0 件</div>
+  <div id="printHeader" class="hidden items-center justify-between px-1 pb-1.5 mb-1.5 border-b border-slate-600">
+    <div class="text-lg font-black text-slate-900">庭期管理系統📜 — <span id="printMonthTitle">2026年 12月 (民國 115 年)</span></div>
+    <div id="printSummaryText" class="text-sm font-bold text-slate-700">本月總庭期：0 件</div>
   </div>
 
-  <!-- 控制與篩選列（溫潤奶霜底色） -->
+  <!-- 控制與篩選列 -->
   <div class="max-w-[1600px] w-full mx-auto px-2 sm:px-4 pt-3 pb-2 no-print">
-    <div class="bg-[#fdfbf7] rounded-2xl border border-[#d6c7b8] shadow-xs p-3 sm:p-3.5 space-y-2.5">
+    <div class="bg-white rounded-2xl border border-slate-300 shadow-xs p-3 sm:p-3.5 space-y-2.5">
       <div class="flex flex-wrap items-center justify-between gap-3">
         <!-- 月份切換 -->
         <div class="flex items-center gap-2">
-          <div class="inline-flex items-center rounded-xl border border-[#d6c7b8] bg-[#f3ece4] p-0.5">
-            <button onclick="changeMonth(-1)" class="px-2.5 py-1.5 text-[#4e382d] hover:bg-[#fdfbf7] rounded-lg text-xs font-black transition">‹</button>
-            <button onclick="goToday()" class="px-3 py-1.5 text-xs font-black text-[#4e382d] hover:bg-[#fdfbf7] rounded-lg transition">本月</button>
-            <button onclick="changeMonth(1)" class="px-2.5 py-1.5 text-[#4e382d] hover:bg-[#fdfbf7] rounded-lg text-xs font-black transition">›</button>
+          <div class="inline-flex items-center rounded-xl border border-slate-300 bg-slate-100 p-0.5">
+            <button onclick="changeMonth(-1)" class="px-2.5 py-1.5 text-slate-700 hover:bg-white rounded-lg text-xs font-black transition">‹</button>
+            <button onclick="goToday()" class="px-3 py-1.5 text-xs font-black text-slate-700 hover:bg-white rounded-lg transition">本月</button>
+            <button onclick="changeMonth(1)" class="px-2.5 py-1.5 text-slate-700 hover:bg-white rounded-lg text-xs font-black transition">›</button>
           </div>
-          <h2 id="currentMonthLabel" class="text-lg sm:text-xl font-black text-[#3b2920] tracking-tight ml-1">2026年 12月</h2>
-          <span id="rocYearBadge" class="text-xs font-bold px-2.5 py-1 rounded-md bg-[#f3ece4] text-[#6b4834] border border-[#d6c7b8]">民國 115 年</span>
+          <h2 id="currentMonthLabel" class="text-lg sm:text-xl font-black text-slate-800 tracking-tight ml-1">2026年 12月</h2>
+          <span id="rocYearBadge" class="text-xs font-bold px-2.5 py-1 rounded-md bg-indigo-50 text-indigo-800 border border-indigo-200">民國 115 年</span>
         </div>
 
         <!-- 搜尋與字別篩選 + 視圖切換 -->
         <div class="flex flex-wrap items-center gap-2 flex-1 sm:flex-initial justify-end">
           <div class="relative flex-1 sm:w-56 min-w-[160px]">
-            <input type="text" id="searchInput" oninput="renderAll()" placeholder="搜尋案號、案由或休假..." class="w-full pl-8 pr-3 py-1.5 text-xs sm:text-sm bg-[#f7f2ec] border border-[#d6c7b8] rounded-xl focus:bg-white focus:ring-2 focus:ring-[#8c5a3c] outline-none text-[#2c221e]" />
-            <span class="absolute left-2.5 top-1/2 -translate-y-1/2 text-[#7c665a] text-xs">🔍</span>
+            <input type="text" id="searchInput" oninput="renderAll()" placeholder="搜尋案號、案由或休假..." class="w-full pl-8 pr-3 py-1.5 text-xs sm:text-sm bg-slate-50 border border-slate-300 rounded-xl focus:bg-white focus:ring-2 focus:ring-indigo-500 outline-none" />
+            <span class="absolute left-2.5 top-1/2 -translate-y-1/2 text-slate-500 text-xs">🔍</span>
           </div>
 
-          <select id="typeFilter" onchange="renderAll()" class="text-xs sm:text-sm bg-[#f7f2ec] border border-[#d6c7b8] rounded-xl px-3 py-1.5 text-[#3b2920] font-bold focus:ring-2 focus:ring-[#8c5a3c] outline-none">
+          <select id="typeFilter" onchange="renderAll()" class="text-xs sm:text-sm bg-slate-50 border border-slate-300 rounded-xl px-3 py-1.5 text-slate-800 font-bold focus:ring-2 focus:ring-indigo-500 outline-none">
             <option value="ALL">全部項目</option>
             <option value="偵">偵字／調偵 (紫)</option>
             <option value="他">他字案 (藍)</option>
@@ -192,19 +197,19 @@
             <option value="LEAVE_PROSECUTOR">🏖 檢察官休假 (金橘)</option>
           </select>
 
-          <div class="inline-flex rounded-xl border border-[#d6c7b8] p-0.5 bg-[#f3ece4] text-xs font-bold">
-            <button id="btnViewCalendar" onclick="setView('calendar')" class="px-3 py-1.5 rounded-lg bg-[#fdfbf7] text-[#6b4834] shadow-xs transition">📅 月曆視圖</button>
-            <button id="btnViewList" onclick="setView('list')" class="px-3 py-1.5 rounded-lg text-[#7c665a] hover:text-[#3b2920] transition">☰ 清單視圖</button>
+          <div class="inline-flex rounded-xl border border-slate-300 p-0.5 bg-slate-100 text-xs font-bold">
+            <button id="btnViewCalendar" onclick="setView('calendar')" class="px-3 py-1.5 rounded-lg bg-white text-indigo-700 shadow-xs transition">📅 月曆視圖</button>
+            <button id="btnViewList" onclick="setView('list')" class="px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 transition">☰ 清單視圖</button>
           </div>
         </div>
       </div>
 
-      <!-- 統計資訊與案號字別、假日色塊圖例 -->
-      <div class="pt-2 border-t border-[#e8ddd1] flex flex-wrap items-center justify-between gap-2 text-xs">
-        <div class="flex flex-wrap items-center gap-4 text-[#4e382d] font-bold">
+      <!-- 統計資訊與案號字別、假日色塊圖例（漸層反光質感） -->
+      <div class="pt-2 border-t border-slate-200 flex flex-wrap items-center justify-between gap-2 text-xs">
+        <div class="flex flex-wrap items-center gap-4 text-slate-700 font-bold">
           <span class="flex items-center gap-1.5">
-            <span class="w-2.5 h-2.5 rounded-full bg-[#8c5a3c]"></span>
-            本月總庭期：<strong id="statTotal" class="text-[#2c221e] font-black">0</strong> 件
+            <span class="w-2.5 h-2.5 rounded-full bg-indigo-600"></span>
+            本月總庭期：<strong id="statTotal" class="text-slate-900 font-black">0</strong> 件
           </span>
           <span class="flex items-center gap-1.5">
             <span class="w-2.5 h-2.5 rounded-full bg-purple-600"></span>
@@ -221,14 +226,14 @@
         </div>
 
         <div class="flex flex-wrap items-center gap-1.5 text-xs">
-          <span class="px-2 py-0.5 rounded bg-purple-100 text-purple-950 border border-purple-300 font-bold">偵字／調偵</span>
-          <span class="px-2 py-0.5 rounded bg-sky-100 text-sky-900 border border-sky-300 font-bold">他字案</span>
-          <span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-900 border border-emerald-300 font-bold">醫療案件</span>
-          <span class="px-2 py-0.5 rounded bg-rose-100 text-rose-900 border border-rose-300 font-bold">選偵/專字</span>
+          <span class="px-2 py-0.5 rounded bg-gradient-to-br from-purple-50 to-purple-200/80 text-purple-950 border border-purple-300 font-bold">偵字／調偵</span>
+          <span class="px-2 py-0.5 rounded bg-gradient-to-br from-sky-50 to-sky-200/80 text-sky-900 border border-sky-300 font-bold">他字案</span>
+          <span class="px-2 py-0.5 rounded bg-gradient-to-br from-emerald-50 to-emerald-200/80 text-emerald-900 border border-emerald-300 font-bold">醫療案件</span>
+          <span class="px-2 py-0.5 rounded bg-gradient-to-br from-rose-50 to-rose-200/80 text-rose-900 border border-rose-300 font-bold">選偵/專字</span>
           <span class="px-2 py-0.5 rounded bg-amber-100 text-amber-900 border border-amber-400 font-bold">★事務官</span>
-          <span class="px-2 py-0.5 rounded bg-[#ead7c5] text-[#4a2816] border border-[#9c6b43] font-black">🏖 書記官休假</span>
-          <span class="px-2 py-0.5 rounded bg-amber-200/90 text-amber-950 border border-amber-500 font-black">🏖 檢察官休假</span>
-          <span class="text-[#cbbba9] mx-0.5">|</span>
+          <span class="px-2 py-0.5 rounded bg-gradient-to-br from-[#f5ebe0] to-[#dfc7b0] text-[#3b1d0e] border border-[#9c6b43] font-black">🏖 書記官休假</span>
+          <span class="px-2 py-0.5 rounded bg-gradient-to-br from-amber-100 to-orange-200/90 text-amber-950 border border-amber-500 font-black">🏖 檢察官休假</span>
+          <span class="text-slate-300 mx-0.5">|</span>
           <span class="px-2 py-0.5 rounded bg-orange-50 text-orange-800 border border-orange-200 font-semibold">週六/日</span>
           <span class="px-2 py-0.5 rounded bg-rose-50 text-rose-800 border border-rose-300 font-bold">國定假日</span>
         </div>
@@ -239,24 +244,24 @@
   <!-- 主內容區 -->
   <main class="flex-1 max-w-[1600px] w-full mx-auto px-2 sm:px-4 pb-8">
     <!-- 空資料引導提示 -->
-    <div id="emptyBanner" class="hidden my-4 bg-[#fdfbf7] border-2 border-dashed border-[#b07d4f] rounded-2xl p-8 text-center shadow-sm no-print">
+    <div id="emptyBanner" class="hidden my-4 bg-white border-2 border-dashed border-indigo-300 rounded-2xl p-8 text-center shadow-sm no-print">
       <div class="text-3xl mb-2">📜</div>
-      <p class="text-[#3b2920] font-bold text-base mb-1">目前尚無任何庭期資料</p>
-      <p class="text-xs sm:text-sm text-[#7c665a] mb-4 max-w-md mx-auto">在檢察署「庭期查詢 (PPCMD105R)」畫面按 Ctrl+A 全選複製，點擊上方「貼上系統資料」即可自動分色歸類並同步至手機。</p>
-      <button onclick="openImportModal()" class="bg-[#8c5a3c] hover:bg-[#9e6847] text-white text-sm font-medium px-5 py-2.5 rounded-xl shadow">
+      <p class="text-slate-800 font-bold text-base mb-1">目前尚無任何庭期資料</p>
+      <p class="text-xs sm:text-sm text-slate-500 mb-4 max-w-md mx-auto">在檢察署「庭期查詢 (PPCMD105R)」畫面按 Ctrl+A 全選複製，點擊上方「貼上系統資料」即可自動分色歸類並同步至手機。</p>
+      <button onclick="openImportModal()" class="bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-medium px-5 py-2.5 rounded-xl shadow">
         📋 立即貼上系統庭期資料
       </button>
     </div>
 
-    <!-- 月曆視圖（深拿鐵棕表頭 + 溫潤象牙奶白格） -->
-    <div id="calendarView" class="cal-table-wrapper bg-[#fdfbf7] shadow-sm overflow-hidden">
-      <div class="calendar-grid bg-[#5c4337] text-[#fdfbf7] text-center text-sm sm:text-base font-bold tracking-wide">
+    <!-- 月曆視圖（恢復前版乾淨灰藍表頭與柔和白底格） -->
+    <div id="calendarView" class="cal-table-wrapper bg-white shadow-sm overflow-hidden">
+      <div class="calendar-grid bg-[#334155] text-white text-center text-sm sm:text-base font-bold tracking-wide">
         <div class="cal-header-cell py-2.5">週一 (Mon)</div>
         <div class="cal-header-cell py-2.5">週二 (Tue)</div>
         <div class="cal-header-cell py-2.5">週三 (Wed)</div>
         <div class="cal-header-cell py-2.5">週四 (Thu)</div>
         <div class="cal-header-cell py-2.5">週五 (Fri)</div>
-        <div class="cal-header-cell py-2.5 text-amber-200">週六 (Sat)</div>
+        <div class="cal-header-cell py-2.5 text-orange-200">週六 (Sat)</div>
         <div class="cal-header-cell py-2.5 text-rose-200">週日 (Sun)</div>
       </div>
       <div id="calendarCells" class="calendar-grid"></div>
@@ -267,42 +272,42 @@
   </main>
 
   <!-- 1. 貼上系統資料匯入視窗 -->
-  <div id="importModal" class="fixed inset-0 bg-[#2c221e]/60 backdrop-blur-xs z-50 hidden items-center justify-center p-3 no-print">
-    <div class="bg-[#fdfbf7] rounded-2xl max-w-2xl w-full shadow-2xl overflow-hidden flex flex-col max-h-[90vh] border border-[#d6c7b8]">
-      <div class="px-5 py-4 bg-[#3b2920] text-[#fdfbf7] flex items-center justify-between">
+  <div id="importModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 hidden items-center justify-center p-3 no-print">
+    <div class="bg-white rounded-2xl max-w-2xl w-full shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
+      <div class="px-5 py-4 bg-slate-900 text-white flex items-center justify-between">
         <h2 class="font-bold text-base">📋 貼上檢察署系統庭期資料</h2>
-        <button onclick="closeModal('importModal')" class="text-[#d6c5b5] hover:text-white text-xl leading-none">&times;</button>
+        <button onclick="closeModal('importModal')" class="text-slate-400 hover:text-white text-xl leading-none">&times;</button>
       </div>
       <div class="p-5 overflow-y-auto space-y-3">
-        <div class="text-xs text-[#4e382d] bg-[#f3ece4] border border-[#d6c7b8] rounded-xl p-3.5 leading-relaxed">
-          <strong>操作方式：</strong>在「庭期查詢 (PPCMD105R)」網頁直接按 <kbd class="px-1.5 py-0.5 bg-white border border-[#cbbba9] rounded font-mono">Ctrl+A</kbd> 全選、<kbd class="px-1.5 py-0.5 bg-white border border-[#cbbba9] rounded font-mono">Ctrl+C</kbd> 複製，貼入下方框內即可。系統會自動去除案號前導零、依字別上色、合併空白訖時，並排除已同步過的重複庭期。
+        <div class="text-xs text-slate-600 bg-indigo-50/70 border border-indigo-100 rounded-xl p-3.5 leading-relaxed">
+          <strong>操作方式：</strong>在「庭期查詢 (PPCMD105R)」網頁直接按 <kbd class="px-1.5 py-0.5 bg-white border rounded font-mono">Ctrl+A</kbd> 全選、<kbd class="px-1.5 py-0.5 bg-white border rounded font-mono">Ctrl+C</kbd> 複製，貼入下方框內即可。系統會自動去除案號前導零、依字別上色、合併空白訖時，並排除已同步過的重複庭期。
         </div>
-        <textarea id="pasteInput" rows="10" placeholder="請在此按 Ctrl+V 貼上從系統複製的完整內容..." class="w-full bg-white border border-[#cbbba9] rounded-xl p-3 text-xs font-mono focus:ring-2 focus:ring-[#8c5a3c] focus:border-[#8c5a3c] outline-none"></textarea>
+        <textarea id="pasteInput" rows="10" placeholder="請在此按 Ctrl+V 貼上從系統複製的完整內容..." class="w-full border border-slate-300 rounded-xl p-3 text-xs font-mono focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none"></textarea>
       </div>
-      <div class="px-5 py-3.5 bg-[#f3ece4] border-t border-[#d6c7b8] flex justify-end gap-2">
-        <button onclick="closeModal('importModal')" class="px-4 py-2 text-sm text-[#5c4337] hover:bg-[#e6dcd1] rounded-xl">取消</button>
-        <button id="btnSubmitImport" onclick="processImport()" class="px-5 py-2 text-sm font-bold bg-[#8c5a3c] hover:bg-[#9e6847] text-white rounded-xl shadow">解析並同步雲端</button>
+      <div class="px-5 py-3.5 bg-slate-50 border-t border-slate-200 flex justify-end gap-2">
+        <button onclick="closeModal('importModal')" class="px-4 py-2 text-sm text-slate-600 hover:bg-slate-200 rounded-xl">取消</button>
+        <button id="btnSubmitImport" onclick="processImport()" class="px-5 py-2 text-sm font-bold bg-indigo-600 hover:bg-indigo-500 text-white rounded-xl shadow">解析並同步雲端</button>
       </div>
     </div>
   </div>
 
   <!-- 2. 點選編輯 / 新增庭期或休假視窗 -->
-  <div id="editModal" class="fixed inset-0 bg-[#2c221e]/60 backdrop-blur-xs z-50 hidden items-center justify-center p-3 no-print">
-    <div class="bg-[#fdfbf7] rounded-2xl max-w-lg w-full shadow-2xl overflow-hidden flex flex-col max-h-[92vh] border border-[#d6c7b8]">
-      <div class="px-5 py-4 bg-[#3b2920] text-[#fdfbf7] flex items-center justify-between">
+  <div id="editModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 hidden items-center justify-center p-3 no-print">
+    <div class="bg-white rounded-2xl max-w-lg w-full shadow-2xl overflow-hidden flex flex-col max-h-[92vh]">
+      <div class="px-5 py-4 bg-slate-900 text-white flex items-center justify-between">
         <h2 id="editModalTitle" class="font-bold text-base">新增庭期／休假資料</h2>
-        <button onclick="closeModal('editModal')" class="text-[#d6c5b5] hover:text-white text-xl leading-none">&times;</button>
+        <button onclick="closeModal('editModal')" class="text-slate-400 hover:text-white text-xl leading-none">&times;</button>
       </div>
       <form id="editForm" onsubmit="saveHearing(event)" class="p-5 overflow-y-auto space-y-3.5 text-sm">
         <input type="hidden" id="editId" />
         <input type="hidden" id="editEntryType" value="hearing" />
 
         <!-- 項目類型切換標籤 -->
-        <div class="grid grid-cols-2 gap-1.5 p-1 bg-[#f3ece4] rounded-xl border border-[#d6c7b8]">
-          <button type="button" id="tabTypeHearing" onclick="switchEntryType('hearing')" class="py-2 rounded-lg text-xs sm:text-sm font-black bg-[#fdfbf7] text-[#6b4834] shadow-xs transition">
+        <div class="grid grid-cols-2 gap-1.5 p-1 bg-slate-100 rounded-xl border border-slate-200">
+          <button type="button" id="tabTypeHearing" onclick="switchEntryType('hearing')" class="py-2 rounded-lg text-xs sm:text-sm font-black bg-white text-indigo-700 shadow-xs transition">
             ⚖️ 一般庭期
           </button>
-          <button type="button" id="tabTypeLeave" onclick="switchEntryType('leave')" class="py-2 rounded-lg text-xs sm:text-sm font-black text-[#7c665a] hover:text-[#3b2920] transition">
+          <button type="button" id="tabTypeLeave" onclick="switchEntryType('leave')" class="py-2 rounded-lg text-xs sm:text-sm font-black text-slate-600 hover:text-slate-900 transition">
             🏖 休假／差假
           </button>
         </div>
@@ -310,80 +315,80 @@
         <!-- 日期區塊（庭期單日 / 休假支援連續區間） -->
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
-            <label id="editDateLabel" class="block text-xs font-bold text-[#4e382d] mb-1">日期 (西元)</label>
-            <input type="date" id="editDate" required onchange="updateLeaveRangePreview()" class="w-full bg-white border border-[#cbbba9] rounded-xl px-3 py-2 focus:ring-2 focus:ring-[#8c5a3c] outline-none" />
+            <label id="editDateLabel" class="block text-xs font-bold text-slate-600 mb-1">日期 (西元)</label>
+            <input type="date" id="editDate" required onchange="updateLeaveRangePreview()" class="w-full border border-slate-300 rounded-xl px-3 py-2 focus:ring-2 focus:ring-indigo-500 outline-none" />
           </div>
 
           <!-- 休假專用：結束日期（連續休假區間） -->
           <div id="fieldEndDateWrap" class="hidden">
-            <label class="block text-xs font-bold text-[#4e382d] mb-1">結束日期 (連續休假選填)</label>
-            <input type="date" id="editEndDate" onchange="updateLeaveRangePreview()" class="w-full bg-white border border-[#cbbba9] rounded-xl px-3 py-2 focus:ring-2 focus:ring-[#8c5a3c] outline-none" />
+            <label class="block text-xs font-bold text-slate-700 mb-1">結束日期 (連續休假選填)</label>
+            <input type="date" id="editEndDate" onchange="updateLeaveRangePreview()" class="w-full border border-slate-300 rounded-xl px-3 py-2 focus:ring-2 focus:ring-amber-700 outline-none" />
           </div>
 
           <!-- 庭期專用：案號 -->
           <div id="fieldCaseNoWrap">
-            <label class="block text-xs font-bold text-[#4e382d] mb-1">案號 (自動去零與字別分色)</label>
-            <input type="text" id="editCaseNo" placeholder="例如：115他10095" class="w-full bg-white border border-[#cbbba9] rounded-xl px-3 py-2 font-bold text-[#2c221e] focus:ring-2 focus:ring-[#8c5a3c] outline-none" />
+            <label class="block text-xs font-bold text-slate-600 mb-1">案號 (自動去零與字別分色)</label>
+            <input type="text" id="editCaseNo" placeholder="例如：115他10095" class="w-full border border-slate-300 rounded-xl px-3 py-2 font-bold text-slate-900 focus:ring-2 focus:ring-indigo-500 outline-none" />
           </div>
         </div>
 
         <!-- 連續休假區間提示與略過假日選項 -->
-        <div id="leaveRangeOptions" class="hidden bg-[#f3ece4] border border-[#d6c7b8] rounded-xl p-2.5 space-y-1.5">
+        <div id="leaveRangeOptions" class="hidden bg-slate-50 border border-slate-200 rounded-xl p-2.5 space-y-1.5">
           <div class="flex items-center justify-between gap-2">
-            <label class="inline-flex items-center gap-2 text-xs font-bold text-[#4e382d] cursor-pointer">
-              <input type="checkbox" id="editSkipHolidays" checked onchange="updateLeaveRangePreview()" class="w-4 h-4 accent-[#78350f] rounded border-[#cbbba9]" />
+            <label class="inline-flex items-center gap-2 text-xs font-bold text-slate-700 cursor-pointer">
+              <input type="checkbox" id="editSkipHolidays" checked onchange="updateLeaveRangePreview()" class="w-4 h-4 accent-[#78350f] rounded border-slate-300" />
               <span>連續區間自動略過週六、週日與國定假日</span>
             </label>
-            <span id="leaveRangeBadge" class="text-xs font-black px-2 py-0.5 rounded bg-[#ead7c5] text-[#4a2816] border border-[#b58963]">共 1 天</span>
+            <span id="leaveRangeBadge" class="text-xs font-black px-2 py-0.5 rounded bg-[#ead7c5] text-[#3b1d0e] border border-[#b58963]">共 1 天</span>
           </div>
         </div>
 
         <!-- 休假專用：休假對象（書記官可可棕 / 檢察官金橘） -->
         <div id="fieldLeavePersonWrap" class="hidden space-y-2">
-          <label class="block text-xs font-bold text-[#4e382d]">休假對象 (自動套用專屬代表色)</label>
+          <label class="block text-xs font-bold text-slate-700">休假對象 (自動套用專屬代表色)</label>
           <div class="grid grid-cols-3 gap-2">
-            <button type="button" id="btnPersonClerk" onclick="selectLeavePerson('書記官')" class="py-2 px-2 rounded-xl border-2 text-xs font-black transition flex items-center justify-center gap-1 bg-[#ead7c5] border-[#78350f] text-[#4a2816]">
+            <button type="button" id="btnPersonClerk" onclick="selectLeavePerson('書記官')" class="py-2 px-2 rounded-xl border-2 text-xs font-black transition flex items-center justify-center gap-1 bg-[#ead7c5] border-[#78350f] text-[#3b1d0e]">
               <span class="w-2.5 h-2.5 rounded-full bg-[#78350f]"></span>
               <span>書記官</span>
             </button>
-            <button type="button" id="btnPersonProsecutor" onclick="selectLeavePerson('檢察官')" class="py-2 px-2 rounded-xl border-2 text-xs font-black transition flex items-center justify-center gap-1 bg-white border-[#d6c7b8] text-[#4e382d] hover:bg-amber-50">
+            <button type="button" id="btnPersonProsecutor" onclick="selectLeavePerson('檢察官')" class="py-2 px-2 rounded-xl border-2 text-xs font-black transition flex items-center justify-center gap-1 bg-white border-slate-200 text-slate-700 hover:bg-amber-50">
               <span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span>
               <span>檢察官</span>
             </button>
-            <button type="button" id="btnPersonCustom" onclick="selectLeavePerson('CUSTOM')" class="py-2 px-2 rounded-xl border-2 text-xs font-black transition flex items-center justify-center gap-1 bg-white border-[#d6c7b8] text-[#4e382d] hover:bg-amber-50">
+            <button type="button" id="btnPersonCustom" onclick="selectLeavePerson('CUSTOM')" class="py-2 px-2 rounded-xl border-2 text-xs font-black transition flex items-center justify-center gap-1 bg-white border-slate-200 text-slate-700 hover:bg-amber-50">
               <span>自訂對象...</span>
             </button>
           </div>
           <input type="hidden" id="editLeavePerson" value="書記官" />
           <div id="fieldCustomLeavePersonWrap" class="hidden pt-1">
-            <input type="text" id="editCustomLeavePerson" placeholder="輸入自訂對象名稱（如：李檢察官、事務官...）" class="w-full bg-white border border-amber-400 rounded-xl px-3 py-2 text-xs font-bold focus:ring-2 focus:ring-amber-500 outline-none" />
+            <input type="text" id="editCustomLeavePerson" placeholder="輸入自訂對象名稱（如：李檢察官、事務官...）" class="w-full border border-amber-400 rounded-xl px-3 py-2 text-xs font-bold focus:ring-2 focus:ring-amber-500 outline-none" />
           </div>
         </div>
 
         <!-- 休假專用：快速時段按鈕 -->
-        <div id="leaveQuickPresets" class="hidden bg-[#f3ece4] border border-[#d6c7b8] rounded-xl p-2.5 space-y-1.5">
-          <div class="text-[11px] font-bold text-[#5c4337]">快速帶入休假時段：</div>
+        <div id="leaveQuickPresets" class="hidden bg-slate-100/90 border border-slate-200 rounded-xl p-2.5 space-y-1.5">
+          <div class="text-[11px] font-bold text-slate-700">快速帶入休假時段：</div>
           <div class="flex flex-wrap gap-1.5">
-            <button type="button" onclick="setLeavePreset('08:30', '17:30', '全天休假')" class="text-xs font-bold px-2.5 py-1 bg-[#5c4337] hover:bg-[#4e382d] text-white rounded-lg transition">全天 (08:30-17:30)</button>
-            <button type="button" onclick="setLeavePreset('08:30', '12:30', '上午休假')" class="text-xs font-bold px-2.5 py-1 bg-white hover:bg-[#e8ddd1] text-[#3b2920] border border-[#cbbba9] rounded-lg transition">上午 (08:30-12:30)</button>
-            <button type="button" onclick="setLeavePreset('13:30', '17:30', '下午休假')" class="text-xs font-bold px-2.5 py-1 bg-white hover:bg-[#e8ddd1] text-[#3b2920] border border-[#cbbba9] rounded-lg transition">下午 (13:30-17:30)</button>
+            <button type="button" onclick="setLeavePreset('08:30', '17:30', '全天休假')" class="text-xs font-bold px-2.5 py-1 bg-slate-800 hover:bg-slate-700 text-white rounded-lg transition">全天 (08:30-17:30)</button>
+            <button type="button" onclick="setLeavePreset('08:30', '12:30', '上午休假')" class="text-xs font-bold px-2.5 py-1 bg-white hover:bg-slate-200 text-slate-800 border border-slate-300 rounded-lg transition">上午 (08:30-12:30)</button>
+            <button type="button" onclick="setLeavePreset('13:30', '17:30', '下午休假')" class="text-xs font-bold px-2.5 py-1 bg-white hover:bg-slate-200 text-slate-800 border border-slate-300 rounded-lg transition">下午 (13:30-17:30)</button>
           </div>
         </div>
 
         <!-- 共同欄位：時間起訖 -->
         <div class="grid grid-cols-2 gap-3">
           <div>
-            <label class="block text-xs font-bold text-[#4e382d] mb-1">時間 (起)</label>
-            <input type="time" id="editStartTime" required class="w-full bg-white border border-[#cbbba9] rounded-xl px-3 py-2 focus:ring-2 focus:ring-[#8c5a3c] outline-none" />
+            <label class="block text-xs font-bold text-slate-600 mb-1">時間 (起)</label>
+            <input type="time" id="editStartTime" required class="w-full border border-slate-300 rounded-xl px-3 py-2 focus:ring-2 focus:ring-indigo-500 outline-none" />
           </div>
           <div>
-            <label class="block text-xs font-bold text-[#4e382d] mb-1">時間 (訖)</label>
-            <input type="time" id="editEndTime" class="w-full bg-white border border-[#cbbba9] rounded-xl px-3 py-2 focus:ring-2 focus:ring-[#8c5a3c] outline-none" />
+            <label class="block text-xs font-bold text-slate-600 mb-1">時間 (訖)</label>
+            <input type="time" id="editEndTime" class="w-full border border-slate-300 rounded-xl px-3 py-2 focus:ring-2 focus:ring-indigo-500 outline-none" />
             <div class="flex flex-wrap gap-1.5 mt-1.5">
-              <button type="button" onclick="addMinutes(15)" class="text-[11px] font-medium px-2 py-0.5 bg-[#f3ece4] hover:bg-[#e6dcd1] border border-[#d6c7b8] rounded-md text-[#4e382d]">+15分</button>
-              <button type="button" onclick="addMinutes(30)" class="text-[11px] font-medium px-2 py-0.5 bg-[#f3ece4] hover:bg-[#e6dcd1] border border-[#d6c7b8] rounded-md text-[#4e382d]">+30分</button>
-              <button type="button" onclick="addMinutes(60)" class="text-[11px] font-medium px-2 py-0.5 bg-[#f3ece4] hover:bg-[#e6dcd1] border border-[#d6c7b8] rounded-md text-[#4e382d]">+1小時</button>
-              <button type="button" onclick="addMinutes(120)" class="text-[11px] font-medium px-2 py-0.5 bg-[#f3ece4] hover:bg-[#e6dcd1] border border-[#d6c7b8] rounded-md text-[#4e382d]">+2小時</button>
+              <button type="button" onclick="addMinutes(15)" class="text-[11px] font-medium px-2 py-0.5 bg-slate-100 hover:bg-slate-200 rounded-md text-slate-700">+15分</button>
+              <button type="button" onclick="addMinutes(30)" class="text-[11px] font-medium px-2 py-0.5 bg-slate-100 hover:bg-slate-200 rounded-md text-slate-700">+30分</button>
+              <button type="button" onclick="addMinutes(60)" class="text-[11px] font-medium px-2 py-0.5 bg-slate-100 hover:bg-slate-200 rounded-md text-slate-700">+1小時</button>
+              <button type="button" onclick="addMinutes(120)" class="text-[11px] font-medium px-2 py-0.5 bg-slate-100 hover:bg-slate-200 rounded-md text-slate-700">+2小時</button>
             </div>
           </div>
         </div>
@@ -391,46 +396,46 @@
         <!-- 庭期專用欄位群 -->
         <div id="hearingOnlyFields" class="space-y-3.5">
           <div>
-            <label class="block text-xs font-bold text-[#4e382d] mb-1">案由</label>
-            <input type="text" id="editCause" placeholder="例如：跟蹤騷擾防制法、詐欺" class="w-full bg-white border border-[#cbbba9] rounded-xl px-3 py-2 focus:ring-2 focus:ring-[#8c5a3c] outline-none" />
+            <label class="block text-xs font-bold text-slate-600 mb-1">案由</label>
+            <input type="text" id="editCause" placeholder="例如：跟蹤騷擾防制法、詐欺" class="w-full border border-slate-300 rounded-xl px-3 py-2 focus:ring-2 focus:ring-indigo-500 outline-none" />
           </div>
 
           <div class="grid grid-cols-2 gap-3">
             <div>
-              <label class="block text-xs font-bold text-[#4e382d] mb-1">檢察官</label>
-              <input type="text" id="editProsecutor" placeholder="例如：李XX" class="w-full bg-white border border-[#cbbba9] rounded-xl px-3 py-2 focus:ring-2 focus:ring-[#8c5a3c] outline-none" />
+              <label class="block text-xs font-bold text-slate-600 mb-1">檢察官</label>
+              <input type="text" id="editProsecutor" placeholder="例如：李XX" class="w-full border border-slate-300 rounded-xl px-3 py-2 focus:ring-2 focus:ring-indigo-500 outline-none" />
             </div>
             <div>
-              <label class="block text-xs font-bold text-[#4e382d] mb-1">股別</label>
-              <input type="text" id="editDivision" placeholder="例如：日" class="w-full bg-white border border-[#cbbba9] rounded-xl px-3 py-2 focus:ring-2 focus:ring-[#8c5a3c] outline-none" />
+              <label class="block text-xs font-bold text-slate-600 mb-1">股別</label>
+              <input type="text" id="editDivision" placeholder="例如：日" class="w-full border border-slate-300 rounded-xl px-3 py-2 focus:ring-2 focus:ring-indigo-500 outline-none" />
             </div>
           </div>
 
           <div class="flex items-center gap-2 pt-1">
-            <input type="checkbox" id="editIsOfficer" class="w-4 h-4 text-amber-600 rounded border-[#cbbba9] focus:ring-amber-500" />
+            <input type="checkbox" id="editIsOfficer" class="w-4 h-4 text-amber-600 rounded border-slate-300 focus:ring-amber-500" />
             <label for="editIsOfficer" class="text-sm font-bold text-amber-800">★ 事務官開庭標記</label>
           </div>
         </div>
 
         <!-- 休假專用欄位：假別 / 事由 -->
         <div id="leaveOnlyFields" class="hidden space-y-2">
-          <label class="block text-xs font-bold text-[#4e382d] mb-1">休假類別 / 事由</label>
-          <input type="text" id="editLeaveType" placeholder="例如：全天休假、下午休假、特休、公假、補休..." class="w-full bg-white border border-[#cbbba9] rounded-xl px-3 py-2 font-bold text-[#2c221e] focus:ring-2 focus:ring-[#8c5a3c] outline-none" />
+          <label class="block text-xs font-bold text-slate-700 mb-1">休假類別 / 事由</label>
+          <input type="text" id="editLeaveType" placeholder="例如：全天休假、下午休假、特休、公假、補休..." class="w-full border border-slate-300 rounded-xl px-3 py-2 font-bold text-slate-900 focus:ring-2 focus:ring-amber-700 outline-none" />
         </div>
 
         <!-- 共同欄位：備註筆記 -->
         <div>
-          <label id="editNoteLabel" class="block text-xs font-bold text-[#4e382d] mb-1">開庭重點筆記 (會同步顯示於月曆卡片與手機)</label>
-          <textarea id="editNote" rows="2" placeholder="輸入訊問重點、職務代理提醒或備註..." class="w-full bg-white border border-[#cbbba9] rounded-xl px-3 py-2 text-xs focus:ring-2 focus:ring-[#8c5a3c] outline-none"></textarea>
+          <label id="editNoteLabel" class="block text-xs font-bold text-slate-600 mb-1">開庭重點筆記 (會同步顯示於月曆卡片與手機)</label>
+          <textarea id="editNote" rows="2" placeholder="輸入訊問重點、職務代理提醒或備註..." class="w-full border border-slate-300 rounded-xl px-3 py-2 text-xs focus:ring-2 focus:ring-indigo-500 outline-none"></textarea>
         </div>
 
-        <div class="pt-3 border-t border-[#e8ddd1] flex items-center justify-between">
-          <button type="button" id="btnDeleteHearing" onclick="deleteCurrentHearing()" class="px-3 py-2 text-xs font-bold text-rose-700 hover:bg-rose-50 rounded-xl">
+        <div class="pt-3 border-t border-slate-200 flex items-center justify-between">
+          <button type="button" id="btnDeleteHearing" onclick="deleteCurrentHearing()" class="px-3 py-2 text-xs font-bold text-rose-600 hover:bg-rose-50 rounded-xl">
             🗑 刪除此筆紀錄
           </button>
           <div class="flex gap-2">
-            <button type="button" onclick="closeModal('editModal')" class="px-4 py-2 text-sm text-[#5c4337] hover:bg-[#e6dcd1] rounded-xl">取消</button>
-            <button type="submit" class="px-5 py-2 text-sm font-bold bg-[#8c5a3c] hover:bg-[#9e6847] text-white rounded-xl shadow">儲存並同步</button>
+            <button type="button" onclick="closeModal('editModal')" class="px-4 py-2 text-sm text-slate-600 hover:bg-slate-100 rounded-xl">取消</button>
+            <button type="submit" class="px-5 py-2 text-sm font-bold bg-indigo-600 hover:bg-indigo-500 text-white rounded-xl shadow">儲存並同步</button>
           </div>
         </div>
       </form>
@@ -438,27 +443,27 @@
   </div>
 
   <!-- 3. 手機同步設定視窗 -->
-  <div id="syncHelpModal" class="fixed inset-0 bg-[#2c221e]/60 backdrop-blur-xs z-50 hidden items-center justify-center p-3 no-print">
-    <div class="bg-[#fdfbf7] rounded-2xl max-w-md w-full shadow-2xl overflow-hidden border border-[#d6c7b8]">
-      <div class="px-5 py-4 bg-[#4e6650] text-white flex items-center justify-between">
+  <div id="syncHelpModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 hidden items-center justify-center p-3 no-print">
+    <div class="bg-white rounded-2xl max-w-md w-full shadow-2xl overflow-hidden">
+      <div class="px-5 py-4 bg-emerald-800 text-white flex items-center justify-between">
         <h2 class="font-bold text-base">📱 手機與電腦即時同步設定</h2>
-        <button onclick="closeModal('syncHelpModal')" class="text-emerald-100 hover:text-white text-xl leading-none">&times;</button>
+        <button onclick="closeModal('syncHelpModal')" class="text-emerald-200 hover:text-white text-xl leading-none">&times;</button>
       </div>
-      <div class="p-5 space-y-4 text-sm text-[#3b2920]">
-        <p class="text-xs text-[#5c4337] leading-relaxed">
-          已連接您的專屬雲端資料庫 (<code class="bg-[#f3ece4] px-1 rounded">court-schedule-sync</code>)。設定一組您的<strong>專屬通行碼</strong>並把下方連結傳到手機開啟，電腦與手機就會在 1 秒內自動雙向同步。
+      <div class="p-5 space-y-4 text-sm text-slate-700">
+        <p class="text-xs text-slate-600 leading-relaxed">
+          已連接您的專屬雲端資料庫 (<code class="bg-slate-100 px-1 rounded">court-schedule-sync</code>)。設定一組您的<strong>專屬通行碼</strong>並把下方連結傳到手機開啟，電腦與手機就會在 1 秒內自動雙向同步。
         </p>
         <div>
-          <label class="block text-xs font-bold text-[#4e382d] mb-1">專屬同步通行碼 (英數字，例如 lee2026)</label>
+          <label class="block text-xs font-bold text-slate-700 mb-1">專屬同步通行碼 (英數字，例如 lee2026)</label>
           <div class="flex gap-2">
-            <input type="text" id="roomKeyInput" placeholder="例如：lee2026" class="flex-1 bg-white border border-[#cbbba9] rounded-xl px-3 py-2 text-sm font-mono" />
-            <button onclick="saveRoomKey()" class="bg-[#5f7a61] hover:bg-[#6d8c6f] text-white px-4 py-2 rounded-xl text-xs font-bold">套用</button>
+            <input type="text" id="roomKeyInput" placeholder="例如：lee2026" class="flex-1 border border-slate-300 rounded-xl px-3 py-2 text-sm font-mono" />
+            <button onclick="saveRoomKey()" class="bg-emerald-700 hover:bg-emerald-600 text-white px-4 py-2 rounded-xl text-xs font-bold">套用</button>
           </div>
         </div>
-        <div class="bg-[#f3ece4] border border-[#d6c7b8] rounded-xl p-3 space-y-2">
-          <div class="text-xs font-bold text-[#4e382d]">一鍵免設定手機同步網址：</div>
-          <input type="text" id="shareSyncUrl" readonly class="w-full bg-white border border-[#cbbba9] rounded-lg px-2.5 py-1.5 text-xs font-mono text-[#5c4337]" />
-          <button onclick="copySyncUrl()" class="w-full bg-[#3b2920] hover:bg-[#4e382d] text-white py-2.5 rounded-xl text-xs font-bold">
+        <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 space-y-2">
+          <div class="text-xs font-bold text-slate-700">一鍵免設定手機同步網址：</div>
+          <input type="text" id="shareSyncUrl" readonly class="w-full bg-white border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs font-mono text-slate-600" />
+          <button onclick="copySyncUrl()" class="w-full bg-slate-800 hover:bg-slate-700 text-white py-2.5 rounded-xl text-xs font-bold">
             複製手機專屬同步網址 (傳到 LINE 開啟即可)
           </button>
         </div>
@@ -467,7 +472,7 @@
   </div>
 
   <!-- Toast 提示訊息 -->
-  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 bg-[#3b2920] text-[#fdfbf7] text-xs sm:text-sm px-4 py-2.5 rounded-full shadow-xl z-50 hidden transition-opacity no-print border border-[#8c5a3c]"></div>
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 bg-slate-900 text-white text-xs sm:text-sm px-4 py-2.5 rounded-full shadow-xl z-50 hidden transition-opacity no-print"></div>
 
   <!-- Firebase SDK -->
   <script type="module">
@@ -615,20 +620,20 @@
       return hour >= 12;
     }
 
-    // 標準化休假對象名稱（將舊資料「我（書記官）」統一顯示為「書記官」）
+    // 標準化休假對象名稱（統一顯示為「書記官」）
     function formatLeavePersonName(rawPerson) {
       const p = String(rawPerson || '').trim();
       if (!p || p.includes('書記官') || p === '我') return '書記官';
       return p;
     }
 
-    // 卡片分色樣式：
-    // 1. 偵字／調偵 -> 紫色 (purple)
-    // 2. 醫療案件 -> 綠色 (emerald)
-    // 3. 他字案 -> 藍色 (sky)
-    // 4. 選偵/專字/重大 -> 紅色 (rose)
-    // 5. 書記官休假 -> 咖啡大地色／可可棕 (Warm Brown / Cocoa)
-    // 6. 檢察官休假 -> 金橘色 (amber/orange)
+    // 卡片分色樣式（全部套用「斜向漸層反光質感」）：
+    // 1. 偵字／調偵 -> 紫色漸層
+    // 2. 醫療案件 -> 綠色漸層
+    // 3. 他字案 -> 藍色漸層
+    // 4. 選偵/專字/重大 -> 紅色漸層
+    // 5. 書記官休假 -> 咖啡大地色／可可棕漸層
+    // 6. 檢察官休假 -> 琥珀金橘漸層
     function getCaseStyle(item) {
       if (item && item.entryType === 'leave') {
         const displayPerson = formatLeavePersonName(item.leavePerson);
@@ -636,16 +641,16 @@
         if (isClerk) {
           return {
             category: 'LEAVE_CLERK',
-            cardStyle: 'bg-gradient-to-r from-[#efe2d5] to-[#e4cfbc] hover:from-[#e7d4c2] hover:to-[#d9bfa8] border-[#a87b56] border-l-[#78350f]',
+            cardStyle: 'bg-gradient-to-br from-[#f6ede3] via-[#ead7c5] to-[#dcc0a6] hover:from-[#efe2d4] hover:to-[#d2b193] border-[#a87b56] border-l-[#78350f]',
             timeColor: 'text-[#6b3b1e]',
             caseColor: 'text-[#3b1d0e]',
             subColor: 'text-[#593018]',
-            badgeClass: 'bg-[#78350f] text-[#fdfbf7]'
+            badgeClass: 'bg-[#78350f] text-white'
           };
         }
         return {
           category: 'LEAVE_PROSECUTOR',
-          cardStyle: 'bg-gradient-to-r from-amber-100 to-orange-100/90 hover:from-amber-200/90 hover:to-orange-200/80 border-amber-500 border-l-orange-600',
+          cardStyle: 'bg-gradient-to-br from-amber-50 via-amber-100/90 to-orange-200/85 hover:from-amber-100 hover:to-orange-200 border-amber-500 border-l-orange-600',
           timeColor: 'text-amber-900',
           caseColor: 'text-amber-950',
           subColor: 'text-amber-900',
@@ -656,43 +661,43 @@
       const safeNo = String((item && item.caseNo) || '');
       const safeCause = String((item && item.cause) || '');
 
-      // 醫療案件（案號含「醫」或案由含「醫療」）-> 綠色
+      // 醫療案件（案號含「醫」或案由含「醫療」）-> 翠綠漸層反光
       if (safeNo.includes('醫') || safeCause.includes('醫療')) {
         return {
           category: '醫',
-          cardStyle: 'bg-emerald-50/95 hover:bg-emerald-100/85 border-emerald-300 border-l-emerald-600',
+          cardStyle: 'bg-gradient-to-br from-emerald-50 via-emerald-100/75 to-emerald-200/75 hover:from-emerald-100 hover:to-emerald-200/90 border-emerald-400/80 border-l-emerald-600',
           timeColor: 'text-emerald-800',
           caseColor: 'text-emerald-950',
           subColor: 'text-emerald-900'
         };
       }
 
-      // 選偵/專字/重大 -> 紅色
+      // 選偵/專字/重大 -> 玫瑰紅漸層反光
       if (safeNo.includes('選') || safeNo.includes('專') || safeNo.includes('重大')) {
         return {
           category: '選',
-          cardStyle: 'bg-rose-50/95 hover:bg-rose-100/85 border-rose-300 border-l-rose-600',
+          cardStyle: 'bg-gradient-to-br from-rose-50 via-rose-100/75 to-rose-200/75 hover:from-rose-100 hover:to-rose-200/90 border-rose-400/80 border-l-rose-600',
           timeColor: 'text-rose-800',
           caseColor: 'text-rose-950',
           subColor: 'text-rose-900'
         };
       }
 
-      // 他字案 -> 藍色
+      // 他字案 -> 天藍漸層反光
       if (safeNo.includes('他')) {
         return {
           category: '他',
-          cardStyle: 'bg-sky-50/95 hover:bg-sky-100/85 border-sky-300 border-l-sky-600',
+          cardStyle: 'bg-gradient-to-br from-sky-50 via-sky-100/75 to-sky-200/75 hover:from-sky-100 hover:to-sky-200/90 border-sky-400/80 border-l-sky-600',
           timeColor: 'text-sky-800',
           caseColor: 'text-sky-950',
           subColor: 'text-sky-900'
         };
       }
 
-      // 偵字案（包含「調偵」案件，等同偵字）-> 紫色
+      // 偵字案（包含「調偵」案件，等同偵字）-> 薰衣草紫漸層反光
       return {
         category: '偵',
-        cardStyle: 'bg-purple-50/95 hover:bg-purple-100/85 border-purple-300 border-l-purple-600',
+        cardStyle: 'bg-gradient-to-br from-purple-50 via-purple-100/75 to-purple-200/75 hover:from-purple-100 hover:to-purple-200/90 border-purple-400/80 border-l-purple-600',
         timeColor: 'text-purple-800',
         caseColor: 'text-purple-950',
         subColor: 'text-purple-900'
@@ -917,7 +922,7 @@
           </div>
           <div class="card-caseno font-black text-[15px] leading-snug break-all mt-0.5 ${style.caseColor}">${personLabel}</div>
           <div class="card-cause text-[13px] font-bold leading-snug mt-0.5 ${style.subColor}">${reasonLabel}</div>
-          ${h.note ? `<div class="card-note text-[12px] text-[#2c221e] font-bold mt-1 bg-white/95 border border-[#cbbba9] px-1.5 py-0.5 rounded leading-tight">📝 ${escapeHtml(h.note)}</div>` : ''}
+          ${h.note ? `<div class="card-note text-[12px] text-slate-800 font-bold mt-1 bg-white/95 border border-slate-300 px-1.5 py-0.5 rounded leading-tight">📝 ${escapeHtml(h.note)}</div>` : ''}
         `;
       } else {
         card.innerHTML = `
@@ -927,7 +932,7 @@
           </div>
           <div class="card-caseno font-black text-[16px] leading-snug break-all mt-0.5 ${style.caseColor}">${escapeHtml(h.caseNo)}</div>
           <div class="card-cause text-[14px] font-bold leading-snug mt-0.5 ${style.subColor}">${escapeHtml(h.cause || '未填案由')}</div>
-          ${h.note ? `<div class="card-note text-[12px] text-[#2c221e] font-bold mt-1 bg-white/95 border border-amber-300 px-1.5 py-0.5 rounded leading-tight">📝 ${escapeHtml(h.note)}</div>` : ''}
+          ${h.note ? `<div class="card-note text-[12px] text-slate-800 font-bold mt-1 bg-white/95 border border-amber-300 px-1.5 py-0.5 rounded leading-tight">📝 ${escapeHtml(h.note)}</div>` : ''}
         `;
       }
       return card;
@@ -962,8 +967,8 @@
           const otherDay = dayNum < 1
             ? `${currentMonth === 0 ? 12 : currentMonth}/${prevMonthDays + dayNum}`
             : `${currentMonth + 2 > 12 ? 1 : currentMonth + 2}/${dayNum - daysInMonth}`;
-          cell.className = 'cal-cell min-h-[140px] sm:min-h-[180px] bg-[#ede4da]/85 p-1.5';
-          cell.innerHTML = `<span class="text-sm font-bold text-[#a39081]">${otherDay}</span>`;
+          cell.className = 'cal-cell min-h-[140px] sm:min-h-[180px] bg-slate-100/90 p-1.5';
+          cell.innerHTML = `<span class="text-sm font-bold text-slate-400">${otherDay}</span>`;
           container.appendChild(cell);
           continue;
         }
@@ -975,39 +980,39 @@
         const dayItems = byDate[dateStr] || [];
         const dayHearingCount = dayItems.filter(item => item.entryType !== 'leave').length;
 
-        let cellBgClass = 'bg-[#fdfbf7] hover:bg-[#f8f3ec]';
+        let cellBgClass = 'bg-[#fafaf9] hover:bg-[#f5f5f4]';
         if (isToday) {
-          cellBgClass = 'bg-[#f4e7d8] hover:bg-[#eddcc8]';
+          cellBgClass = 'bg-indigo-50/90 hover:bg-indigo-100/60';
         } else if (holidayName) {
-          cellBgClass = 'bg-rose-50/90 hover:bg-rose-100/65';
+          cellBgClass = 'bg-rose-50/85 hover:bg-rose-100/60';
         } else if (isWeekend) {
-          cellBgClass = 'bg-[#faf3ea] hover:bg-[#f4e9dc]';
+          cellBgClass = 'bg-orange-50/65 hover:bg-orange-100/50';
         }
 
         cell.className = `cal-cell min-h-[140px] sm:min-h-[185px] p-1 sm:p-1.5 flex flex-col transition group ${cellBgClass}`;
 
-        let dayBadgeClass = 'text-[#3b2920]';
+        let dayBadgeClass = 'text-slate-800';
         if (isToday) {
-          dayBadgeClass = 'bg-[#8c5a3c] text-white shadow-xs';
+          dayBadgeClass = 'bg-indigo-600 text-white shadow-xs';
         } else if (holidayName) {
           dayBadgeClass = 'text-rose-800 bg-rose-200/80';
         } else if (isWeekend) {
-          dayBadgeClass = 'text-[#9a5b25]';
+          dayBadgeClass = 'text-orange-800';
         }
 
         const header = document.createElement('div');
-        header.className = 'flex items-center justify-between gap-1 mb-1.5 pb-1 border-b border-[#dfd3c6]';
+        header.className = 'flex items-center justify-between gap-1 mb-1.5 pb-1 border-b border-slate-300';
         header.innerHTML = `
           <div class="flex items-center gap-1 min-w-0 flex-1">
             <span class="text-base font-black w-7 h-7 shrink-0 flex items-center justify-center rounded-full ${dayBadgeClass}">
               ${dayNum}
             </span>
             ${holidayName ? `<span class="text-xs font-bold bg-rose-600 text-white px-1.5 py-0.5 rounded truncate" title="${escapeHtml(holidayName)}">${escapeHtml(holidayName)}</span>` : ''}
-            <button onclick="openEditModal(null, '${dateStr}')" title="新增庭期或休假" class="no-print opacity-0 group-hover:opacity-100 focus:opacity-100 text-sm font-black text-[#8c766a] hover:text-[#6b4834] px-1 rounded transition shrink-0">
+            <button onclick="openEditModal(null, '${dateStr}')" title="新增庭期或休假" class="no-print opacity-0 group-hover:opacity-100 focus:opacity-100 text-sm font-black text-slate-500 hover:text-indigo-700 px-1 rounded transition shrink-0">
               ＋
             </button>
           </div>
-          ${dayHearingCount > 0 ? `<span class="text-xs font-bold px-1.5 py-0.5 rounded bg-white border border-[#d6c7b8] text-[#4e382d] shrink-0">${dayHearingCount}件</span>` : ''}
+          ${dayHearingCount > 0 ? `<span class="text-xs font-bold px-1.5 py-0.5 rounded bg-white border border-slate-300 text-slate-700 shrink-0">${dayHearingCount}件</span>` : ''}
         `;
         cell.appendChild(header);
 
@@ -1042,7 +1047,7 @@
       container.innerHTML = '';
 
       if (monthItems.length === 0) {
-        container.innerHTML = `<div class="bg-[#fdfbf7] rounded-2xl p-8 text-center text-sm text-[#5c4337] border border-[#d6c7b8]">目前篩選條件下無紀錄</div>`;
+        container.innerHTML = `<div class="bg-white rounded-2xl p-8 text-center text-sm text-slate-600 border border-slate-300">目前篩選條件下無紀錄</div>`;
         return;
       }
 
@@ -1063,13 +1068,13 @@
           const [y, m, d] = h.date.split('-').map(Number);
           const holidayName = TW_NATIONAL_HOLIDAYS[h.date] || '';
           const dateHeader = document.createElement('div');
-          dateHeader.className = 'text-sm font-black text-[#3b2920] pt-2 pb-1 px-1 flex items-center justify-between';
+          dateHeader.className = 'text-sm font-black text-slate-800 pt-2 pb-1 px-1 flex items-center justify-between';
           dateHeader.innerHTML = `
             <div class="flex items-center gap-2">
               <span>📅 ${y - 1911}/${String(m).padStart(2, '0')}/${String(d).padStart(2, '0')} (${weekNames[dObj.getDay()]})</span>
               ${holidayName ? `<span class="text-xs font-bold bg-rose-600 text-white px-2 py-0.5 rounded">${escapeHtml(holidayName)}</span>` : ''}
             </div>
-            <button onclick="openEditModal(null, '${h.date}')" class="text-[#8c5a3c] hover:underline font-bold">+ 新增</button>
+            <button onclick="openEditModal(null, '${h.date}')" class="text-indigo-700 hover:underline font-bold">+ 新增</button>
           `;
           container.appendChild(dateHeader);
         }
@@ -1088,38 +1093,38 @@
         const style = getCaseStyle(h);
         const row = document.createElement('div');
         row.onclick = () => openEditModal(h.id);
-        row.className = `rounded-xl border border-l-4 ${style.cardStyle} p-3.5 shadow-2xs active:scale-[0.99] transition cursor-pointer flex items-center justify-between gap-3`;
+        row.className = `hearing-card rounded-xl border border-l-4 ${style.cardStyle} p-3.5 active:scale-[0.99] transition cursor-pointer flex items-center justify-between gap-3`;
         const timeLabel = h.endTime ? `${h.startTime} ~ ${h.endTime}` : h.startTime;
 
         if (h.entryType === 'leave') {
           row.innerHTML = `
             <div class="min-w-0 flex-1">
               <div class="flex items-center flex-wrap gap-2 mb-1">
-                <span class="font-mono text-sm font-bold px-2 py-0.5 rounded bg-white border border-[#cbbba9] ${style.timeColor}">${timeLabel}</span>
+                <span class="font-mono text-sm font-bold px-2 py-0.5 rounded bg-white border border-slate-300 ${style.timeColor}">${timeLabel}</span>
                 <span class="font-black text-lg ${style.caseColor}">${escapeHtml(formatLeavePersonName(h.leavePerson))}</span>
                 <span class="text-xs font-black ${style.badgeClass} px-2 py-0.5 rounded">🏖 休假/差假</span>
               </div>
               <div class="text-base font-bold ${style.subColor}">
                 ${escapeHtml(h.leaveType || '休假')}
               </div>
-              ${h.note ? `<div class="text-sm text-[#2c221e] font-bold mt-1.5 bg-white border border-[#cbbba9] px-2.5 py-1 rounded-lg">📝 ${escapeHtml(h.note)}</div>` : ''}
+              ${h.note ? `<div class="text-sm text-slate-800 font-bold mt-1.5 bg-white border border-slate-300 px-2.5 py-1 rounded-lg">📝 ${escapeHtml(h.note)}</div>` : ''}
             </div>
-            <div class="text-[#5c4337] text-base font-bold px-1">✎</div>
+            <div class="text-slate-700 text-base font-bold px-1">✎</div>
           `;
         } else {
           row.innerHTML = `
             <div class="min-w-0 flex-1">
               <div class="flex items-center flex-wrap gap-2 mb-1">
-                <span class="font-mono text-sm font-bold px-2 py-0.5 rounded bg-white border border-[#cbbba9] ${style.timeColor}">${timeLabel}</span>
+                <span class="font-mono text-sm font-bold px-2 py-0.5 rounded bg-white border border-slate-300 ${style.timeColor}">${timeLabel}</span>
                 <span class="font-black text-lg ${style.caseColor}">${escapeHtml(h.caseNo)}</span>
                 ${h.isOfficer ? '<span class="text-xs font-bold bg-amber-200 text-amber-950 border border-amber-400 px-1.5 py-0.5 rounded">★事務官</span>' : ''}
               </div>
               <div class="text-base font-bold ${style.subColor}">
                 ${escapeHtml(h.cause || '未填案由')}
               </div>
-              ${h.note ? `<div class="text-sm text-[#2c221e] font-bold mt-1.5 bg-white border border-amber-300 px-2.5 py-1 rounded-lg">📝 ${escapeHtml(h.note)}</div>` : ''}
+              ${h.note ? `<div class="text-sm text-slate-800 font-bold mt-1.5 bg-white border border-amber-300 px-2.5 py-1 rounded-lg">📝 ${escapeHtml(h.note)}</div>` : ''}
             </div>
-            <div class="text-[#5c4337] text-base font-bold px-1">✎</div>
+            <div class="text-slate-600 text-base font-bold px-1">✎</div>
           `;
         }
         container.appendChild(row);
@@ -1135,15 +1140,15 @@
 
       btnClerk.className = val === '書記官'
         ? 'py-2 px-2 rounded-xl border-2 text-xs font-black transition flex items-center justify-center gap-1 bg-[#ead7c5] border-[#78350f] text-[#3b1d0e] shadow-2xs'
-        : 'py-2 px-2 rounded-xl border-2 text-xs font-black transition flex items-center justify-center gap-1 bg-white border-[#d6c7b8] text-[#4e382d] hover:bg-[#f3ece4]';
+        : 'py-2 px-2 rounded-xl border-2 text-xs font-black transition flex items-center justify-center gap-1 bg-white border-slate-200 text-slate-700 hover:bg-[#f6ede3]';
 
       btnPros.className = val === '檢察官'
         ? 'py-2 px-2 rounded-xl border-2 text-xs font-black transition flex items-center justify-center gap-1 bg-amber-100 border-amber-600 text-amber-950 shadow-2xs'
-        : 'py-2 px-2 rounded-xl border-2 text-xs font-black transition flex items-center justify-center gap-1 bg-white border-[#d6c7b8] text-[#4e382d] hover:bg-amber-50';
+        : 'py-2 px-2 rounded-xl border-2 text-xs font-black transition flex items-center justify-center gap-1 bg-white border-slate-200 text-slate-700 hover:bg-amber-50';
 
       btnCust.className = val === 'CUSTOM'
         ? 'py-2 px-2 rounded-xl border-2 text-xs font-black transition flex items-center justify-center gap-1 bg-amber-100 border-amber-600 text-amber-950 shadow-2xs'
-        : 'py-2 px-2 rounded-xl border-2 text-xs font-black transition flex items-center justify-center gap-1 bg-white border-[#d6c7b8] text-[#4e382d] hover:bg-amber-50';
+        : 'py-2 px-2 rounded-xl border-2 text-xs font-black transition flex items-center justify-center gap-1 bg-white border-slate-200 text-slate-700 hover:bg-amber-50';
 
       document.getElementById('fieldCustomLeavePersonWrap').classList.toggle('hidden', val !== 'CUSTOM');
     };
@@ -1197,11 +1202,11 @@
       const isEditingExisting = !!document.getElementById('editId').value;
 
       document.getElementById('tabTypeHearing').className = !isLeave
-        ? 'py-2 rounded-lg text-xs sm:text-sm font-black bg-[#fdfbf7] text-[#6b4834] shadow-xs transition'
-        : 'py-2 rounded-lg text-xs sm:text-sm font-black text-[#7c665a] hover:text-[#3b2920] transition';
+        ? 'py-2 rounded-lg text-xs sm:text-sm font-black bg-white text-indigo-700 shadow-xs transition'
+        : 'py-2 rounded-lg text-xs sm:text-sm font-black text-slate-600 hover:text-slate-900 transition';
       document.getElementById('tabTypeLeave').className = isLeave
-        ? 'py-2 rounded-lg text-xs sm:text-sm font-black bg-[#78350f] text-[#fdfbf7] shadow-xs transition'
-        : 'py-2 rounded-lg text-xs sm:text-sm font-black text-[#7c665a] hover:text-[#3b2920] transition';
+        ? 'py-2 rounded-lg text-xs sm:text-sm font-black bg-[#78350f] text-white shadow-xs transition'
+        : 'py-2 rounded-lg text-xs sm:text-sm font-black text-slate-600 hover:text-slate-900 transition';
 
       document.getElementById('editDateLabel').textContent = (isLeave && !isEditingExisting) ? '開始日期 (西元)' : '日期 (西元)';
       document.getElementById('fieldCaseNoWrap').classList.toggle('hidden', isLeave);
@@ -1413,11 +1418,11 @@
       document.getElementById('calendarView').classList.toggle('hidden', !isCal);
       document.getElementById('listView').classList.toggle('hidden', isCal);
       document.getElementById('btnViewCalendar').className = isCal
-        ? 'px-3 py-1.5 rounded-lg bg-[#fdfbf7] text-[#6b4834] shadow-xs transition'
-        : 'px-3 py-1.5 rounded-lg text-[#7c665a] hover:text-[#3b2920] transition';
+        ? 'px-3 py-1.5 rounded-lg bg-white text-indigo-700 shadow-xs transition'
+        : 'px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 transition';
       document.getElementById('btnViewList').className = !isCal
-        ? 'px-3 py-1.5 rounded-lg bg-[#fdfbf7] text-[#6b4834] shadow-xs transition'
-        : 'px-3 py-1.5 rounded-lg text-[#7c665a] hover:text-[#3b2920] transition';
+        ? 'px-3 py-1.5 rounded-lg bg-white text-indigo-700 shadow-xs transition'
+        : 'px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 transition';
     }
 
     window.openSyncHelpModal = function() {
