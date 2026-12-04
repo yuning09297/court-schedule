@@ -245,7 +245,7 @@
         <div class="flex flex-wrap items-center gap-1.5 text-xs">
           <span class="px-2 py-0.5 rounded bg-gradient-to-br from-purple-50 to-purple-200/80 text-purple-950 border border-purple-300 font-bold">偵字案</span>
           <span class="px-2 py-0.5 rounded bg-gradient-to-br from-sky-50 to-sky-200/80 text-sky-900 border border-sky-300 font-bold">他字案</span>
-          <span class="px-2 py-0.5 rounded bg-gradient-to-br from-emerald-50 to-emerald-200/80 text-emerald-900 border border-emerald-300 font-bold">醫他、醫偵案</span>
+          <span class="px-2 py-0.5 rounded bg-gradient-to-br from-emerald-50 to-emerald-200/80 text-emerald-900 border border-emerald-300 font-bold">醫療案件</span>
           <span class="px-2 py-0.5 rounded bg-gradient-to-br from-rose-50 to-rose-200/80 text-rose-900 border border-rose-300 font-bold">特殊案件</span>
           <span class="px-2 py-0.5 rounded bg-amber-100 text-amber-900 border border-amber-400 font-bold">★事務官</span>
           <span class="px-2 py-0.5 rounded bg-gradient-to-br from-teal-50 to-teal-200/90 text-teal-950 border border-teal-500 font-black">🚨 內勤</span>
@@ -745,7 +745,7 @@
       const safeNo = String((item && item.caseNo) || '');
       const safeCause = String((item && item.cause) || '');
 
-      // 3. 醫他、醫偵案（案號含「醫」或案由含「醫療」）-> 翠綠漸層
+      // 3. 醫療案件（案號含「醫」或案由含「醫療」）-> 翠綠漸層
       if (safeNo.includes('醫') || safeCause.includes('醫療')) {
         return {
           category: '醫',
