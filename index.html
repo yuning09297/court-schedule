@@ -414,13 +414,13 @@
           </div>
         </div>
 
-        <!-- 休假專用：快速時段按鈕 -->
+        <!-- 休假專用：快速時段按鈕（點擊時深黑底高亮會即時切換） -->
         <div id="leaveQuickPresets" class="hidden bg-slate-100/90 border border-slate-200 rounded-xl p-2.5 space-y-1.5">
           <div class="text-[11px] font-bold text-slate-700">快速帶入休假時段：</div>
           <div class="flex flex-wrap gap-1.5">
-            <button type="button" onclick="setLeavePreset('08:30', '17:30', '全天休假')" class="text-xs font-bold px-2.5 py-1 bg-slate-800 hover:bg-slate-700 text-white rounded-lg transition">全天 (08:30-17:30)</button>
-            <button type="button" onclick="setLeavePreset('08:30', '12:30', '上午休假')" class="text-xs font-bold px-2.5 py-1 bg-white hover:bg-slate-200 text-slate-800 border border-slate-300 rounded-lg transition">上午 (08:30-12:30)</button>
-            <button type="button" onclick="setLeavePreset('13:30', '17:30', '下午休假')" class="text-xs font-bold px-2.5 py-1 bg-white hover:bg-slate-200 text-slate-800 border border-slate-300 rounded-lg transition">下午 (13:30-17:30)</button>
+            <button type="button" id="btnPresetFull" onclick="setLeavePreset('08:30', '17:30', '全天休假')" class="text-xs font-bold px-2.5 py-1 bg-white hover:bg-slate-200 text-slate-800 border border-slate-300 rounded-lg transition">全天 (08:30-17:30)</button>
+            <button type="button" id="btnPresetMorning" onclick="setLeavePreset('08:30', '12:30', '上午休假')" class="text-xs font-bold px-2.5 py-1 bg-white hover:bg-slate-200 text-slate-800 border border-slate-300 rounded-lg transition">上午 (08:30-12:30)</button>
+            <button type="button" id="btnPresetAfternoon" onclick="setLeavePreset('13:30', '17:30', '下午休假')" class="text-xs font-bold px-2.5 py-1 bg-white hover:bg-slate-200 text-slate-800 border border-slate-300 rounded-lg transition">下午 (13:30-17:30)</button>
           </div>
         </div>
 
@@ -428,11 +428,11 @@
         <div id="timeFieldsWrap" class="grid grid-cols-2 gap-3">
           <div>
             <label class="block text-xs font-bold text-slate-600 mb-1">時間 (起)</label>
-            <input type="time" id="editStartTime" required class="w-full border border-slate-300 rounded-xl px-3 py-2 focus:ring-2 focus:ring-indigo-500 outline-none" />
+            <input type="time" id="editStartTime" required oninput="syncLeavePresetHighlight()" class="w-full border border-slate-300 rounded-xl px-3 py-2 focus:ring-2 focus:ring-indigo-500 outline-none" />
           </div>
           <div>
             <label class="block text-xs font-bold text-slate-600 mb-1">時間 (訖)</label>
-            <input type="time" id="editEndTime" class="w-full border border-slate-300 rounded-xl px-3 py-2 focus:ring-2 focus:ring-indigo-500 outline-none" />
+            <input type="time" id="editEndTime" oninput="syncLeavePresetHighlight()" class="w-full border border-slate-300 rounded-xl px-3 py-2 focus:ring-2 focus:ring-indigo-500 outline-none" />
             <div id="timeQuickAddBtns" class="flex flex-wrap gap-1.5 mt-1.5">
               <button type="button" onclick="addMinutes(15)" class="text-[11px] font-medium px-2 py-0.5 bg-slate-100 hover:bg-slate-200 rounded-md text-slate-700">+15分</button>
               <button type="button" onclick="addMinutes(30)" class="text-[11px] font-medium px-2 py-0.5 bg-slate-100 hover:bg-slate-200 rounded-md text-slate-700">+30分</button>
@@ -1451,16 +1451,36 @@
         if (!isEditingExisting && !document.getElementById('editLeaveType').value) {
           document.getElementById('editLeaveType').value = '休假';
         }
+        syncLeavePresetHighlight();
         updateLeaveRangePreview();
       } else {
         document.getElementById('editNoteLabel').textContent = '開庭重點筆記 (會同步顯示於月曆卡片與手機)';
       }
     };
 
+    // 同步快速帶入休假時段按鈕的深黑底白字高亮狀態
+    window.syncLeavePresetHighlight = function() {
+      const start = document.getElementById('editStartTime').value;
+      const end = document.getElementById('editEndTime').value;
+
+      const btnFull = document.getElementById('btnPresetFull');
+      const btnMorning = document.getElementById('btnPresetMorning');
+      const btnAfternoon = document.getElementById('btnPresetAfternoon');
+      if (!btnFull || !btnMorning || !btnAfternoon) return;
+
+      const activeCls = 'text-xs font-bold px-2.5 py-1 bg-slate-900 text-white border border-slate-900 rounded-lg shadow-xs transition';
+      const normalCls = 'text-xs font-bold px-2.5 py-1 bg-white hover:bg-slate-200 text-slate-800 border border-slate-300 rounded-lg transition';
+
+      btnFull.className = (start === '08:30' && end === '17:30') ? activeCls : normalCls;
+      btnMorning.className = (start === '08:30' && end === '12:30') ? activeCls : normalCls;
+      btnAfternoon.className = (start === '13:30' && end === '17:30') ? activeCls : normalCls;
+    };
+
     window.setLeavePreset = function(start, end, label) {
       document.getElementById('editStartTime').value = start;
       document.getElementById('editEndTime').value = end;
       document.getElementById('editLeaveType').value = label;
+      syncLeavePresetHighlight();
     };
 
     window.openEditModal = function(id = null, presetDate = null) {
@@ -1712,6 +1732,7 @@
       const nh = String(Math.floor(total / 60) % 24).padStart(2, '0');
       const nm = String(total % 60).padStart(2, '0');
       document.getElementById('editEndTime').value = `${nh}:${nm}`;
+      syncLeavePresetHighlight();
     };
 
     window.changeMonth = function(delta) {
