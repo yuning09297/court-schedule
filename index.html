@@ -756,8 +756,8 @@
         };
       }
 
-      // 4. 特殊案件（選偵/專字/重大）-> 玫瑰紅漸層
-      if (safeNo.includes('選') || safeNo.includes('專') || safeNo.includes('重大')) {
+      // 4. 特殊案件（選偵/專字/相字/重大）-> 玫瑰紅漸層
+      if (safeNo.includes('選') || safeNo.includes('專') || safeNo.includes('相') || safeNo.includes('重大')) {
         return {
           category: '選',
           cardStyle: 'bg-gradient-to-br from-rose-50 via-rose-100/75 to-rose-200/75 hover:from-rose-100 hover:to-rose-200/90 border-rose-400/80 border-l-rose-600',
