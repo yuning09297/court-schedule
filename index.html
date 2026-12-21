@@ -13,7 +13,7 @@
       color: #1e293b;
       -webkit-tap-highlight-color: transparent;
     }
-    /* 柔和清晰的實體格線（1px 中灰） */
+    /* 柔和清晰的實體格線 */
     .cal-table {
       width: 100%;
       table-layout: fixed;
@@ -29,6 +29,23 @@
       border-right: 1px solid #94a3b8;
       border-bottom: 1px solid #94a3b8;
       vertical-align: top;
+    }
+    @media (max-width: 639px) {
+      .cal-table {
+        border-top: 1px solid #cbd5e1;
+        border-left: 1px solid #cbd5e1;
+      }
+      .cal-header-cell {
+        border-right: 1px solid #475569;
+        border-bottom: 1px solid #475569;
+      }
+      .cal-cell {
+        border-right: 1px solid #cbd5e1;
+        border-bottom: 1px solid #cbd5e1;
+      }
+      .cal-cell-today-mobile {
+        box-shadow: inset 0 0 0 2px #4f46e5;
+      }
     }
     /* 上下午分隔線 */
     .ampm-divider {
@@ -165,10 +182,10 @@
 
   <!-- 頂部深色橫幅 -->
   <header class="bg-gradient-to-r from-[#0f172a] via-[#1e293b] to-[#0f172a] text-white shadow-md no-print">
-    <div class="max-w-[1600px] mx-auto px-3 sm:px-5 py-3 flex flex-wrap items-center justify-between gap-3">
-      <div class="flex items-center gap-3">
-        <div class="w-10 h-10 rounded-xl bg-indigo-600 flex items-center justify-center shadow-inner border border-indigo-400/30">
-          <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+    <div class="max-w-[1600px] mx-auto px-3 sm:px-5 py-2.5 sm:py-3 flex flex-wrap items-center justify-between gap-2.5">
+      <div class="flex items-center gap-2.5 sm:gap-3">
+        <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-indigo-600 flex items-center justify-center shadow-inner border border-indigo-400/30">
+          <svg class="w-5 h-5 sm:w-6 sm:h-6 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M3 6l3 1m0 0l-3 9a5.002 5.002 0 006.001 0M6 7l3 9M6 7l6-2m6 2l3-1m-3 1l-3 9a5.002 5.002 0 006.001 0M18 7l3 9m-3-9l-6-2m0-2v2m0 16V5m0 16H9m3 0h3"/>
           </svg>
         </div>
@@ -177,30 +194,26 @@
           <div class="flex items-center gap-2 text-xs text-slate-300 mt-0.5">
             <span id="syncStatusDot" class="inline-block w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
             <span id="syncStatusText">等待登入驗證...</span>
-            <span id="userEmailBadge" class="hidden sm:inline-block text-[11px] bg-slate-700/80 border border-slate-600 px-1.5 py-0.5 rounded font-mono text-indigo-200"></span>
           </div>
         </div>
       </div>
 
       <!-- 工具列按鈕 -->
-      <div class="flex flex-wrap items-center gap-2">
-        <button onclick="openImportModal()" class="bg-indigo-600 hover:bg-indigo-500 active:bg-indigo-700 text-white text-xs sm:text-sm font-bold px-3.5 py-2 rounded-lg shadow transition flex items-center gap-1.5">
-          <span>📋 貼上系統資料</span>
+      <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+        <button onclick="openImportModal()" class="bg-indigo-600 hover:bg-indigo-500 active:bg-indigo-700 text-white text-xs sm:text-sm font-bold px-2.5 sm:px-3.5 py-1.5 sm:py-2 rounded-lg shadow transition flex items-center gap-1">
+          <span>📋 <span class="hidden sm:inline">貼上系統資料</span><span class="sm:hidden">匯入</span></span>
         </button>
-        <button onclick="openEditModal()" class="bg-sky-600 hover:bg-sky-500 text-white text-xs sm:text-sm font-bold px-3.5 py-2 rounded-lg shadow transition flex items-center gap-1">
-          <span>＋ 新增庭期／休假／值班</span>
+        <button onclick="openEditModal()" class="bg-sky-600 hover:bg-sky-500 text-white text-xs sm:text-sm font-bold px-2.5 sm:px-3.5 py-1.5 sm:py-2 rounded-lg shadow transition flex items-center gap-1">
+          <span>＋ <span class="hidden sm:inline">新增庭期／休假／值班</span><span class="sm:hidden">新增</span></span>
         </button>
-        <button onclick="openSyncHelpModal()" class="bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-bold px-3.5 py-2 rounded-lg shadow transition flex items-center gap-1.5">
-          <span>📱 手機同步</span>
+        <button onclick="window.print()" class="bg-slate-700 hover:bg-slate-600 text-white text-xs sm:text-sm font-bold px-2.5 sm:px-3.5 py-1.5 sm:py-2 rounded-lg border border-slate-500 transition flex items-center gap-1">
+          <span>🖨 <span class="hidden sm:inline">列印</span></span>
         </button>
-        <button onclick="window.print()" class="bg-slate-700 hover:bg-slate-600 text-white text-xs sm:text-sm font-bold px-3.5 py-2 rounded-lg border border-slate-500 transition flex items-center gap-1">
-          <span>🖨 列印</span>
+        <button onclick="clearAllHearings()" class="bg-slate-800 hover:bg-rose-900/80 text-slate-300 hover:text-rose-200 text-xs sm:text-sm font-medium px-2.5 sm:px-3 py-1.5 sm:py-2 rounded-lg border border-slate-700 transition">
+          <span>🗑 <span class="hidden sm:inline">清空</span></span>
         </button>
-        <button onclick="clearAllHearings()" class="bg-slate-800 hover:bg-rose-900/80 text-slate-300 hover:text-rose-200 text-xs sm:text-sm font-medium px-3 py-2 rounded-lg border border-slate-700 transition">
-          🗑 清空
-        </button>
-        <button onclick="signOutUser()" title="登出 Google 帳號" class="bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs sm:text-sm font-bold px-3 py-2 rounded-lg border border-slate-600 transition">
-          🚪 登出
+        <button onclick="signOutUser()" title="登出 Google 帳號" class="bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs sm:text-sm font-bold px-2.5 sm:px-3 py-1.5 sm:py-2 rounded-lg border border-slate-600 transition">
+          <span>🚪 <span class="hidden sm:inline">登出</span></span>
         </button>
       </div>
     </div>
@@ -213,28 +226,28 @@
   </div>
 
   <!-- 控制與篩選列 -->
-  <div class="max-w-[1600px] w-full mx-auto px-2 sm:px-4 pt-3 pb-2 no-print">
-    <div class="bg-white rounded-2xl border border-slate-300 shadow-xs p-3 sm:p-3.5 space-y-2.5">
-      <div class="flex flex-wrap items-center justify-between gap-3">
+  <div class="max-w-[1600px] w-full mx-auto px-2 sm:px-4 pt-2.5 sm:pt-3 pb-2 no-print">
+    <div class="bg-white rounded-2xl border border-slate-300 shadow-xs p-2.5 sm:p-3.5 space-y-2 sm:space-y-2.5">
+      <div class="flex flex-wrap items-center justify-between gap-2 sm:gap-3">
         <!-- 月份切換 -->
-        <div class="flex items-center gap-2">
+        <div class="flex items-center gap-1.5 sm:gap-2">
           <div class="inline-flex items-center rounded-xl border border-slate-300 bg-slate-100 p-0.5">
-            <button onclick="changeMonth(-1)" class="px-2.5 py-1.5 text-slate-700 hover:bg-white rounded-lg text-xs font-black transition">‹</button>
-            <button onclick="goToday()" class="px-3 py-1.5 text-xs font-black text-slate-700 hover:bg-white rounded-lg transition">本月</button>
-            <button onclick="changeMonth(1)" class="px-2.5 py-1.5 text-slate-700 hover:bg-white rounded-lg text-xs font-black transition">›</button>
+            <button onclick="changeMonth(-1)" class="px-2 sm:px-2.5 py-1 sm:py-1.5 text-slate-700 hover:bg-white rounded-lg text-xs font-black transition">‹</button>
+            <button onclick="goToday()" class="px-2.5 sm:px-3 py-1 sm:py-1.5 text-xs font-black text-slate-700 hover:bg-white rounded-lg transition">本月</button>
+            <button onclick="changeMonth(1)" class="px-2 sm:px-2.5 py-1 sm:py-1.5 text-slate-700 hover:bg-white rounded-lg text-xs font-black transition">›</button>
           </div>
-          <h2 id="currentMonthLabel" class="text-lg sm:text-xl font-black text-slate-800 tracking-tight ml-1">2026年 12月</h2>
-          <span id="rocYearBadge" class="text-xs font-bold px-2.5 py-1 rounded-md bg-indigo-50 text-indigo-800 border border-indigo-200">民國 115 年</span>
+          <h2 id="currentMonthLabel" class="text-base sm:text-xl font-black text-slate-800 tracking-tight ml-0.5 sm:ml-1">2026年 12月</h2>
+          <span id="rocYearBadge" class="text-[11px] sm:text-xs font-bold px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-md bg-indigo-50 text-indigo-800 border border-indigo-200">民國 115 年</span>
         </div>
 
         <!-- 搜尋與字別篩選 + 視圖切換 -->
-        <div class="flex flex-wrap items-center gap-2 flex-1 sm:flex-initial justify-end">
-          <div class="relative flex-1 sm:w-56 min-w-[160px]">
-            <input type="text" id="searchInput" oninput="renderAll()" placeholder="搜尋案號、案由、休假或值班..." class="w-full pl-8 pr-3 py-1.5 text-xs sm:text-sm bg-slate-50 border border-slate-300 rounded-xl focus:bg-white focus:ring-2 focus:ring-indigo-500 outline-none" />
+        <div class="flex flex-wrap items-center gap-1.5 sm:gap-2 flex-1 sm:flex-initial justify-end w-full sm:w-auto">
+          <div class="relative flex-1 sm:w-56 min-w-[140px]">
+            <input type="text" id="searchInput" oninput="renderAll()" placeholder="搜尋案號、案由、休假或值班..." class="w-full pl-7 pr-2.5 py-1.5 text-xs sm:text-sm bg-slate-50 border border-slate-300 rounded-xl focus:bg-white focus:ring-2 focus:ring-indigo-500 outline-none" />
             <span class="absolute left-2.5 top-1/2 -translate-y-1/2 text-slate-500 text-xs">🔍</span>
           </div>
 
-          <select id="typeFilter" onchange="renderAll()" class="text-xs sm:text-sm bg-slate-50 border border-slate-300 rounded-xl px-3 py-1.5 text-slate-800 font-bold focus:ring-2 focus:ring-indigo-500 outline-none">
+          <select id="typeFilter" onchange="renderAll()" class="text-xs sm:text-sm bg-slate-50 border border-slate-300 rounded-xl px-2.5 py-1.5 text-slate-800 font-bold focus:ring-2 focus:ring-indigo-500 outline-none">
             <option value="ALL" style="background-color: #ffffff; color: #1e293b;">全部項目</option>
             <option value="偵" style="background-color: #f3e8ff; color: #4c1d95;">偵字案</option>
             <option value="他" style="background-color: #e0f2fe; color: #0c4a6e;">他字案</option>
@@ -250,53 +263,53 @@
           </select>
 
           <div class="inline-flex rounded-xl border border-slate-300 p-0.5 bg-slate-100 text-xs font-bold">
-            <button id="btnViewCalendar" onclick="setView('calendar')" class="px-3 py-1.5 rounded-lg bg-white text-indigo-700 shadow-xs transition">📅 月曆視圖</button>
-            <button id="btnViewList" onclick="setView('list')" class="px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 transition">☰ 清單視圖</button>
+            <button id="btnViewCalendar" onclick="setView('calendar')" class="px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-lg bg-white text-indigo-700 shadow-xs transition">📅 月曆<span class="hidden sm:inline">視圖</span></button>
+            <button id="btnViewList" onclick="setView('list')" class="px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-lg text-slate-600 hover:text-slate-900 transition">☰ 清單<span class="hidden sm:inline">視圖</span></button>
           </div>
         </div>
       </div>
 
       <!-- 統計資訊與案號字別、假日色塊圖例 -->
       <div class="pt-2 border-t border-slate-200 flex flex-wrap items-center justify-between gap-2 text-xs">
-        <div class="flex flex-wrap items-center gap-4 text-slate-700 font-bold">
-          <span class="flex items-center gap-1.5">
-            <span class="w-2.5 h-2.5 rounded-full bg-indigo-600"></span>
-            本月總庭期：<strong id="statTotal" class="text-slate-900 font-black">0</strong> 件
+        <div class="flex flex-wrap items-center gap-3 sm:gap-4 text-slate-700 font-bold">
+          <span class="flex items-center gap-1">
+            <span class="w-2 h-2 sm:w-2.5 sm:h-2.5 rounded-full bg-indigo-600"></span>
+            總庭期：<strong id="statTotal" class="text-slate-900 font-black">0</strong>
           </span>
-          <span class="flex items-center gap-1.5">
-            <span class="w-2.5 h-2.5 rounded-full bg-purple-600"></span>
-            偵字案：<strong id="statZhen" class="text-purple-800 font-black">0</strong> 件
+          <span class="flex items-center gap-1">
+            <span class="w-2 h-2 sm:w-2.5 sm:h-2.5 rounded-full bg-purple-600"></span>
+            偵字：<strong id="statZhen" class="text-purple-800 font-black">0</strong>
           </span>
-          <span class="flex items-center gap-1.5">
-            <span class="w-2.5 h-2.5 rounded-full bg-sky-500"></span>
-            他字案：<strong id="statTa" class="text-sky-700 font-black">0</strong> 件
+          <span class="flex items-center gap-1">
+            <span class="w-2 h-2 sm:w-2.5 sm:h-2.5 rounded-full bg-sky-500"></span>
+            他字：<strong id="statTa" class="text-sky-700 font-black">0</strong>
           </span>
-          <span class="flex items-center gap-1.5">
-            <span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span>
-            事務官庭：<strong id="statOfficer" class="text-amber-700 font-black">0</strong> 件
+          <span class="flex items-center gap-1">
+            <span class="w-2 h-2 sm:w-2.5 sm:h-2.5 rounded-full bg-amber-500"></span>
+            事務官：<strong id="statOfficer" class="text-amber-700 font-black">0</strong>
           </span>
         </div>
 
-        <div class="flex flex-wrap items-center gap-1.5 text-xs">
-          <span class="px-2 py-0.5 rounded bg-gradient-to-br from-purple-50 to-purple-200/80 text-purple-950 border border-purple-300 font-bold">偵字案</span>
-          <span class="px-2 py-0.5 rounded bg-gradient-to-br from-sky-50 to-sky-200/80 text-sky-900 border border-sky-300 font-bold">他字案</span>
-          <span class="px-2 py-0.5 rounded bg-gradient-to-br from-emerald-50 to-emerald-200/80 text-emerald-900 border border-emerald-300 font-bold">醫療案件</span>
-          <span class="px-2 py-0.5 rounded bg-gradient-to-br from-rose-50 to-rose-200/80 text-rose-900 border border-rose-300 font-bold">特殊案件</span>
-          <span class="px-2 py-0.5 rounded bg-amber-100 text-amber-900 border border-amber-400 font-bold">★事務官</span>
-          <span class="px-2 py-0.5 rounded bg-gradient-to-br from-teal-50 to-teal-200/90 text-teal-950 border border-teal-500 font-black">🚨 內勤</span>
-          <span class="px-2 py-0.5 rounded bg-gradient-to-br from-indigo-100 to-indigo-300/85 text-indigo-950 border border-indigo-500 font-black">🚨 外勤</span>
-          <span class="px-2 py-0.5 rounded bg-gradient-to-br from-[#f5ebe0] to-[#dfc7b0] text-[#3b1d0e] border border-[#9c6b43] font-black">🏖 書記官休假</span>
-          <span class="px-2 py-0.5 rounded bg-gradient-to-br from-amber-100 to-orange-200/90 text-amber-950 border border-amber-500 font-black">🏖 檢察官休假</span>
-          <span class="text-slate-300 mx-0.5">|</span>
-          <span class="px-2 py-0.5 rounded bg-orange-50 text-orange-800 border border-orange-200 font-semibold">週六/日</span>
-          <span class="px-2 py-0.5 rounded bg-rose-50 text-rose-800 border border-rose-300 font-bold">國定假日</span>
+        <div class="flex flex-wrap items-center gap-1 sm:gap-1.5 text-[11px] sm:text-xs">
+          <span class="px-1.5 sm:px-2 py-0.5 rounded bg-gradient-to-br from-purple-50 to-purple-200/80 text-purple-950 border border-purple-300 font-bold">偵字案</span>
+          <span class="px-1.5 sm:px-2 py-0.5 rounded bg-gradient-to-br from-sky-50 to-sky-200/80 text-sky-900 border border-sky-300 font-bold">他字案</span>
+          <span class="px-1.5 sm:px-2 py-0.5 rounded bg-gradient-to-br from-emerald-50 to-emerald-200/80 text-emerald-900 border border-emerald-300 font-bold">醫療案件</span>
+          <span class="px-1.5 sm:px-2 py-0.5 rounded bg-gradient-to-br from-rose-50 to-rose-200/80 text-rose-900 border border-rose-300 font-bold">特殊案件</span>
+          <span class="px-1.5 sm:px-2 py-0.5 rounded bg-amber-100 text-amber-900 border border-amber-400 font-bold hidden sm:inline">★事務官</span>
+          <span class="px-1.5 sm:px-2 py-0.5 rounded bg-gradient-to-br from-teal-50 to-teal-200/90 text-teal-950 border border-teal-500 font-black">🚨 內勤</span>
+          <span class="px-1.5 sm:px-2 py-0.5 rounded bg-gradient-to-br from-indigo-100 to-indigo-300/85 text-indigo-950 border border-indigo-500 font-black">🚨 外勤</span>
+          <span class="px-1.5 sm:px-2 py-0.5 rounded bg-gradient-to-br from-[#f5ebe0] to-[#dfc7b0] text-[#3b1d0e] border border-[#9c6b43] font-black">🏖 書休</span>
+          <span class="px-1.5 sm:px-2 py-0.5 rounded bg-gradient-to-br from-amber-100 to-orange-200/90 text-amber-950 border border-amber-500 font-black">🏖 檢休</span>
+          <span class="hidden sm:inline text-slate-300 mx-0.5">|</span>
+          <span class="hidden sm:inline px-2 py-0.5 rounded bg-orange-50 text-orange-800 border border-orange-200 font-semibold">週六/日</span>
+          <span class="hidden sm:inline px-2 py-0.5 rounded bg-rose-50 text-rose-800 border border-rose-300 font-bold">國定假日</span>
         </div>
       </div>
     </div>
   </div>
 
   <!-- 主內容區 -->
-  <main class="flex-1 max-w-[1600px] w-full mx-auto px-2 sm:px-4 pb-8">
+  <main class="flex-1 max-w-[1600px] w-full mx-auto px-1.5 sm:px-4 pb-8">
     <!-- 空資料引導提示 -->
     <div id="emptyBanner" class="hidden my-4 bg-white border-2 border-dashed border-indigo-300 rounded-2xl p-8 text-center shadow-sm no-print">
       <div class="text-3xl mb-2">📜</div>
@@ -307,27 +320,47 @@
       </button>
     </div>
 
-    <!-- 月曆視圖（原生 table 結構，確保列印時整週列絕不腰斬跨頁） -->
-    <div id="calendarView" class="bg-white shadow-sm overflow-x-auto">
+    <!-- 月曆視圖（電腦版：完整卡片；手機版：清爽高對比膠囊標籤＋點擊彈出當日詳情） -->
+    <div id="calendarView" class="bg-white shadow-sm rounded-xl sm:rounded-none overflow-hidden">
       <table class="cal-table">
         <thead>
-          <tr class="bg-[#334155] text-white text-center text-sm sm:text-base font-bold tracking-wide">
-            <th class="cal-header-cell py-2.5 font-bold">週一 (Mon)</th>
-            <th class="cal-header-cell py-2.5 font-bold">週二 (Tue)</th>
-            <th class="cal-header-cell py-2.5 font-bold">週三 (Wed)</th>
-            <th class="cal-header-cell py-2.5 font-bold">週四 (Thu)</th>
-            <th class="cal-header-cell py-2.5 font-bold">週五 (Fri)</th>
-            <th class="cal-header-cell py-2.5 font-bold text-orange-200">週六 (Sat)</th>
-            <th class="cal-header-cell py-2.5 font-bold text-rose-200">週日 (Sun)</th>
+          <tr class="bg-[#334155] text-white text-center text-xs sm:text-base font-bold tracking-wide">
+            <th class="cal-header-cell py-2 sm:py-2.5 font-bold"><span class="hidden sm:inline">週一 (Mon)</span><span class="sm:hidden">一</span></th>
+            <th class="cal-header-cell py-2 sm:py-2.5 font-bold"><span class="hidden sm:inline">週二 (Tue)</span><span class="sm:hidden">二</span></th>
+            <th class="cal-header-cell py-2 sm:py-2.5 font-bold"><span class="hidden sm:inline">週三 (Wed)</span><span class="sm:hidden">三</span></th>
+            <th class="cal-header-cell py-2 sm:py-2.5 font-bold"><span class="hidden sm:inline">週四 (Thu)</span><span class="sm:hidden">四</span></th>
+            <th class="cal-header-cell py-2 sm:py-2.5 font-bold"><span class="hidden sm:inline">週五 (Fri)</span><span class="sm:hidden">五</span></th>
+            <th class="cal-header-cell py-2 sm:py-2.5 font-bold text-orange-200"><span class="hidden sm:inline">週六 (Sat)</span><span class="sm:hidden">六</span></th>
+            <th class="cal-header-cell py-2 sm:py-2.5 font-bold text-rose-200"><span class="hidden sm:inline">週日 (Sun)</span><span class="sm:hidden">日</span></th>
           </tr>
         </thead>
         <tbody id="calendarCells"></tbody>
       </table>
+      <div class="sm:hidden text-center text-[11px] text-slate-500 py-2 bg-slate-50 border-t border-slate-200 no-print">
+        💡 點擊任一日期可查看當日完整庭期明細與備註
+      </div>
     </div>
 
     <!-- 清單視圖 -->
     <div id="listView" class="hidden space-y-3 mt-2"></div>
   </main>
+
+  <!-- 手機版專用：點擊日期後的「當日詳細行程」彈窗 -->
+  <div id="dayDetailModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 hidden items-end sm:items-center justify-center p-0 sm:p-3 no-print" onclick="closeModal('dayDetailModal')">
+    <div onclick="event.stopPropagation()" class="bg-white rounded-t-3xl sm:rounded-2xl max-w-lg w-full shadow-2xl overflow-hidden flex flex-col max-h-[85vh]">
+      <div class="px-5 py-3.5 bg-slate-900 text-white flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2 min-w-0">
+          <h2 id="dayDetailTitle" class="font-black text-base truncate">12月21日 (週一)</h2>
+          <span id="dayDetailHoliday" class="hidden text-xs font-bold bg-rose-600 text-white px-2 py-0.5 rounded shrink-0"></span>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <button type="button" id="btnDayDetailAdd" class="text-xs font-bold bg-sky-600 hover:bg-sky-500 text-white px-3 py-1.5 rounded-lg transition">＋ 新增</button>
+          <button type="button" onclick="closeModal('dayDetailModal')" class="text-slate-400 hover:text-white text-2xl leading-none px-1">&times;</button>
+        </div>
+      </div>
+      <div id="dayDetailBody" class="p-4 overflow-y-auto space-y-2.5 bg-slate-50 flex-1"></div>
+    </div>
+  </div>
 
   <!-- 1. 貼上系統資料匯入視窗 -->
   <div id="importModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 hidden items-center justify-center p-3 no-print">
@@ -350,7 +383,7 @@
   </div>
 
   <!-- 2. 點選編輯 / 新增庭期、休假或值班視窗 -->
-  <div id="editModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 hidden items-center justify-center p-3 no-print">
+  <div id="editModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-[60] hidden items-center justify-center p-3 no-print">
     <div class="bg-white rounded-2xl max-w-lg w-full shadow-2xl overflow-hidden flex flex-col max-h-[92vh]">
       <div class="px-5 py-4 bg-slate-900 text-white flex items-center justify-between">
         <h2 id="editModalTitle" class="font-bold text-base">新增庭期／休假／值班資料</h2>
@@ -565,35 +598,6 @@
     </div>
   </div>
 
-  <!-- 3. 手機同步設定視窗 -->
-  <div id="syncHelpModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 hidden items-center justify-center p-3 no-print">
-    <div class="bg-white rounded-2xl max-w-md w-full shadow-2xl overflow-hidden">
-      <div class="px-5 py-4 bg-emerald-800 text-white flex items-center justify-between">
-        <h2 class="font-bold text-base">📱 手機與電腦即時同步設定</h2>
-        <button onclick="closeModal('syncHelpModal')" class="text-emerald-200 hover:text-white text-xl leading-none">&times;</button>
-      </div>
-      <div class="p-5 space-y-4 text-sm text-slate-700">
-        <p class="text-xs text-slate-600 leading-relaxed">
-          現在已啟用 <strong>Google 帳號驗證保護</strong>，手機與電腦只要打開同一個網址並登入授權的 Google 帳號，就會在 1 秒內自動雙向同步，不需要再擔心忘記通行碼。
-        </p>
-        <div>
-          <label class="block text-xs font-bold text-slate-700 mb-1">目前資料空間 (預設已直連原有資料)</label>
-          <div class="flex gap-2">
-            <input type="text" id="roomKeyInput" placeholder="yuning0929_courtABC" class="flex-1 border border-slate-300 rounded-xl px-3 py-2 text-sm font-mono" />
-            <button onclick="saveRoomKey()" class="bg-emerald-700 hover:bg-emerald-600 text-white px-4 py-2 rounded-xl text-xs font-bold">切換</button>
-          </div>
-        </div>
-        <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 space-y-2">
-          <div class="text-xs font-bold text-slate-700">手機快速開啟網址：</div>
-          <input type="text" id="shareSyncUrl" readonly class="w-full bg-white border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs font-mono text-slate-600" />
-          <button onclick="copySyncUrl()" class="w-full bg-slate-800 hover:bg-slate-700 text-white py-2.5 rounded-xl text-xs font-bold">
-            複製網址 (傳到手機用 Google 登入即可)
-          </button>
-        </div>
-      </div>
-    </div>
-  </div>
-
   <!-- Toast 提示訊息 -->
   <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 bg-slate-900 text-white text-xs sm:text-sm px-4 py-2.5 rounded-full shadow-xl z-50 hidden transition-opacity no-print"></div>
 
@@ -673,12 +677,14 @@
     let hearings = {};
     let currentYear = new Date().getFullYear();
     let currentMonth = new Date().getMonth();
-    let currentView = window.innerWidth < 640 ? 'list' : 'calendar';
+    let currentView = 'calendar';
+    let lastFilteredByDate = {};
+    let activeDayDetailDate = null;
     let unsubscribeDb = null;
 
     // 自訂時間選擇器狀態
-    let tpTarget = 'start'; // 'start' | 'end'
-    let tpPart = 'hour';    // 'hour' | 'minute'
+    let tpTarget = 'start';
+    let tpPart = 'hour';
 
     function getLocalTodayStr() {
       const now = new Date();
@@ -703,6 +709,19 @@
       const parts = isoDateStr.split('-');
       if (parts.length !== 3) return isoDateStr;
       return `${Number(parts[1])}/${Number(parts[2])}`;
+    }
+
+    function getShortHolidayName(name) {
+      const s = String(name || '');
+      if (s.includes('行憲')) return '行憲';
+      if (s.includes('光復')) return '光復';
+      if (s.includes('和平')) return '228';
+      if (s.includes('國慶')) return '國慶';
+      if (s.includes('兒童')) return '兒童';
+      if (s.includes('清明')) return '清明';
+      if (s.includes('春節')) return s.replace('春節', '');
+      if (s.includes('補假')) return s.replace('補假', '補');
+      return s.slice(0, 3);
     }
 
     let lastRenderedToday = getLocalTodayStr();
@@ -794,14 +813,11 @@
     };
 
     onAuthStateChanged(auth, async (user) => {
-      const emailBadge = document.getElementById('userEmailBadge');
-
       if (!user) {
         if (unsubscribeDb) {
           unsubscribeDb();
           unsubscribeDb = null;
         }
-        if (emailBadge) emailBadge.textContent = '';
         setSyncStatus('connecting', '等待登入驗證...');
         showAuthOverlay(true);
         return;
@@ -814,11 +830,6 @@
         return;
       }
 
-      // 驗證通過
-      if (emailBadge) {
-        emailBadge.textContent = user.email;
-        emailBadge.classList.remove('hidden');
-      }
       hideAuthOverlay();
       connectFirebase();
     });
@@ -833,6 +844,9 @@
         localStorage.setItem(`court_cache_${roomKey}`, JSON.stringify(hearings));
         setSyncStatus('connected', '雲端已同步');
         renderAll();
+        if (activeDayDetailDate && !document.getElementById('dayDetailModal').classList.contains('hidden')) {
+          renderDayDetailModal(activeDayDetailDate);
+        }
       }, (error) => {
         console.error(error);
         setSyncStatus('error', '讀取失敗 (請確認權限規則)');
@@ -897,7 +911,6 @@
       syncLeavePresetHighlight();
     };
 
-    // 上下鍵微調時間（上 = +1 遞增，下 = -1 遞減）
     window.stepTime = function(target, part, delta) {
       const id = target === 'start' ? 'editStartTime' : 'editEndTime';
       const curVal = document.getElementById(id).value || '';
@@ -1036,7 +1049,6 @@
       closeTimePicker();
     }
 
-    // 判斷是否為下午（12:00 及以後）
     function isAfternoon(startTime = '') {
       const parts = String(startTime || '').split(':');
       const hour = parseInt(parts[0], 10);
@@ -1044,14 +1056,12 @@
       return hour >= 12;
     }
 
-    // 標準化休假對象名稱（統一顯示為「書記官」）
     function formatLeavePersonName(rawPerson) {
       const p = String(rawPerson || '').trim();
       if (!p || p.includes('書記官') || p === '我') return '書記官';
       return p;
     }
 
-    // 卡片分色樣式（全部套用「斜向漸層反光質感」，各類型色系完全不重複）
     function getCaseStyle(item) {
       if (item && item.entryType === 'duty') {
         const dutyName = String(item.dutyType || '');
@@ -1138,6 +1148,126 @@
         caseColor: 'text-purple-950',
         subColor: 'text-purple-900'
       };
+    }
+
+    // 產生手機版月曆格子內的高對比精簡膠囊標籤
+    function buildMobilePillsHtml(dayItems) {
+      if (!dayItems || dayItems.length === 0) return '';
+      const pills = [];
+
+      const counts = { '偵': 0, '他': 0, '醫': 0, '選': 0 };
+      const leaves = [];
+      const duties = [];
+
+      for (const item of dayItems) {
+        const eType = item.entryType || 'hearing';
+        if (eType === 'duty') {
+          duties.push(item);
+        } else if (eType === 'leave') {
+          leaves.push(item);
+        } else {
+          const cat = getCaseStyle(item).category;
+          if (counts[cat] !== undefined) counts[cat]++;
+        }
+      }
+
+      // 值班膠囊（最顯眼）
+      for (const d of duties) {
+        const dt = String(d.dutyType || '');
+        if (dt === '內勤') {
+          pills.push({ text: '內勤', cls: 'bg-teal-600 text-white' });
+        } else {
+          const short = dt === '外勤一' ? '外一' : (dt === '外勤二' ? '外二' : dt.slice(0, 2));
+          pills.push({ text: short, cls: 'bg-indigo-600 text-white' });
+        }
+      }
+
+      // 案件彙整膠囊（偵 / 他 / 醫 / 特）
+      if (counts['偵'] > 0) pills.push({ text: `偵${counts['偵']}`, cls: 'bg-purple-600 text-white' });
+      if (counts['他'] > 0) pills.push({ text: `他${counts['他']}`, cls: 'bg-sky-600 text-white' });
+      if (counts['醫'] > 0) pills.push({ text: `醫${counts['醫']}`, cls: 'bg-emerald-600 text-white' });
+      if (counts['選'] > 0) pills.push({ text: `特${counts['選']}`, cls: 'bg-rose-600 text-white' });
+
+      // 休假膠囊
+      for (const l of leaves) {
+        const person = formatLeavePersonName(l.leavePerson);
+        if (person === '書記官') {
+          pills.push({ text: '書休', cls: 'bg-[#78350f] text-white' });
+        } else if (person === '檢察官') {
+          pills.push({ text: '檢休', cls: 'bg-orange-500 text-white' });
+        } else {
+          pills.push({ text: person.slice(0, 2) + '休', cls: 'bg-amber-600 text-white' });
+        }
+      }
+
+      // 避免單日過多重複標籤，保持畫面清爽
+      const uniquePills = [];
+      const seen = new Set();
+      for (const p of pills) {
+        if (seen.has(p.text) && (p.text === '書休' || p.text === '檢休' || p.text === '外一' || p.text === '外二')) continue;
+        seen.add(p.text);
+        uniquePills.push(p);
+      }
+
+      return uniquePills
+        .map(p => `<div class="${p.cls} text-[10px] font-bold leading-none py-1 px-0.5 rounded-[5px] text-center truncate w-full shadow-2xs">${escapeHtml(p.text)}</div>`)
+        .join('');
+    }
+
+    // 開啟手機版「當日詳細行程」彈窗
+    window.openDayDetailModal = function(dateStr) {
+      activeDayDetailDate = dateStr;
+      renderDayDetailModal(dateStr);
+      openModal('dayDetailModal');
+    };
+
+    function renderDayDetailModal(dateStr) {
+      const dObj = new Date(dateStr + 'T00:00:00');
+      const [, m, d] = dateStr.split('-').map(Number);
+      const weekNames = ['週日', '週一', '週二', '週三', '週四', '週五', '週六'];
+      const holidayName = TW_NATIONAL_HOLIDAYS[dateStr] || '';
+
+      document.getElementById('dayDetailTitle').textContent = `${m}月${d}日 (${weekNames[dObj.getDay()]})`;
+      const holEl = document.getElementById('dayDetailHoliday');
+      if (holidayName) {
+        holEl.textContent = holidayName;
+        holEl.classList.remove('hidden');
+      } else {
+        holEl.classList.add('hidden');
+      }
+
+      document.getElementById('btnDayDetailAdd').onclick = () => {
+        openEditModal(null, dateStr);
+      };
+
+      const body = document.getElementById('dayDetailBody');
+      body.innerHTML = '';
+
+      const dayItems = (lastFilteredByDate[dateStr] || []).slice().sort((a, b) => (a.startTime || '').localeCompare(b.startTime || ''));
+      if (dayItems.length === 0) {
+        body.innerHTML = `
+          <div class="text-center py-8 text-slate-400 text-sm font-bold">
+            這一天目前沒有行程紀錄
+          </div>
+        `;
+        return;
+      }
+
+      const morningItems = dayItems.filter(item => !isAfternoon(item.startTime));
+      const afternoonItems = dayItems.filter(item => isAfternoon(item.startTime));
+
+      for (const h of morningItems) {
+        body.appendChild(createCardElement(h));
+      }
+      if (morningItems.length > 0 && afternoonItems.length > 0) {
+        const divider = document.createElement('div');
+        divider.className = 'ampm-divider';
+        divider.textContent = '下午時段';
+        body.appendChild(divider);
+      }
+      for (const h of afternoonItems) {
+        body.appendChild(createCardElement(h));
+      }
     }
 
     function normalizeCaseNo(raw) {
@@ -1419,6 +1549,7 @@
       for (const d in byDate) {
         byDate[d].sort((a, b) => (a.startTime || '').localeCompare(b.startTime || ''));
       }
+      lastFilteredByDate = byDate;
 
       for (let week = 0; week < totalWeeks; week++) {
         const tr = document.createElement('tr');
@@ -1432,8 +1563,8 @@
             const otherDay = dayNum < 1
               ? `${currentMonth === 0 ? 12 : currentMonth}/${prevMonthDays + dayNum}`
               : `${currentMonth + 2 > 12 ? 1 : currentMonth + 2}/${dayNum - daysInMonth}`;
-            td.className = 'cal-cell bg-slate-100/90 p-1.5';
-            td.innerHTML = `<div class="cal-cell-inner min-h-[140px] sm:min-h-[180px]"><span class="text-sm font-bold text-slate-400">${otherDay}</span></div>`;
+            td.className = 'cal-cell bg-slate-100/90 p-1 sm:p-1.5';
+            td.innerHTML = `<div class="cal-cell-inner min-h-[72px] sm:min-h-[180px]"><span class="text-xs sm:text-sm font-bold text-slate-400">${otherDay}</span></div>`;
             tr.appendChild(td);
             continue;
           }
@@ -1442,12 +1573,13 @@
           const isToday = dateStr === todayStr;
           const isWeekend = col >= 5;
           const holidayName = TW_NATIONAL_HOLIDAYS[dateStr] || '';
+          const shortHoliday = holidayName ? getShortHolidayName(holidayName) : '';
           const dayItems = byDate[dateStr] || [];
           const dayHearingCount = dayItems.filter(item => !item.entryType || item.entryType === 'hearing').length;
 
           let cellBgClass = 'bg-[#fafaf9] hover:bg-[#f5f5f4]';
           if (isToday) {
-            cellBgClass = 'bg-indigo-50/90 hover:bg-indigo-100/60';
+            cellBgClass = 'bg-indigo-50/90 hover:bg-indigo-100/60 cal-cell-today-mobile';
           } else if (holidayName) {
             cellBgClass = 'bg-rose-50/85 hover:bg-rose-100/60';
           } else if (isWeekend) {
@@ -1456,8 +1588,34 @@
 
           td.className = `cal-cell p-1 sm:p-1.5 transition group ${cellBgClass}`;
 
+          // ===== 手機版緊湊視圖 (sm:hidden) =====
+          const mobileWrap = document.createElement('div');
+          mobileWrap.className = 'sm:hidden min-h-[76px] flex flex-col items-center gap-1 cursor-pointer active:opacity-75';
+          mobileWrap.onclick = () => openDayDetailModal(dateStr);
+
+          let mDayBadgeClass = 'text-slate-800';
+          if (isToday) {
+            mDayBadgeClass = 'bg-indigo-600 text-white shadow-xs';
+          } else if (holidayName) {
+            mDayBadgeClass = 'text-rose-700 font-black';
+          } else if (isWeekend) {
+            mDayBadgeClass = 'text-orange-700';
+          }
+
+          mobileWrap.innerHTML = `
+            <div class="w-full flex flex-col items-center">
+              <span class="text-xs font-black w-6 h-6 flex items-center justify-center rounded-full ${mDayBadgeClass}">${dayNum}</span>
+              ${shortHoliday ? `<span class="text-[9px] font-bold text-rose-600 leading-none mt-0.5 truncate max-w-full">${escapeHtml(shortHoliday)}</span>` : ''}
+            </div>
+            <div class="w-full flex flex-col gap-0.5 mt-0.5">
+              ${buildMobilePillsHtml(dayItems)}
+            </div>
+          `;
+          td.appendChild(mobileWrap);
+
+          // ===== 電腦版與列印完整視圖 (hidden sm:flex) =====
           const cellInner = document.createElement('div');
-          cellInner.className = 'cal-cell-inner min-h-[140px] sm:min-h-[185px] flex flex-col';
+          cellInner.className = 'cal-cell-inner hidden sm:flex min-h-[185px] flex-col';
 
           let dayBadgeClass = 'text-slate-800';
           if (isToday) {
@@ -2107,48 +2265,18 @@
       document.getElementById('calendarView').classList.toggle('hidden', !isCal);
       document.getElementById('listView').classList.toggle('hidden', isCal);
       document.getElementById('btnViewCalendar').className = isCal
-        ? 'px-3 py-1.5 rounded-lg bg-white text-indigo-700 shadow-xs transition'
-        : 'px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 transition';
+        ? 'px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-lg bg-white text-indigo-700 shadow-xs transition'
+        : 'px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-lg text-slate-600 hover:text-slate-900 transition';
       document.getElementById('btnViewList').className = !isCal
-        ? 'px-3 py-1.5 rounded-lg bg-white text-indigo-700 shadow-xs transition'
-        : 'px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 transition';
+        ? 'px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-lg bg-white text-indigo-700 shadow-xs transition'
+        : 'px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-lg text-slate-600 hover:text-slate-900 transition';
     }
-
-    window.openSyncHelpModal = function() {
-      document.getElementById('roomKeyInput').value = roomKey;
-      updateShareUrl();
-      openModal('syncHelpModal');
-    };
-
-    window.saveRoomKey = function() {
-      const val = document.getElementById('roomKeyInput').value.trim().replace(/[^a-zA-Z0-9_-]/g, '');
-      if (!val) {
-        showToast('請輸入英文或數字組成的空間名稱');
-        return;
-      }
-      roomKey = val;
-      localStorage.setItem('court_room_key', roomKey);
-      updateShareUrl();
-      connectFirebase();
-      showToast('已切換資料空間');
-    };
-
-    function updateShareUrl() {
-      const base = window.location.origin + window.location.pathname;
-      document.getElementById('shareSyncUrl').value = base;
-    }
-
-    window.copySyncUrl = function() {
-      const input = document.getElementById('shareSyncUrl');
-      input.select();
-      navigator.clipboard.writeText(input.value);
-      showToast('已複製網址！傳到手機開啟並登入 Google 即可同步');
-    };
 
     window.openImportModal = () => { openModal('importModal'); setTimeout(() => document.getElementById('pasteInput').focus(), 100); };
     window.openModal = (id) => { const el = document.getElementById(id); el.classList.remove('hidden'); el.classList.add('flex'); };
     window.closeModal = (id) => {
       if (id === 'editModal') closeTimePicker();
+      if (id === 'dayDetailModal') activeDayDetailDate = null;
       const el = document.getElementById(id);
       el.classList.add('hidden');
       el.classList.remove('flex');
