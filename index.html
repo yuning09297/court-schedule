@@ -132,6 +132,41 @@
 </head>
 <body class="min-h-screen flex flex-col">
 
+  <!-- Google 登入驗證遮罩（未登入或非授權帳號時鎖定畫面） -->
+  <div id="authOverlay" class="fixed inset-0 z-[100] bg-gradient-to-br from-slate-900 via-slate-800 to-indigo-950 flex items-center justify-center p-4 no-print">
+    <div class="bg-white rounded-3xl max-w-sm w-full shadow-2xl p-7 text-center space-y-5 border border-slate-200">
+      <div class="w-16 h-16 mx-auto rounded-2xl bg-indigo-600 flex items-center justify-center shadow-lg">
+        <svg class="w-9 h-9 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M3 6l3 1m0 0l-3 9a5.002 5.002 0 006.001 0M6 7l3 9M6 7l6-2m6 2l3-1m-3 1l-3 9a5.002 5.002 0 006.001 0M18 7l3 9m-3-9l-6-2m0-2v2m0 16V5m0 16H9m3 0h3"/>
+        </svg>
+      </div>
+      <div>
+        <h1 class="text-xl font-black text-slate-900 tracking-wide">庭期管理系統📜</h1>
+        <p class="text-xs text-slate-500 mt-1.5">已啟用 Google 帳號安全驗證<br>僅限授權信箱登入與存取資料</p>
+      </div>
+
+      <div id="authLoadingMsg" class="text-xs font-bold text-indigo-600 py-2">
+        檢查登入狀態中...
+      </div>
+
+      <div id="authErrorBox" class="hidden text-xs font-bold text-rose-700 bg-rose-50 border border-rose-200 rounded-xl p-3 leading-relaxed"></div>
+
+      <button id="btnGoogleSignIn" type="button" onclick="signInWithGoogle()" class="hidden w-full flex items-center justify-center gap-2.5 bg-white hover:bg-slate-50 active:bg-slate-100 text-slate-800 font-bold text-sm py-3 px-4 rounded-xl border-2 border-slate-300 shadow-xs transition">
+        <svg class="w-5 h-5" viewBox="0 0 24 24">
+          <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+          <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+          <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/>
+          <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/>
+        </svg>
+        <span>使用 Google 帳號登入</span>
+      </button>
+
+      <div class="text-[11px] text-slate-400">
+        授權帳號：<span class="font-mono font-bold text-slate-500">yuning0929@gmail.com</span>
+      </div>
+    </div>
+  </div>
+
   <!-- 頂部深色橫幅 -->
   <header class="bg-gradient-to-r from-[#0f172a] via-[#1e293b] to-[#0f172a] text-white shadow-md no-print">
     <div class="max-w-[1600px] mx-auto px-3 sm:px-5 py-3 flex flex-wrap items-center justify-between gap-3">
@@ -145,7 +180,8 @@
           <h1 class="text-base sm:text-lg font-bold tracking-wide">庭期管理系統📜</h1>
           <div class="flex items-center gap-2 text-xs text-slate-300 mt-0.5">
             <span id="syncStatusDot" class="inline-block w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
-            <span id="syncStatusText">連線雲端資料庫中...</span>
+            <span id="syncStatusText">等待登入驗證...</span>
+            <span id="userEmailBadge" class="hidden sm:inline-block text-[11px] bg-slate-700/80 border border-slate-600 px-1.5 py-0.5 rounded font-mono text-indigo-200"></span>
           </div>
         </div>
       </div>
@@ -166,6 +202,9 @@
         </button>
         <button onclick="clearAllHearings()" class="bg-slate-800 hover:bg-rose-900/80 text-slate-300 hover:text-rose-200 text-xs sm:text-sm font-medium px-3 py-2 rounded-lg border border-slate-700 transition">
           🗑 清空
+        </button>
+        <button onclick="signOutUser()" title="登出 Google 帳號" class="bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs sm:text-sm font-bold px-3 py-2 rounded-lg border border-slate-600 transition">
+          🚪 登出
         </button>
       </div>
     </div>
@@ -539,20 +578,20 @@
       </div>
       <div class="p-5 space-y-4 text-sm text-slate-700">
         <p class="text-xs text-slate-600 leading-relaxed">
-          已連接您的專屬雲端資料庫 (<code class="bg-slate-100 px-1 rounded">court-schedule-sync</code>)。設定一組您的<strong>專屬通行碼</strong>並把下方連結傳到手機開啟，電腦與手機就會在 1 秒內自動雙向同步。
+          現在已啟用 <strong>Google 帳號驗證保護</strong>，手機與電腦只要打開同一個網址並登入 <strong>yuning0929@gmail.com</strong>，就會在 1 秒內自動雙向同步，不需要再擔心忘記通行碼。
         </p>
         <div>
-          <label class="block text-xs font-bold text-slate-700 mb-1">專屬同步通行碼 (英數字，例如 lee2026)</label>
+          <label class="block text-xs font-bold text-slate-700 mb-1">目前資料空間 (預設已直連原有資料)</label>
           <div class="flex gap-2">
-            <input type="text" id="roomKeyInput" placeholder="例如：lee2026" class="flex-1 border border-slate-300 rounded-xl px-3 py-2 text-sm font-mono" />
-            <button onclick="saveRoomKey()" class="bg-emerald-700 hover:bg-emerald-600 text-white px-4 py-2 rounded-xl text-xs font-bold">套用</button>
+            <input type="text" id="roomKeyInput" placeholder="yuning0929_courtABC" class="flex-1 border border-slate-300 rounded-xl px-3 py-2 text-sm font-mono" />
+            <button onclick="saveRoomKey()" class="bg-emerald-700 hover:bg-emerald-600 text-white px-4 py-2 rounded-xl text-xs font-bold">切換</button>
           </div>
         </div>
         <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 space-y-2">
-          <div class="text-xs font-bold text-slate-700">一鍵免設定手機同步網址：</div>
+          <div class="text-xs font-bold text-slate-700">手機快速開啟網址：</div>
           <input type="text" id="shareSyncUrl" readonly class="w-full bg-white border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs font-mono text-slate-600" />
           <button onclick="copySyncUrl()" class="w-full bg-slate-800 hover:bg-slate-700 text-white py-2.5 rounded-xl text-xs font-bold">
-            複製手機專屬同步網址 (傳到 LINE 開啟即可)
+            複製網址 (傳到手機用 Google 登入即可)
           </button>
         </div>
       </div>
@@ -562,10 +601,13 @@
   <!-- Toast 提示訊息 -->
   <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 bg-slate-900 text-white text-xs sm:text-sm px-4 py-2.5 rounded-full shadow-xl z-50 hidden transition-opacity no-print"></div>
 
-  <!-- Firebase SDK -->
+  <!-- Firebase SDK (含 Google Auth 驗證) -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
     import { getDatabase, ref, onValue, set, remove, update } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-database.js";
+    import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
+
+    const ALLOWED_EMAIL = "yuning0929@gmail.com";
 
     const firebaseConfig = {
       apiKey: "AIzaSyDczhzbLPqihr4f5ZduyRcxnwLdzcGz3Zo",
@@ -580,6 +622,9 @@
 
     const app = initializeApp(firebaseConfig);
     const db = getDatabase(app);
+    const auth = getAuth(app);
+    const googleProvider = new GoogleAuthProvider();
+    googleProvider.setCustomParameters({ prompt: 'select_account' });
 
     const TW_NATIONAL_HOLIDAYS = {
       // 2026 (民國115年)
@@ -685,10 +730,103 @@
     });
 
     const urlParams = new URLSearchParams(window.location.search);
-    let roomKey = urlParams.get('key') || localStorage.getItem('court_room_key') || 'default_prosecutor';
+    let roomKey = urlParams.get('key') || localStorage.getItem('court_room_key') || 'yuning0929_courtABC';
     if (urlParams.get('key')) {
       localStorage.setItem('court_room_key', roomKey);
     }
+
+    // 登入驗證控制
+    function showAuthOverlay(showLoginBtn, errorMessage = '') {
+      const overlay = document.getElementById('authOverlay');
+      const loadingMsg = document.getElementById('authLoadingMsg');
+      const btnSignIn = document.getElementById('btnGoogleSignIn');
+      const errBox = document.getElementById('authErrorBox');
+
+      overlay.classList.remove('hidden');
+      overlay.classList.add('flex');
+      loadingMsg.classList.toggle('hidden', showLoginBtn);
+      btnSignIn.classList.toggle('hidden', !showLoginBtn);
+
+      if (errorMessage) {
+        errBox.textContent = errorMessage;
+        errBox.classList.remove('hidden');
+      } else {
+        errBox.classList.add('hidden');
+      }
+    }
+
+    function hideAuthOverlay() {
+      const overlay = document.getElementById('authOverlay');
+      overlay.classList.add('hidden');
+      overlay.classList.remove('flex');
+    }
+
+    window.signInWithGoogle = async function() {
+      const btn = document.getElementById('btnGoogleSignIn');
+      const errBox = document.getElementById('authErrorBox');
+      errBox.classList.add('hidden');
+      btn.disabled = true;
+
+      try {
+        await signInWithPopup(auth, googleProvider);
+      } catch (err) {
+        console.error('Google 登入失敗:', err);
+        let msg = '登入未完成，請再試一次。';
+        if (err && err.code === 'auth/popup-blocked') {
+          msg = '瀏覽器封鎖了登入彈出視窗，請允許彈出視窗後再試一次。';
+        } else if (err && err.code === 'auth/unauthorized-domain') {
+          msg = '目前網址尚未加入 Firebase「已授權的網域」，請確認設定後再試。';
+        } else if (err && err.code === 'auth/popup-closed-by-user') {
+          msg = '已取消 Google 登入。';
+        }
+        showAuthOverlay(true, msg);
+      } finally {
+        btn.disabled = false;
+      }
+    };
+
+    window.signOutUser = async function() {
+      if (!confirm('確定要登出 Google 帳號嗎？')) return;
+      if (unsubscribeDb) {
+        unsubscribeDb();
+        unsubscribeDb = null;
+      }
+      hearings = {};
+      renderAll();
+      await signOut(auth);
+      showToast('已安全登出');
+    };
+
+    onAuthStateChanged(auth, async (user) => {
+      const emailBadge = document.getElementById('userEmailBadge');
+
+      if (!user) {
+        if (unsubscribeDb) {
+          unsubscribeDb();
+          unsubscribeDb = null;
+        }
+        if (emailBadge) emailBadge.textContent = '';
+        setSyncStatus('connecting', '等待登入驗證...');
+        showAuthOverlay(true);
+        return;
+      }
+
+      if (user.email !== ALLOWED_EMAIL) {
+        const wrongEmail = user.email || '未知帳號';
+        await signOut(auth);
+        setSyncStatus('error', '未授權帳號');
+        showAuthOverlay(true, `帳號 ${wrongEmail} 無存取權限。請改用 ${ALLOWED_EMAIL} 登入。`);
+        return;
+      }
+
+      // 驗證通過
+      if (emailBadge) {
+        emailBadge.textContent = user.email;
+        emailBadge.classList.remove('hidden');
+      }
+      hideAuthOverlay();
+      connectFirebase();
+    });
 
     function connectFirebase() {
       if (unsubscribeDb) unsubscribeDb();
@@ -702,7 +840,7 @@
         renderAll();
       }, (error) => {
         console.error(error);
-        setSyncStatus('error', '離線模式 (請檢查 Firebase 規則)');
+        setSyncStatus('error', '讀取失敗 (請確認權限規則)');
         const cached = localStorage.getItem(`court_cache_${roomKey}`);
         if (cached) {
           hearings = JSON.parse(cached);
@@ -1145,7 +1283,7 @@
         showToast(`同步完成：新增/更新 ${addedCount} 件，自動排除重複 ${skippedCount} 件`);
       } catch (err) {
         console.error('匯入解析錯誤:', err);
-        showToast(`匯入失敗：${err.message || '請檢查網路連線或 Firebase 資料庫規則'}`);
+        showToast(`匯入失敗：${err.message || '請檢查網路連線或登入狀態'}`);
       } finally {
         if (btn) {
           btn.disabled = false;
@@ -1900,7 +2038,7 @@
         }
       } catch (err) {
         console.error(err);
-        showToast(`儲存失敗：${err.message || '請檢查 Firebase 資料庫規則'}`);
+        showToast(`儲存失敗：${err.message || '請檢查 Firebase 權限規則或登入狀態'}`);
       }
     };
 
@@ -1990,26 +2128,26 @@
     window.saveRoomKey = function() {
       const val = document.getElementById('roomKeyInput').value.trim().replace(/[^a-zA-Z0-9_-]/g, '');
       if (!val) {
-        showToast('請輸入英文或數字組成的通行碼');
+        showToast('請輸入英文或數字組成的空間名稱');
         return;
       }
       roomKey = val;
       localStorage.setItem('court_room_key', roomKey);
       updateShareUrl();
       connectFirebase();
-      showToast('已切換專屬同步空間');
+      showToast('已切換資料空間');
     };
 
     function updateShareUrl() {
       const base = window.location.origin + window.location.pathname;
-      document.getElementById('shareSyncUrl').value = `${base}?key=${encodeURIComponent(roomKey)}`;
+      document.getElementById('shareSyncUrl').value = base;
     }
 
     window.copySyncUrl = function() {
       const input = document.getElementById('shareSyncUrl');
       input.select();
       navigator.clipboard.writeText(input.value);
-      showToast('已複製手機同步連結！傳到 LINE 開啟即可自動同步');
+      showToast('已複製網址！傳到手機開啟並登入 Google 即可同步');
     };
 
     window.openImportModal = () => { openModal('importModal'); setTimeout(() => document.getElementById('pasteInput').focus(), 100); };
@@ -2032,8 +2170,6 @@
       clearTimeout(window._toastTimer);
       window._toastTimer = setTimeout(() => t.classList.add('hidden'), 4000);
     }
-
-    connectFirebase();
   </script>
 </body>
 </html>
