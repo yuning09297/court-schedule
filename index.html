@@ -424,15 +424,43 @@
           </div>
         </div>
 
-        <!-- 時間起訖（庭期與休假可手動調整；新增值班時由系統自動鎖定固定值） -->
+        <!-- 時間起訖（內建 ▲▼ 上下微調鍵 ＋ 點擊數字彈出常用方框） -->
         <div id="timeFieldsWrap" class="grid grid-cols-2 gap-3">
           <div>
             <label class="block text-xs font-bold text-slate-600 mb-1">時間 (起)</label>
-            <input type="time" id="editStartTime" required oninput="syncLeavePresetHighlight()" class="w-full border border-slate-300 rounded-xl px-3 py-2 focus:ring-2 focus:ring-indigo-500 outline-none" />
+            <input type="hidden" id="editStartTime" value="09:30" />
+            <div class="flex items-center justify-center gap-1.5 bg-white border border-slate-300 rounded-xl px-2.5 py-2 shadow-2xs">
+              <div class="flex-1 flex flex-col items-center gap-1">
+                <button type="button" onclick="stepTime('start', 'hour', 1)" title="小時 +1" class="w-full py-0.5 rounded-md hover:bg-indigo-50 text-indigo-600 active:scale-95 transition text-xs leading-none font-black">▲</button>
+                <button type="button" id="btnStartHour" onclick="openTimePicker(event, 'start', 'hour')" class="w-full py-1 rounded-lg bg-slate-50 hover:bg-indigo-100 hover:text-indigo-800 font-mono text-lg font-black text-slate-900 border border-slate-200 transition text-center">09</button>
+                <button type="button" onclick="stepTime('start', 'hour', -1)" title="小時 -1" class="w-full py-0.5 rounded-md hover:bg-indigo-50 text-indigo-600 active:scale-95 transition text-xs leading-none font-black">▼</button>
+              </div>
+              <span class="font-mono font-black text-slate-400 text-xl select-none">:</span>
+              <div class="flex-1 flex flex-col items-center gap-1">
+                <button type="button" onclick="stepTime('start', 'minute', 1)" title="分鐘 +1" class="w-full py-0.5 rounded-md hover:bg-indigo-50 text-indigo-600 active:scale-95 transition text-xs leading-none font-black">▲</button>
+                <button type="button" id="btnStartMinute" onclick="openTimePicker(event, 'start', 'minute')" class="w-full py-1 rounded-lg bg-slate-50 hover:bg-indigo-100 hover:text-indigo-800 font-mono text-lg font-black text-slate-900 border border-slate-200 transition text-center">30</button>
+                <button type="button" onclick="stepTime('start', 'minute', -1)" title="分鐘 -1" class="w-full py-0.5 rounded-md hover:bg-indigo-50 text-indigo-600 active:scale-95 transition text-xs leading-none font-black">▼</button>
+              </div>
+            </div>
+            <div class="text-[11px] text-slate-400 mt-1">按 ▲▼ 微調，或點數字快選</div>
           </div>
           <div>
             <label class="block text-xs font-bold text-slate-600 mb-1">時間 (訖)</label>
-            <input type="time" id="editEndTime" oninput="syncLeavePresetHighlight()" class="w-full border border-slate-300 rounded-xl px-3 py-2 focus:ring-2 focus:ring-indigo-500 outline-none" />
+            <input type="hidden" id="editEndTime" value="" />
+            <div class="flex items-center justify-center gap-1.5 bg-white border border-slate-300 rounded-xl px-2.5 py-2 shadow-2xs relative">
+              <div class="flex-1 flex flex-col items-center gap-1">
+                <button type="button" onclick="stepTime('end', 'hour', 1)" title="小時 +1" class="w-full py-0.5 rounded-md hover:bg-indigo-50 text-indigo-600 active:scale-95 transition text-xs leading-none font-black">▲</button>
+                <button type="button" id="btnEndHour" onclick="openTimePicker(event, 'end', 'hour')" class="w-full py-1 rounded-lg bg-slate-50 hover:bg-indigo-100 hover:text-indigo-800 font-mono text-lg font-black text-slate-400 border border-slate-200 transition text-center">--</button>
+                <button type="button" onclick="stepTime('end', 'hour', -1)" title="小時 -1" class="w-full py-0.5 rounded-md hover:bg-indigo-50 text-indigo-600 active:scale-95 transition text-xs leading-none font-black">▼</button>
+              </div>
+              <span class="font-mono font-black text-slate-400 text-xl select-none">:</span>
+              <div class="flex-1 flex flex-col items-center gap-1">
+                <button type="button" onclick="stepTime('end', 'minute', 1)" title="分鐘 +1" class="w-full py-0.5 rounded-md hover:bg-indigo-50 text-indigo-600 active:scale-95 transition text-xs leading-none font-black">▲</button>
+                <button type="button" id="btnEndMinute" onclick="openTimePicker(event, 'end', 'minute')" class="w-full py-1 rounded-lg bg-slate-50 hover:bg-indigo-100 hover:text-indigo-800 font-mono text-lg font-black text-slate-400 border border-slate-200 transition text-center">--</button>
+                <button type="button" onclick="stepTime('end', 'minute', -1)" title="分鐘 -1" class="w-full py-0.5 rounded-md hover:bg-indigo-50 text-indigo-600 active:scale-95 transition text-xs leading-none font-black">▼</button>
+              </div>
+              <button type="button" id="btnClearEndTime" onclick="clearEndTime()" title="清空結束時間" class="hidden px-1 py-1 text-sm font-black text-slate-400 hover:text-rose-600 hover:bg-rose-50 rounded-md transition">&times;</button>
+            </div>
             <div id="timeQuickAddBtns" class="flex flex-wrap gap-1.5 mt-1.5">
               <button type="button" onclick="addMinutes(15)" class="text-[11px] font-medium px-2 py-0.5 bg-slate-100 hover:bg-slate-200 rounded-md text-slate-700">+15分</button>
               <button type="button" onclick="addMinutes(30)" class="text-[11px] font-medium px-2 py-0.5 bg-slate-100 hover:bg-slate-200 rounded-md text-slate-700">+30分</button>
@@ -488,6 +516,17 @@
           </div>
         </div>
       </form>
+    </div>
+  </div>
+
+  <!-- 自訂浮動「時 (00-23)／分 (00-55 5分鐘間隔)」快速選擇方框 -->
+  <div id="timePickerBackdrop" class="fixed inset-0 z-[70] hidden no-print" onclick="closeTimePicker()">
+    <div id="timePickerPanel" onclick="event.stopPropagation()" class="fixed bg-white rounded-2xl shadow-2xl border border-slate-300 p-3 w-[256px] max-w-[92vw]">
+      <div class="flex items-center justify-between mb-2.5 pb-2 border-b border-slate-200">
+        <span id="timePickerTitle" class="text-xs font-black text-slate-800">選擇小時</span>
+        <button type="button" onclick="closeTimePicker()" class="text-slate-400 hover:text-slate-700 text-base font-black leading-none px-1">&times;</button>
+      </div>
+      <div id="timePickerGrid" class="grid grid-cols-4 gap-1.5"></div>
     </div>
   </div>
 
@@ -596,6 +635,10 @@
     let currentView = window.innerWidth < 640 ? 'list' : 'calendar';
     let unsubscribeDb = null;
 
+    // 自訂時間選擇器狀態
+    let tpTarget = 'start'; // 'start' | 'end'
+    let tpPart = 'hour';    // 'hour' | 'minute'
+
     function getLocalTodayStr() {
       const now = new Date();
       const y = now.getFullYear();
@@ -678,6 +721,188 @@
       );
     }
 
+    // 同步時間顯示按鈕文字與樣式
+    window.syncTimeButtons = function() {
+      const startVal = document.getElementById('editStartTime').value || '';
+      const endVal = document.getElementById('editEndTime').value || '';
+
+      const sParts = startVal.includes(':') ? startVal.split(':') : ['', ''];
+      const eParts = endVal.includes(':') ? endVal.split(':') : ['', ''];
+
+      const btnSH = document.getElementById('btnStartHour');
+      const btnSM = document.getElementById('btnStartMinute');
+      const btnEH = document.getElementById('btnEndHour');
+      const btnEM = document.getElementById('btnEndMinute');
+      const btnClearE = document.getElementById('btnClearEndTime');
+
+      const filledCls = 'w-full py-1 rounded-lg bg-slate-50 hover:bg-indigo-100 hover:text-indigo-800 font-mono text-lg font-black text-slate-900 border border-slate-200 transition text-center';
+      const emptyCls = 'w-full py-1 rounded-lg bg-slate-50 hover:bg-indigo-100 hover:text-indigo-800 font-mono text-lg font-black text-slate-400 border border-slate-200 transition text-center';
+
+      if (btnSH && btnSM) {
+        btnSH.textContent = sParts[0] ? sParts[0].padStart(2, '0') : '--';
+        btnSM.textContent = sParts[1] ? sParts[1].padStart(2, '0') : '--';
+        btnSH.className = sParts[0] ? filledCls : emptyCls;
+        btnSM.className = sParts[1] ? filledCls : emptyCls;
+      }
+
+      if (btnEH && btnEM) {
+        btnEH.textContent = eParts[0] ? eParts[0].padStart(2, '0') : '--';
+        btnEM.textContent = eParts[1] ? eParts[1].padStart(2, '0') : '--';
+        btnEH.className = eParts[0] ? filledCls : emptyCls;
+        btnEM.className = eParts[1] ? filledCls : emptyCls;
+      }
+
+      if (btnClearE) {
+        btnClearE.classList.toggle('hidden', !endVal);
+      }
+    };
+
+    window.setTimeInputValue = function(target, val) {
+      const id = target === 'start' ? 'editStartTime' : 'editEndTime';
+      document.getElementById(id).value = val || '';
+      syncTimeButtons();
+      syncLeavePresetHighlight();
+    };
+
+    // 上下鍵微調時間（上 = +1 遞增，下 = -1 遞減）
+    window.stepTime = function(target, part, delta) {
+      const id = target === 'start' ? 'editStartTime' : 'editEndTime';
+      const curVal = document.getElementById(id).value || '';
+      let h = 9, m = 0;
+
+      if (curVal && curVal.includes(':')) {
+        const parts = curVal.split(':');
+        h = parseInt(parts[0], 10) || 0;
+        m = parseInt(parts[1], 10) || 0;
+      } else if (target === 'end') {
+        const startVal = document.getElementById('editStartTime').value || '09:30';
+        if (startVal.includes(':')) {
+          const sp = startVal.split(':');
+          h = parseInt(sp[0], 10) || 9;
+          m = parseInt(sp[1], 10) || 0;
+        }
+      }
+
+      if (part === 'hour') {
+        h = (h + delta + 24) % 24;
+      } else {
+        m = (m + delta + 60) % 60;
+      }
+
+      setTimeInputValue(target, `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}`);
+    };
+
+    window.clearEndTime = function() {
+      setTimeInputValue('end', '');
+      closeTimePicker();
+    };
+
+    window.openTimePicker = function(event, target, part) {
+      if (event) event.stopPropagation();
+      tpTarget = target;
+      tpPart = part;
+
+      renderTimePickerGrid();
+
+      const backdrop = document.getElementById('timePickerBackdrop');
+      const panel = document.getElementById('timePickerPanel');
+      backdrop.classList.remove('hidden');
+
+      const anchor = event ? event.currentTarget : null;
+      if (anchor) {
+        const rect = anchor.getBoundingClientRect();
+        const panelW = 256;
+        const panelH = part === 'hour' ? 300 : 185;
+        let left = rect.left + (rect.width / 2) - (panelW / 2);
+        let top = rect.bottom + 8;
+
+        if (left + panelW > window.innerWidth - 12) {
+          left = window.innerWidth - panelW - 12;
+        }
+        if (left < 12) left = 12;
+
+        if (top + panelH > window.innerHeight - 12) {
+          top = Math.max(12, rect.top - panelH - 8);
+        }
+
+        panel.style.left = `${left}px`;
+        panel.style.top = `${top}px`;
+      } else {
+        panel.style.left = `${Math.max(12, (window.innerWidth - 256) / 2)}px`;
+        panel.style.top = `${Math.max(12, (window.innerHeight - 260) / 2)}px`;
+      }
+    };
+
+    window.closeTimePicker = function() {
+      const backdrop = document.getElementById('timePickerBackdrop');
+      if (backdrop) backdrop.classList.add('hidden');
+    };
+
+    function renderTimePickerGrid() {
+      const titleEl = document.getElementById('timePickerTitle');
+      const gridEl = document.getElementById('timePickerGrid');
+
+      const inputId = tpTarget === 'start' ? 'editStartTime' : 'editEndTime';
+      const curVal = document.getElementById(inputId).value || '';
+      const curParts = curVal.includes(':') ? curVal.split(':') : ['', ''];
+      const selectedHour = curParts[0] ? curParts[0].padStart(2, '0') : '';
+      const selectedMinute = curParts[1] ? curParts[1].padStart(2, '0') : '';
+
+      const targetLabel = tpTarget === 'start' ? '開始' : '結束';
+      gridEl.innerHTML = '';
+      gridEl.className = 'grid grid-cols-4 gap-1.5';
+
+      if (tpPart === 'hour') {
+        titleEl.textContent = `選擇${targetLabel}「時」`;
+        for (let h = 0; h < 24; h++) {
+          const val = String(h).padStart(2, '0');
+          const isSelected = val === selectedHour;
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.textContent = val;
+          btn.onclick = () => pickTimeNumber(val);
+          btn.className = isSelected
+            ? 'py-2 rounded-lg font-mono text-sm font-black bg-indigo-600 text-white shadow-xs transition'
+            : 'py-2 rounded-lg font-mono text-sm font-bold bg-slate-50 hover:bg-indigo-100 hover:text-indigo-800 text-slate-800 border border-slate-200 transition';
+          gridEl.appendChild(btn);
+        }
+      } else {
+        titleEl.textContent = `選擇${targetLabel}「分」`;
+        for (let m = 0; m < 60; m += 5) {
+          const val = String(m).padStart(2, '0');
+          const isSelected = val === selectedMinute;
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.textContent = val;
+          btn.onclick = () => pickTimeNumber(val);
+          btn.className = isSelected
+            ? 'py-2 rounded-lg font-mono text-sm font-black bg-indigo-600 text-white shadow-xs transition'
+            : 'py-2 rounded-lg font-mono text-sm font-bold bg-slate-50 hover:bg-indigo-100 hover:text-indigo-800 text-slate-800 border border-slate-200 transition';
+          gridEl.appendChild(btn);
+        }
+      }
+    }
+
+    function pickTimeNumber(valStr) {
+      const inputId = tpTarget === 'start' ? 'editStartTime' : 'editEndTime';
+      const curVal = document.getElementById(inputId).value || '';
+      const curParts = curVal.includes(':') ? curVal.split(':') : ['', ''];
+
+      let h = curParts[0] ? curParts[0].padStart(2, '0') : '09';
+      let m = curParts[1] ? curParts[1].padStart(2, '0') : '00';
+
+      if (tpPart === 'hour') {
+        h = valStr;
+      } else {
+        m = valStr;
+      }
+
+      document.getElementById(inputId).value = `${h}:${m}`;
+      syncTimeButtons();
+      syncLeavePresetHighlight();
+      closeTimePicker();
+    }
+
     // 判斷是否為下午（12:00 及以後）
     function isAfternoon(startTime = '') {
       const parts = String(startTime || '').split(':');
@@ -695,7 +920,6 @@
 
     // 卡片分色樣式（全部套用「斜向漸層反光質感」，各類型色系完全不重複）
     function getCaseStyle(item) {
-      // 1. 值班色系：內勤 -> 青碧/湖水藍綠漸層 (Teal)；外勤一/二 -> 深靛藍/寶藍漸層 (Indigo)
       if (item && item.entryType === 'duty') {
         const dutyName = String(item.dutyType || '');
         if (dutyName === '內勤') {
@@ -718,7 +942,6 @@
         };
       }
 
-      // 2. 休假色系：書記官 -> 可可大地棕；檢察官 -> 琥珀金橘
       if (item && item.entryType === 'leave') {
         const displayPerson = formatLeavePersonName(item.leavePerson);
         const isClerk = displayPerson === '書記官';
@@ -745,7 +968,6 @@
       const safeNo = String((item && item.caseNo) || '');
       const safeCause = String((item && item.cause) || '');
 
-      // 3. 醫療案件（案號含「醫」或案由含「醫療」）-> 翠綠漸層
       if (safeNo.includes('醫') || safeCause.includes('醫療')) {
         return {
           category: '醫',
@@ -756,7 +978,6 @@
         };
       }
 
-      // 4. 特殊案件（選偵/專字/相字/重大）-> 玫瑰紅漸層
       if (safeNo.includes('選') || safeNo.includes('專') || safeNo.includes('相') || safeNo.includes('重大')) {
         return {
           category: '選',
@@ -767,7 +988,6 @@
         };
       }
 
-      // 5. 他字案 -> 淺天藍漸層
       if (safeNo.includes('他')) {
         return {
           category: '他',
@@ -778,7 +998,6 @@
         };
       }
 
-      // 6. 偵字案（偵、調偵、偵續、偵緝等）-> 薰衣草紫漸層
       return {
         category: '偵',
         cardStyle: 'bg-gradient-to-br from-purple-50 via-purple-100/75 to-purple-200/75 hover:from-purple-100 hover:to-purple-200/90 border-purple-400/80 border-l-purple-600',
@@ -947,9 +1166,6 @@
       const monthPrefix = `${currentYear}-${String(currentMonth + 1).padStart(2, '0')}`;
       const monthAll = allList.filter(h => h.date && h.date.startsWith(monthPrefix));
 
-      // 統計僅計算「一般庭期案件」，不包含休假與值班
-      // 只要案號包含「偵」字（含選偵、調偵、偵續、偵緝、偵緝續、醫偵等）-> 偵字案
-      // 只要案號包含「他」字（含醫他、聲他等）-> 他字案
       const monthHearingsOnly = monthAll.filter(h => !h.entryType || h.entryType === 'hearing');
       const zhenCount = monthHearingsOnly.filter(h => String(h.caseNo || '').includes('偵')).length;
       const taCount = monthHearingsOnly.filter(h => String(h.caseNo || '').includes('他')).length;
@@ -1094,7 +1310,6 @@
           const isWeekend = col >= 5;
           const holidayName = TW_NATIONAL_HOLIDAYS[dateStr] || '';
           const dayItems = byDate[dateStr] || [];
-          // 每日右上角件數僅計算一般庭期案件（不含休假與值班）
           const dayHearingCount = dayItems.filter(item => !item.entryType || item.entryType === 'hearing').length;
 
           let cellBgClass = 'bg-[#fafaf9] hover:bg-[#f5f5f4]';
@@ -1270,7 +1485,6 @@
       }
     }
 
-    // 選擇值班類別（內勤 / 外勤一 / 外勤二）並即時預覽排程
     window.selectDutyType = function(val) {
       document.getElementById('editDutyType').value = val;
       const btnInner = document.getElementById('btnDutyInner');
@@ -1302,11 +1516,11 @@
 
       if (!isEditingExisting) {
         if (dutyType === '內勤') {
-          document.getElementById('editStartTime').value = '00:00';
-          document.getElementById('editEndTime').value = '23:59';
+          setTimeInputValue('start', '00:00');
+          setTimeInputValue('end', '23:59');
         } else {
-          document.getElementById('editStartTime').value = '00:00';
-          document.getElementById('editEndTime').value = '17:30';
+          setTimeInputValue('start', '00:00');
+          setTimeInputValue('end', '17:30');
         }
       }
 
@@ -1337,7 +1551,6 @@
       updateDutyPreview();
     };
 
-    // 選擇休假對象並切換按鈕視覺色系（書記官可可棕 / 檢察官金橘）
     window.selectLeavePerson = function(val) {
       document.getElementById('editLeavePerson').value = val;
       const btnClerk = document.getElementById('btnPersonClerk');
@@ -1359,7 +1572,6 @@
       document.getElementById('fieldCustomLeavePersonWrap').classList.toggle('hidden', val !== 'CUSTOM');
     };
 
-    // 計算連續休假日期清單
     function getLeaveTargetDates() {
       const startStr = document.getElementById('editDate').value;
       const endStr = document.getElementById('editEndDate').value;
@@ -1401,7 +1613,6 @@
       }
     };
 
-    // 切換 一般庭期 / 休假 / 值班 表單介面
     window.switchEntryType = function(type) {
       document.getElementById('editEntryType').value = type;
       const isHearing = type === 'hearing';
@@ -1456,9 +1667,9 @@
       } else {
         document.getElementById('editNoteLabel').textContent = '開庭重點筆記 (會同步顯示於月曆卡片與手機)';
       }
+      closeTimePicker();
     };
 
-    // 同步快速帶入休假時段按鈕的深黑底白字高亮狀態
     window.syncLeavePresetHighlight = function() {
       const start = document.getElementById('editStartTime').value;
       const end = document.getElementById('editEndTime').value;
@@ -1477,10 +1688,9 @@
     };
 
     window.setLeavePreset = function(start, end, label) {
-      document.getElementById('editStartTime').value = start;
-      document.getElementById('editEndTime').value = end;
+      setTimeInputValue('start', start);
+      setTimeInputValue('end', end);
       document.getElementById('editLeaveType').value = label;
-      syncLeavePresetHighlight();
     };
 
     window.openEditModal = function(id = null, presetDate = null) {
@@ -1493,8 +1703,8 @@
         const h = hearings[id];
         const eType = h.entryType || 'hearing';
         document.getElementById('editDate').value = h.date || '';
-        document.getElementById('editStartTime').value = h.startTime || '';
-        document.getElementById('editEndTime').value = h.endTime || '';
+        setTimeInputValue('start', h.startTime || '');
+        setTimeInputValue('end', h.endTime || '');
         document.getElementById('editNote').value = h.note || '';
 
         if (eType === 'duty') {
@@ -1527,7 +1737,8 @@
         const defaultDate = presetDate || getLocalTodayStr();
         document.getElementById('editDate').value = defaultDate;
         document.getElementById('editEndDate').value = '';
-        document.getElementById('editStartTime').value = '09:30';
+        setTimeInputValue('start', '09:30');
+        setTimeInputValue('end', '');
         const sample = Object.values(hearings || {}).find(x => x && (!x.entryType || x.entryType === 'hearing'));
         if (sample) {
           document.getElementById('editProsecutor').value = sample.prosecutor || '';
@@ -1547,6 +1758,11 @@
       try {
         const existingId = document.getElementById('editId').value;
         const entryType = document.getElementById('editEntryType').value;
+
+        if (!document.getElementById('editStartTime').value && entryType !== 'duty') {
+          showToast('請先點選開始時間（時／分）');
+          return;
+        }
 
         if (entryType === 'duty') {
           const dutyType = document.getElementById('editDutyType').value || '內勤';
@@ -1726,13 +1942,12 @@
 
     window.addMinutes = function(mins) {
       const startVal = document.getElementById('editStartTime').value;
-      if (!startVal) return;
+      if (!startVal || !startVal.includes(':')) return;
       const [h, m] = startVal.split(':').map(Number);
       const total = h * 60 + m + mins;
       const nh = String(Math.floor(total / 60) % 24).padStart(2, '0');
       const nm = String(total % 60).padStart(2, '0');
-      document.getElementById('editEndTime').value = `${nh}:${nm}`;
-      syncLeavePresetHighlight();
+      setTimeInputValue('end', `${nh}:${nm}`);
     };
 
     window.changeMonth = function(delta) {
@@ -1799,7 +2014,12 @@
 
     window.openImportModal = () => { openModal('importModal'); setTimeout(() => document.getElementById('pasteInput').focus(), 100); };
     window.openModal = (id) => { const el = document.getElementById(id); el.classList.remove('hidden'); el.classList.add('flex'); };
-    window.closeModal = (id) => { const el = document.getElementById(id); el.classList.add('hidden'); el.classList.remove('flex'); };
+    window.closeModal = (id) => {
+      if (id === 'editModal') closeTimePicker();
+      const el = document.getElementById(id);
+      el.classList.add('hidden');
+      el.classList.remove('flex');
+    };
 
     function escapeHtml(str) {
       return String(str || '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
