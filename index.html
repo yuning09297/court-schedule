@@ -4,6 +4,14 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>庭期管理系統📜</title>
+  <meta name="theme-color" content="#0f172a" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="庭期表" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
+  <link rel="apple-touch-icon" href="./icon-192.png" />
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap');
@@ -152,10 +160,8 @@
   <!-- Google 登入驗證遮罩（未登入或非授權帳號時鎖定畫面） -->
   <div id="authOverlay" class="fixed inset-0 z-[100] bg-gradient-to-br from-slate-900 via-slate-800 to-indigo-950 flex items-center justify-center p-4 no-print">
     <div class="bg-white rounded-3xl max-w-sm w-full shadow-2xl p-7 text-center space-y-5 border border-slate-200">
-      <div class="w-16 h-16 mx-auto rounded-2xl bg-indigo-600 flex items-center justify-center shadow-lg">
-        <svg class="w-9 h-9 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M3 6l3 1m0 0l-3 9a5.002 5.002 0 006.001 0M6 7l3 9M6 7l6-2m6 2l3-1m-3 1l-3 9a5.002 5.002 0 006.001 0M18 7l3 9m-3-9l-6-2m0-2v2m0 16V5m0 16H9m3 0h3"/>
-        </svg>
+      <div class="w-16 h-16 mx-auto rounded-2xl overflow-hidden shadow-lg border border-amber-400/50 bg-[#0f172a]">
+        <img src="./icon-192.png" alt="庭期管理系統" class="w-full h-full object-cover" onerror="this.style.display='none'" />
       </div>
       <div>
         <h1 class="text-xl font-black text-slate-900 tracking-wide">庭期管理系統📜</h1>
@@ -184,10 +190,8 @@
   <header class="bg-gradient-to-r from-[#0f172a] via-[#1e293b] to-[#0f172a] text-white shadow-md no-print">
     <div class="max-w-[1600px] mx-auto px-3 sm:px-5 py-2.5 sm:py-3 flex flex-wrap items-center justify-between gap-2.5">
       <div class="flex items-center gap-2.5 sm:gap-3">
-        <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-indigo-600 flex items-center justify-center shadow-inner border border-indigo-400/30">
-          <svg class="w-5 h-5 sm:w-6 sm:h-6 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M3 6l3 1m0 0l-3 9a5.002 5.002 0 006.001 0M6 7l3 9M6 7l6-2m6 2l3-1m-3 1l-3 9a5.002 5.002 0 006.001 0M18 7l3 9m-3-9l-6-2m0-2v2m0 16V5m0 16H9m3 0h3"/>
-          </svg>
+        <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-[#0f172a] flex items-center justify-center shadow-inner border border-amber-400/50 overflow-hidden shrink-0">
+          <img src="./icon-192.png" alt="天秤" class="w-full h-full object-cover" onerror="this.style.display='none'" />
         </div>
         <div>
           <h1 class="text-base sm:text-lg font-bold tracking-wide">庭期管理系統📜</h1>
@@ -198,7 +202,7 @@
         </div>
       </div>
 
-      <!-- 工具列按鈕 -->
+      <!-- 工具列按鈕（「清空」已移除並改為「💾 備份」） -->
       <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
         <button onclick="openImportModal()" class="bg-indigo-600 hover:bg-indigo-500 active:bg-indigo-700 text-white text-xs sm:text-sm font-bold px-2.5 sm:px-3.5 py-1.5 sm:py-2 rounded-lg shadow transition flex items-center gap-1">
           <span>📋 <span class="hidden sm:inline">貼上系統資料</span><span class="sm:hidden">匯入</span></span>
@@ -206,11 +210,11 @@
         <button onclick="openEditModal()" class="bg-sky-600 hover:bg-sky-500 text-white text-xs sm:text-sm font-bold px-2.5 sm:px-3.5 py-1.5 sm:py-2 rounded-lg shadow transition flex items-center gap-1">
           <span>＋ <span class="hidden sm:inline">新增庭期／休假／值班</span><span class="sm:hidden">新增</span></span>
         </button>
+        <button onclick="openBackupModal()" class="bg-amber-600 hover:bg-amber-500 active:bg-amber-700 text-white text-xs sm:text-sm font-bold px-2.5 sm:px-3.5 py-1.5 sm:py-2 rounded-lg shadow transition flex items-center gap-1">
+          <span>💾 <span class="hidden sm:inline">備份</span><span class="sm:hidden">備份</span></span>
+        </button>
         <button onclick="window.print()" class="bg-slate-700 hover:bg-slate-600 text-white text-xs sm:text-sm font-bold px-2.5 sm:px-3.5 py-1.5 sm:py-2 rounded-lg border border-slate-500 transition flex items-center gap-1">
           <span>🖨 <span class="hidden sm:inline">列印</span></span>
-        </button>
-        <button onclick="clearAllHearings()" class="bg-slate-800 hover:bg-rose-900/80 text-slate-300 hover:text-rose-200 text-xs sm:text-sm font-medium px-2.5 sm:px-3 py-1.5 sm:py-2 rounded-lg border border-slate-700 transition">
-          <span>🗑 <span class="hidden sm:inline">清空</span></span>
         </button>
         <button onclick="signOutUser()" title="登出 Google 帳號" class="bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs sm:text-sm font-bold px-2.5 sm:px-3 py-1.5 sm:py-2 rounded-lg border border-slate-600 transition">
           <span>🚪 <span class="hidden sm:inline">登出</span></span>
@@ -320,7 +324,7 @@
       </button>
     </div>
 
-    <!-- 月曆視圖（電腦版：完整卡片；手機版：清爽高對比膠囊標籤＋點擊彈出當日詳情） -->
+    <!-- 月曆視圖 -->
     <div id="calendarView" class="bg-white shadow-sm rounded-xl sm:rounded-none overflow-hidden">
       <table class="cal-table">
         <thead>
@@ -344,6 +348,81 @@
     <!-- 清單視圖 -->
     <div id="listView" class="hidden space-y-3 mt-2"></div>
   </main>
+
+  <!-- 💾 備份與還原視窗（含最近 10 份自動快照 + 隱藏雙重防呆清空） -->
+  <div id="backupModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-[65] hidden items-center justify-center p-3 no-print" onclick="closeModal('backupModal')">
+    <div onclick="event.stopPropagation()" class="bg-white rounded-2xl max-w-xl w-full shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
+      <div class="px-5 py-4 bg-slate-900 text-white flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <span class="text-lg">💾</span>
+          <h2 class="font-bold text-base">資料備份與還原中心</h2>
+        </div>
+        <button type="button" onclick="closeModal('backupModal')" class="text-slate-400 hover:text-white text-xl leading-none">&times;</button>
+      </div>
+
+      <div class="p-5 overflow-y-auto space-y-5 text-sm">
+        <!-- 1. 手動下載 / 匯入 JSON 備份檔 -->
+        <div class="bg-indigo-50/70 border border-indigo-200 rounded-2xl p-4 space-y-3">
+          <div>
+            <div class="font-black text-slate-900 text-sm">手動備份檔（.json）</div>
+            <div class="text-xs text-slate-600 mt-0.5">
+              目前雲端共有 <strong id="backupCurrentCount" class="text-indigo-700">0</strong> 筆資料（含庭期、休假與值班）。建議定期下載保存一份到手機或電腦。
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-2.5">
+            <button type="button" onclick="downloadBackupJson()" class="bg-indigo-600 hover:bg-indigo-500 active:bg-indigo-700 text-white font-bold text-xs sm:text-sm py-2.5 px-3 rounded-xl shadow transition flex items-center justify-center gap-1.5">
+              <span>⬇ 下載備份檔</span>
+            </button>
+            <label class="cursor-pointer bg-white hover:bg-slate-50 active:bg-slate-100 text-slate-800 border-2 border-slate-300 font-bold text-xs sm:text-sm py-2.5 px-3 rounded-xl shadow-2xs transition flex items-center justify-center gap-1.5">
+              <span>⬆ 匯入還原</span>
+              <input type="file" id="importBackupFileInput" accept=".json,application/json" onchange="handleImportBackupFile(event)" class="hidden" />
+            </label>
+          </div>
+        </div>
+
+        <!-- 2. 自動備份快照（保留最近 10 份） -->
+        <div class="space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <div class="font-black text-slate-900 text-sm">自動備份快照（最近 10 份）</div>
+              <div class="text-[11px] text-slate-500">每次開啟同步、修改、刪除、匯入或清空前會自動留存於此裝置</div>
+            </div>
+            <span id="snapshotCountBadge" class="text-xs font-black px-2 py-0.5 rounded-full bg-amber-100 text-amber-900 border border-amber-300 shrink-0">0 / 10</span>
+          </div>
+          <div id="autoBackupList" class="space-y-2 max-h-[240px] overflow-y-auto pr-0.5"></div>
+        </div>
+
+        <!-- 3. 進階管理選項（預設隱藏折疊 + 輸入「清空」雙重防呆） -->
+        <div class="pt-3 border-t border-slate-200">
+          <details id="advancedClearDetails" class="group rounded-2xl border border-slate-200 bg-slate-50 overflow-hidden">
+            <summary class="cursor-pointer select-none px-4 py-3 text-xs font-bold text-slate-600 hover:text-slate-900 flex items-center justify-between">
+              <span>⚙️ 進階管理選項（預設隱藏）</span>
+              <span class="text-slate-400 group-open:rotate-180 transition-transform">▼</span>
+            </summary>
+            <div class="px-4 pb-4 pt-2 border-t border-slate-200 bg-rose-50/70 space-y-3">
+              <div class="text-xs text-rose-800 font-medium leading-relaxed">
+                ⚠️ <strong>危險操作：清空所有雲端資料</strong><br>
+                執行後將同步清空手機與電腦上所有庭期、休假與值班紀錄。系統會在清空前自動為您保存一份「<strong>清空前自動備份</strong>」。
+              </div>
+              <div class="space-y-2">
+                <label for="confirmClearInput" class="block text-xs font-bold text-rose-900">
+                  請手動輸入 <code class="bg-white border border-rose-300 text-rose-700 px-1.5 py-0.5 rounded font-black">清空</code> 兩個字以啟用按鈕：
+                </label>
+                <input type="text" id="confirmClearInput" oninput="updateClearConfirmButton()" placeholder="請輸入：清空" autocomplete="off" class="w-full bg-white border border-rose-300 rounded-xl px-3 py-2 text-sm font-bold text-rose-900 focus:ring-2 focus:ring-rose-500 outline-none" />
+                <button type="button" id="btnConfirmClearAll" disabled onclick="executeSafeClearAll()" class="w-full py-2.5 rounded-xl text-xs sm:text-sm font-black transition bg-slate-300 text-slate-500 cursor-not-allowed">
+                  🗑 確認清空所有資料
+                </button>
+              </div>
+            </div>
+          </details>
+        </div>
+      </div>
+
+      <div class="px-5 py-3 bg-slate-50 border-t border-slate-200 flex justify-end">
+        <button type="button" onclick="closeModal('backupModal')" class="px-4 py-2 text-sm font-bold text-slate-700 hover:bg-slate-200 rounded-xl transition">關閉</button>
+      </div>
+    </div>
+  </div>
 
   <!-- 手機版專用：點擊日期後的「當日詳細行程」彈窗 -->
   <div id="dayDetailModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 hidden items-end sm:items-center justify-center p-0 sm:p-3 no-print" onclick="closeModal('dayDetailModal')">
@@ -601,6 +680,17 @@
   <!-- Toast 提示訊息 -->
   <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 bg-slate-900 text-white text-xs sm:text-sm px-4 py-2.5 rounded-full shadow-xl z-50 hidden transition-opacity no-print"></div>
 
+  <!-- PWA Service Worker 註冊 -->
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch((err) => {
+          console.log('SW registration skipped:', err);
+        });
+      });
+    }
+  </script>
+
   <!-- Firebase SDK (含 Google Auth 驗證) -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
@@ -608,6 +698,7 @@
     import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
 
     const ALLOWED_EMAIL = "yuning0929@gmail.com";
+    const MAX_AUTO_BACKUPS = 10;
 
     const firebaseConfig = {
       apiKey: "AIzaSyDczhzbLPqihr4f5ZduyRcxnwLdzcGz3Zo",
@@ -681,6 +772,7 @@
     let lastFilteredByDate = {};
     let activeDayDetailDate = null;
     let unsubscribeDb = null;
+    let hasSavedInitialSnapshot = false;
 
     // 自訂時間選擇器狀態
     let tpTarget = 'start';
@@ -709,6 +801,16 @@
       const parts = isoDateStr.split('-');
       if (parts.length !== 3) return isoDateStr;
       return `${Number(parts[1])}/${Number(parts[2])}`;
+    }
+
+    function formatDateTimeStamp(date = new Date()) {
+      const y = date.getFullYear();
+      const m = String(date.getMonth() + 1).padStart(2, '0');
+      const d = String(date.getDate()).padStart(2, '0');
+      const hh = String(date.getHours()).padStart(2, '0');
+      const mm = String(date.getMinutes()).padStart(2, '0');
+      const ss = String(date.getSeconds()).padStart(2, '0');
+      return `${y}/${m}/${d} ${hh}:${mm}:${ss}`;
     }
 
     function getShortHolidayName(name) {
@@ -750,7 +852,237 @@
       localStorage.setItem('court_room_key', roomKey);
     }
 
-    // 登入驗證控制
+    // ==================== 自動備份快照（免改 Firebase 規則，保留最近 10 份） ====================
+    function getAutoBackupStorageKey() {
+      return `court_auto_backups_${roomKey}`;
+    }
+
+    function loadAutoBackups() {
+      try {
+        const raw = localStorage.getItem(getAutoBackupStorageKey());
+        const arr = raw ? JSON.parse(raw) : [];
+        return Array.isArray(arr) ? arr : [];
+      } catch (e) {
+        console.error('讀取自動備份失敗:', e);
+        return [];
+      }
+    }
+
+    function saveAutoBackupSnapshot(reason = '自動備份', force = false) {
+      try {
+        const dataObj = (hearings && typeof hearings === 'object') ? hearings : {};
+        const count = Object.keys(dataObj).length;
+        // 避免在沒有資料時寫入無意義的空快照（除非強制）
+        if (count === 0 && !force) return;
+
+        const dataJson = JSON.stringify(dataObj);
+        const backups = loadAutoBackups();
+
+        // 非強制情況下，若與最新一份快照內容完全相同，不重複洗版
+        if (!force && backups.length > 0 && backups[0].dataJson === dataJson) {
+          return;
+        }
+
+        const newSnap = {
+          id: 'bak_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+          timestamp: formatDateTimeStamp(new Date()),
+          reason,
+          count,
+          dataJson
+        };
+
+        backups.unshift(newSnap);
+        const trimmed = backups.slice(0, MAX_AUTO_BACKUPS);
+        localStorage.setItem(getAutoBackupStorageKey(), JSON.stringify(trimmed));
+      } catch (e) {
+        console.error('儲存自動備份失敗:', e);
+      }
+    }
+
+    window.openBackupModal = function() {
+      const count = Object.keys(hearings || {}).length;
+      document.getElementById('backupCurrentCount').textContent = count;
+
+      // 每次開啟時重置「進階管理選項」為預設折疊且清空確認文字
+      const details = document.getElementById('advancedClearDetails');
+      if (details) details.open = false;
+      const clearInput = document.getElementById('confirmClearInput');
+      if (clearInput) clearInput.value = '';
+      updateClearConfirmButton();
+
+      renderAutoBackupList();
+      openModal('backupModal');
+    };
+
+    function renderAutoBackupList() {
+      const listEl = document.getElementById('autoBackupList');
+      const badgeEl = document.getElementById('snapshotCountBadge');
+      const backups = loadAutoBackups();
+
+      if (badgeEl) badgeEl.textContent = `${backups.length} / ${MAX_AUTO_BACKUPS}`;
+      if (!listEl) return;
+
+      if (backups.length === 0) {
+        listEl.innerHTML = `
+          <div class="text-center py-6 bg-slate-50 border border-dashed border-slate-300 rounded-xl text-xs text-slate-500">
+            目前尚無自動備份快照，系統將於同步、修改或刪除資料前自動建立
+          </div>
+        `;
+        return;
+      }
+
+      listEl.innerHTML = '';
+      backups.forEach((snap, idx) => {
+        const isClearBackup = String(snap.reason || '').includes('清空前');
+        const row = document.createElement('div');
+        row.className = `flex items-center justify-between gap-2.5 p-3 rounded-xl border ${isClearBackup ? 'bg-amber-50 border-amber-300' : 'bg-white border-slate-200'} shadow-2xs`;
+        row.innerHTML = `
+          <div class="min-w-0 flex-1">
+            <div class="flex items-center flex-wrap gap-1.5">
+              <span class="font-mono text-xs font-black text-slate-800">${escapeHtml(snap.timestamp)}</span>
+              ${idx === 0 ? '<span class="text-[10px] font-black px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-800 border border-emerald-300">最新</span>' : ''}
+              <span class="text-[11px] font-bold px-1.5 py-0.5 rounded ${isClearBackup ? 'bg-amber-200 text-amber-950' : 'bg-slate-100 text-slate-700'}">${escapeHtml(snap.reason || '自動備份')}</span>
+            </div>
+            <div class="text-xs text-slate-500 mt-0.5 font-medium">
+              共 <strong class="text-slate-800">${Number(snap.count || 0)}</strong> 筆紀錄
+            </div>
+          </div>
+          <button type="button" onclick="restoreAutoBackup('${escapeHtml(snap.id)}')" class="shrink-0 bg-amber-600 hover:bg-amber-500 active:bg-amber-700 text-white text-xs font-bold px-3 py-1.5 rounded-lg shadow-2xs transition">
+            還原
+          </button>
+        `;
+        listEl.appendChild(row);
+      });
+    }
+
+    window.restoreAutoBackup = async function(snapId) {
+      const backups = loadAutoBackups();
+      const target = backups.find(b => b.id === snapId);
+      if (!target) {
+        showToast('找不到該筆備份快照');
+        return;
+      }
+
+      if (!confirm(`確定要還原至以下備份嗎？\n時間：${target.timestamp}\n原因：${target.reason}\n筆數：${target.count} 筆\n\n（還原前系統會先自動備份目前狀態，並即時同步回雲端）`)) {
+        return;
+      }
+
+      try {
+        const restoredData = JSON.parse(target.dataJson || '{}');
+        saveAutoBackupSnapshot('還原前自動備份');
+        await set(ref(db, `schedules/${roomKey}`), restoredData);
+        document.getElementById('backupCurrentCount').textContent = Object.keys(restoredData || {}).length;
+        renderAutoBackupList();
+        showToast(`已成功還原 ${target.count} 筆資料並同步回雲端`);
+      } catch (err) {
+        console.error('還原失敗:', err);
+        showToast(`還原失敗：${err.message || '請檢查網路連線'}`);
+      }
+    };
+
+    window.downloadBackupJson = function() {
+      try {
+        const dataObj = (hearings && typeof hearings === 'object') ? hearings : {};
+        const count = Object.keys(dataObj).length;
+        const payload = {
+          app: '庭期管理系統',
+          version: 1,
+          exportedAt: new Date().toISOString(),
+          count,
+          hearings: dataObj
+        };
+        const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const now = new Date();
+        const fileDate = `${now.getFullYear()}${String(now.getMonth() + 1).padStart(2, '0')}${String(now.getDate()).padStart(2, '0')}_${String(now.getHours()).padStart(2, '0')}${String(now.getMinutes()).padStart(2, '0')}`;
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `court-schedule-backup-${fileDate}.json`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast(`已下載備份檔（共 ${count} 筆）`);
+      } catch (err) {
+        console.error('下載備份檔失敗:', err);
+        showToast('下載備份檔失敗');
+      }
+    };
+
+    window.handleImportBackupFile = function(event) {
+      const file = event.target.files && event.target.files[0];
+      event.target.value = '';
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = async (e) => {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          const importedHearings = (parsed && typeof parsed === 'object' && parsed.hearings && typeof parsed.hearings === 'object')
+            ? parsed.hearings
+            : (parsed && typeof parsed === 'object' ? parsed : null);
+
+          if (!importedHearings || Array.isArray(importedHearings)) {
+            showToast('備份檔格式不正確，請選擇本系統下載的 .json 檔案');
+            return;
+          }
+
+          const count = Object.keys(importedHearings).length;
+          if (!confirm(`偵測到備份檔內共有 ${count} 筆資料。\n確定要匯入並覆蓋目前雲端資料嗎？\n（匯入前系統會自動保存一份目前狀態的快照）`)) {
+            return;
+          }
+
+          saveAutoBackupSnapshot('匯入備份檔前自動備份');
+          await set(ref(db, `schedules/${roomKey}`), importedHearings);
+          document.getElementById('backupCurrentCount').textContent = count;
+          renderAutoBackupList();
+          showToast(`已匯入並還原 ${count} 筆資料至雲端`);
+        } catch (err) {
+          console.error('匯入備份檔錯誤:', err);
+          showToast('讀取失敗：檔案不是有效的 JSON 備份檔');
+        }
+      };
+      reader.readAsText(file, 'utf-8');
+    };
+
+    window.updateClearConfirmButton = function() {
+      const input = document.getElementById('confirmClearInput');
+      const btn = document.getElementById('btnConfirmClearAll');
+      if (!input || !btn) return;
+      const matched = input.value.trim() === '清空';
+      btn.disabled = !matched;
+      btn.className = matched
+        ? 'w-full py-2.5 rounded-xl text-xs sm:text-sm font-black transition bg-rose-600 hover:bg-rose-500 active:bg-rose-700 text-white shadow cursor-pointer'
+        : 'w-full py-2.5 rounded-xl text-xs sm:text-sm font-black transition bg-slate-300 text-slate-500 cursor-not-allowed';
+    };
+
+    window.executeSafeClearAll = async function() {
+      const input = document.getElementById('confirmClearInput');
+      if (!input || input.value.trim() !== '清空') {
+        showToast('請先手動輸入「清空」兩個字');
+        return;
+      }
+      if (!hearings || Object.keys(hearings).length === 0) {
+        showToast('目前沒有可清空的資料');
+        return;
+      }
+      try {
+        // 雙重防呆：清空前強制自動存一份「清空前自動備份」
+        saveAutoBackupSnapshot('清空前自動備份', true);
+        await remove(ref(db, `schedules/${roomKey}`));
+        input.value = '';
+        updateClearConfirmButton();
+        document.getElementById('advancedClearDetails').open = false;
+        document.getElementById('backupCurrentCount').textContent = '0';
+        renderAutoBackupList();
+        showToast('已清空所有雲端資料，並已自動留存「清空前自動備份」');
+      } catch (err) {
+        console.error(err);
+        showToast(`清空失敗：${err.message || '請檢查網路連線'}`);
+      }
+    };
+
+    // ==================== Google 登入驗證控制 ====================
     function showAuthOverlay(showLoginBtn, errorMessage = '') {
       const overlay = document.getElementById('authOverlay');
       const loadingMsg = document.getElementById('authLoadingMsg');
@@ -806,6 +1138,7 @@
         unsubscribeDb();
         unsubscribeDb = null;
       }
+      hasSavedInitialSnapshot = false;
       hearings = {};
       renderAll();
       await signOut(auth);
@@ -818,6 +1151,7 @@
           unsubscribeDb();
           unsubscribeDb = null;
         }
+        hasSavedInitialSnapshot = false;
         setSyncStatus('connecting', '等待登入驗證...');
         showAuthOverlay(true);
         return;
@@ -842,6 +1176,13 @@
       unsubscribeDb = onValue(dbRef, (snapshot) => {
         hearings = snapshot.val() || {};
         localStorage.setItem(`court_cache_${roomKey}`, JSON.stringify(hearings));
+
+        // 每次開啟行事曆首次同步雲端資料時，自動建立一份快照
+        if (!hasSavedInitialSnapshot) {
+          hasSavedInitialSnapshot = true;
+          saveAutoBackupSnapshot('開啟同步');
+        }
+
         setSyncStatus('connected', '雲端已同步');
         renderAll();
         if (activeDayDetailDate && !document.getElementById('dayDetailModal').classList.contains('hidden')) {
@@ -868,7 +1209,7 @@
       );
     }
 
-    // 同步時間顯示按鈕文字與樣式
+    // ==================== 時間選擇器 ====================
     window.syncTimeButtons = function() {
       const startVal = document.getElementById('editStartTime').value || '';
       const endVal = document.getElementById('editEndTime').value || '';
@@ -1150,7 +1491,6 @@
       };
     }
 
-    // 產生手機版月曆格子內的高對比精簡膠囊標籤
     function buildMobilePillsHtml(dayItems) {
       if (!dayItems || dayItems.length === 0) return '';
       const pills = [];
@@ -1171,7 +1511,6 @@
         }
       }
 
-      // 值班膠囊（最顯眼）
       for (const d of duties) {
         const dt = String(d.dutyType || '');
         if (dt === '內勤') {
@@ -1182,13 +1521,11 @@
         }
       }
 
-      // 案件彙整膠囊（偵 / 他 / 醫 / 特）
       if (counts['偵'] > 0) pills.push({ text: `偵${counts['偵']}`, cls: 'bg-purple-600 text-white' });
       if (counts['他'] > 0) pills.push({ text: `他${counts['他']}`, cls: 'bg-sky-600 text-white' });
       if (counts['醫'] > 0) pills.push({ text: `醫${counts['醫']}`, cls: 'bg-emerald-600 text-white' });
       if (counts['選'] > 0) pills.push({ text: `特${counts['選']}`, cls: 'bg-rose-600 text-white' });
 
-      // 休假膠囊
       for (const l of leaves) {
         const person = formatLeavePersonName(l.leavePerson);
         if (person === '書記官') {
@@ -1200,7 +1537,6 @@
         }
       }
 
-      // 避免單日過多重複標籤，保持畫面清爽
       const uniquePills = [];
       const seen = new Set();
       for (const p of pills) {
@@ -1214,7 +1550,6 @@
         .join('');
     }
 
-    // 開啟手機版「當日詳細行程」彈窗
     window.openDayDetailModal = function(dateStr) {
       activeDayDetailDate = dateStr;
       renderDayDetailModal(dateStr);
@@ -1394,6 +1729,7 @@
         }
 
         if (Object.keys(updates).length > 0) {
+          saveAutoBackupSnapshot('批次匯入前備份');
           await update(ref(db), updates);
           const firstDate = Array.from(parsedMap.values())[0].date;
           const [y, m] = firstDate.split('-').map(Number);
@@ -2055,6 +2391,11 @@
           return;
         }
 
+        // 修改前自動保留一份快照
+        if (existingId) {
+          saveAutoBackupSnapshot('修改前備份');
+        }
+
         if (entryType === 'duty') {
           const dutyType = document.getElementById('editDutyType').value || '內勤';
           const dateStr = document.getElementById('editDate').value;
@@ -2204,31 +2545,23 @@
         const siblings = Object.values(hearings || {}).filter(x => x && x.dutyGroupId === target.dutyGroupId && x.id !== id);
         if (siblings.length > 0) {
           if (confirm(`此筆為跨日外勤紀錄，是否一併刪除連動的另一張「${target.dutyType}」接班／當值卡片？\n（按「確定」兩張一起刪除；按「取消」只刪目前這一張）`)) {
+            saveAutoBackupSnapshot('刪除前備份');
             const updates = {};
             updates[`schedules/${roomKey}/${id}`] = null;
             siblings.forEach(s => { updates[`schedules/${roomKey}/${s.id}`] = null; });
             await update(ref(db), updates);
             closeModal('editModal');
-            showToast('已一併刪除跨日外勤連動紀錄');
+            showToast('已一併刪除跨日外勤連動紀錄（已自動留存刪除前備份）');
             return;
           }
         }
       }
 
       if (!confirm('確定要刪除這筆紀錄嗎？（手機端也會同步刪除）')) return;
+      saveAutoBackupSnapshot('刪除前備份');
       await remove(ref(db, `schedules/${roomKey}/${id}`));
       closeModal('editModal');
-      showToast('已刪除該筆紀錄');
-    };
-
-    window.clearAllHearings = async function() {
-      if (!hearings || Object.keys(hearings).length === 0) {
-        showToast('目前沒有可清空的資料');
-        return;
-      }
-      if (!confirm('⚠️ 確定要清空所有雲端庭期、休假與值班資料嗎？此操作會同步清空手機上的紀錄且無法復原！')) return;
-      await remove(ref(db, `schedules/${roomKey}`));
-      showToast('已清空所有資料');
+      showToast('已刪除該筆紀錄（已自動留存刪除前備份）');
     };
 
     window.addMinutes = function(mins) {
