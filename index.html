@@ -2,7 +2,7 @@
 <html lang="zh-TW">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta id="viewportMeta" name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>庭期管理系統📜</title>
   <meta name="theme-color" content="#0f172a" />
   <meta name="mobile-web-app-capable" content="yes" />
@@ -56,7 +56,7 @@
       }
     }
 
-    /* 手機版強制切換「電腦模式」樣式（可左右滑動檢視完整卡片） */
+    /* 手機版強制切換「電腦模式」樣式（搭配 viewport 縮放可看到完整整頁，也能雙指放大縮小） */
     body.force-desktop-mode #calendarView {
       overflow-x: auto !important;
       -webkit-overflow-scrolling: touch;
@@ -98,6 +98,9 @@
     }
     body.force-desktop-mode .other-month-label {
       font-size: 0.875rem !important;
+    }
+    body.force-desktop-mode #btnDesktopMode {
+      display: inline-flex !important;
     }
 
     /* 上下午分隔線 */
@@ -248,25 +251,25 @@
         </div>
       </div>
 
-      <!-- 工具列按鈕 -->
+      <!-- 工具列按鈕排序：匯入 - 新增 - 備份(圖標) - 電腦/手機切換(圖標) - 列印(圖標) - 登出(圖標) -->
       <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
-        <button id="btnDesktopMode" type="button" onclick="toggleDesktopMode()" class="sm:hidden bg-indigo-500/90 hover:bg-indigo-400 active:bg-indigo-600 text-white text-xs font-bold px-2.5 py-1.5 rounded-lg border border-indigo-300/40 shadow transition flex items-center gap-1">
-          <span>🖥 電腦</span>
-        </button>
-        <button onclick="openImportModal()" class="bg-indigo-600 hover:bg-indigo-500 active:bg-indigo-700 text-white text-xs sm:text-sm font-bold px-2.5 sm:px-3.5 py-1.5 sm:py-2 rounded-lg shadow transition flex items-center gap-1">
+        <button onclick="openImportModal()" title="貼上系統資料" class="bg-indigo-600 hover:bg-indigo-500 active:bg-indigo-700 text-white text-xs sm:text-sm font-bold px-2.5 sm:px-3.5 py-1.5 sm:py-2 rounded-lg shadow transition flex items-center gap-1">
           <span>📋 <span class="hidden sm:inline">貼上系統資料</span><span class="sm:hidden">匯入</span></span>
         </button>
-        <button onclick="openEditModal()" class="bg-sky-600 hover:bg-sky-500 text-white text-xs sm:text-sm font-bold px-2.5 sm:px-3.5 py-1.5 sm:py-2 rounded-lg shadow transition flex items-center gap-1">
+        <button onclick="openEditModal()" title="新增庭期／休假／值班" class="bg-sky-600 hover:bg-sky-500 text-white text-xs sm:text-sm font-bold px-2.5 sm:px-3.5 py-1.5 sm:py-2 rounded-lg shadow transition flex items-center gap-1">
           <span>＋ <span class="hidden sm:inline">新增庭期／休假／值班</span><span class="sm:hidden">新增</span></span>
         </button>
-        <button onclick="openBackupModal()" class="bg-amber-600 hover:bg-amber-500 active:bg-amber-700 text-white text-xs sm:text-sm font-bold px-2.5 sm:px-3.5 py-1.5 sm:py-2 rounded-lg shadow transition flex items-center gap-1">
-          <span>💾 <span class="hidden sm:inline">備份</span><span class="sm:hidden">備份</span></span>
+        <button onclick="openBackupModal()" title="資料備份與還原" class="bg-amber-600 hover:bg-amber-500 active:bg-amber-700 text-white text-xs sm:text-sm font-bold px-2.5 sm:px-3.5 py-1.5 sm:py-2 rounded-lg shadow transition flex items-center gap-1">
+          <span>💾<span class="hidden sm:inline ml-1">備份</span></span>
         </button>
-        <button onclick="window.print()" class="bg-slate-700 hover:bg-slate-600 text-white text-xs sm:text-sm font-bold px-2.5 sm:px-3.5 py-1.5 sm:py-2 rounded-lg border border-slate-500 transition flex items-center gap-1">
-          <span>🖨 <span class="hidden sm:inline">列印</span></span>
+        <button id="btnDesktopMode" type="button" onclick="toggleDesktopMode()" title="切換電腦／手機顯示模式" class="sm:hidden bg-indigo-500/90 hover:bg-indigo-400 active:bg-indigo-600 text-white text-xs font-bold px-2.5 py-1.5 rounded-lg border border-indigo-300/40 shadow transition flex items-center justify-center">
+          <span>🖥</span>
         </button>
-        <button onclick="signOutUser()" title="登出 Google 帳號" class="bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs sm:text-sm font-bold px-2.5 sm:px-3 py-1.5 sm:py-2 rounded-lg border border-slate-600 transition">
-          <span>🚪 <span class="hidden sm:inline">登出</span></span>
+        <button onclick="window.print()" title="列印" class="bg-slate-700 hover:bg-slate-600 text-white text-xs sm:text-sm font-bold px-2.5 sm:px-3.5 py-1.5 sm:py-2 rounded-lg border border-slate-500 transition flex items-center gap-1">
+          <span>🖨<span class="hidden sm:inline ml-1">列印</span></span>
+        </button>
+        <button onclick="signOutUser()" title="登出 Google 帳號" class="bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs sm:text-sm font-bold px-2.5 sm:px-3 py-1.5 sm:py-2 rounded-lg border border-slate-600 transition flex items-center gap-1">
+          <span>🚪<span class="hidden sm:inline ml-1">登出</span></span>
         </button>
       </div>
     </div>
@@ -826,19 +829,35 @@
     let unsubscribeDb = null;
     let hasSavedInitialSnapshot = false;
 
-    // 手機版強制電腦模式切換
+    // 手機版強制電腦模式切換（支援自動縮放看完整整頁＋雙指放大縮小）
     let isForceDesktopMode = localStorage.getItem('court_force_desktop') === 'true';
+
+    function isMobileDevice() {
+      return Math.min(window.screen.width, window.screen.height) < 768;
+    }
 
     function applyDesktopModeUI() {
       document.body.classList.toggle('force-desktop-mode', isForceDesktopMode);
+
+      const viewportMeta = document.getElementById('viewportMeta');
+      if (viewportMeta) {
+        if (isForceDesktopMode && isMobileDevice()) {
+          viewportMeta.setAttribute('content', 'width=1120, minimum-scale=0.25, maximum-scale=5.0, user-scalable=yes');
+        } else {
+          viewportMeta.setAttribute('content', 'width=device-width, initial-scale=1.0');
+        }
+      }
+
       const btn = document.getElementById('btnDesktopMode');
       if (btn) {
         if (isForceDesktopMode) {
-          btn.innerHTML = '<span>📱 手機</span>';
-          btn.className = 'sm:hidden bg-emerald-600 hover:bg-emerald-500 active:bg-emerald-700 text-white text-xs font-bold px-2.5 py-1.5 rounded-lg border border-emerald-300/50 shadow transition flex items-center gap-1';
+          btn.innerHTML = '<span>📱</span>';
+          btn.title = '切回手機精簡模式';
+          btn.className = 'sm:hidden bg-emerald-600 hover:bg-emerald-500 active:bg-emerald-700 text-white text-xs font-bold px-2.5 py-1.5 rounded-lg border border-emerald-300/50 shadow transition flex items-center justify-center';
         } else {
-          btn.innerHTML = '<span>🖥 電腦</span>';
-          btn.className = 'sm:hidden bg-indigo-500/90 hover:bg-indigo-400 active:bg-indigo-600 text-white text-xs font-bold px-2.5 py-1.5 rounded-lg border border-indigo-300/40 shadow transition flex items-center gap-1';
+          btn.innerHTML = '<span>🖥</span>';
+          btn.title = '切換為電腦模式（整頁縮小檢視）';
+          btn.className = 'sm:hidden bg-indigo-500/90 hover:bg-indigo-400 active:bg-indigo-600 text-white text-xs font-bold px-2.5 py-1.5 rounded-lg border border-indigo-300/40 shadow transition flex items-center justify-center';
         }
       }
     }
@@ -847,7 +866,7 @@
       isForceDesktopMode = !isForceDesktopMode;
       localStorage.setItem('court_force_desktop', isForceDesktopMode ? 'true' : 'false');
       applyDesktopModeUI();
-      showToast(isForceDesktopMode ? '已切換為電腦模式（可左右滑動瀏覽完整內容）' : '已切回手機精簡模式');
+      showToast(isForceDesktopMode ? '已切換為電腦模式（可雙指放大／縮小檢視整頁）' : '已切回手機精簡模式');
     };
 
     applyDesktopModeUI();
