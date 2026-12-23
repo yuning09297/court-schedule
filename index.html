@@ -793,6 +793,7 @@
 
       // 2027 (民國116年)
       '2027-01-01': '元旦',
+      '2027-02-04': '小年夜',
       '2027-02-05': '除夕',
       '2027-02-06': '春節初一',
       '2027-02-07': '春節初二',
@@ -804,6 +805,7 @@
       '2027-04-04': '兒童節',
       '2027-04-05': '清明節',
       '2027-04-06': '兒童節補假',
+      '2027-04-30': '勞動節補假',
       '2027-05-01': '勞動節',
       '2027-06-09': '端午節',
       '2027-09-15': '中秋節',
@@ -811,6 +813,7 @@
       '2027-10-10': '國慶日',
       '2027-10-11': '國慶日補假',
       '2027-10-25': '臺灣光復節',
+      '2027-12-24': '行憲紀念日補假',
       '2027-12-25': '行憲紀念日'
     };
 
@@ -890,12 +893,14 @@
 
     function getShortHolidayName(name) {
       const s = String(name || '');
-      if (s.includes('行憲')) return '行憲';
-      if (s.includes('光復')) return '光復';
-      if (s.includes('和平')) return '228';
-      if (s.includes('國慶')) return '國慶';
-      if (s.includes('兒童')) return '兒童';
-      if (s.includes('清明')) return '清明';
+      if (s.includes('行憲')) return s.includes('補假') ? '行憲補' : '行憲';
+      if (s.includes('光復')) return s.includes('補假') ? '光復補' : '光復';
+      if (s.includes('勞動')) return s.includes('補假') ? '勞動補' : '勞動';
+      if (s.includes('和平')) return s.includes('補假') ? '228補' : '228';
+      if (s.includes('國慶')) return s.includes('補假') ? '國慶補' : '國慶';
+      if (s.includes('兒童')) return s.includes('補假') ? '兒童補' : '兒童';
+      if (s.includes('清明')) return s.includes('補假') ? '清明補' : '清明';
+      if (s.includes('小年夜')) return '小年夜';
       if (s.includes('春節')) return s.replace('春節', '');
       if (s.includes('補假')) return s.replace('補假', '補');
       return s.slice(0, 3);
